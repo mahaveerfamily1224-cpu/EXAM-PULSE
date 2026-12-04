@@ -9,7 +9,7 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
   const isData=DATA.some(path=>new URL(req.url).pathname.endsWith(path.replace('./','/')));
   if(isData){
-    event.respondWith(fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(DATA_CACHE).then(c=>c.put(req,copy));}return response;}).catch(()=>caches.match(req).then(r=>r||new Response('{}',{headers:{'Content-Type':'application/json'}}))));
+    event.respondWith(fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(DATA_CACHE).then(c=>c.put(req,copy));}return response;}).catch(()=>caches.match(req,{ignoreSearch:true}).then(r=>r||new Response('{}',{headers:{'Content-Type':'application/json'}}))));
     return;
   }
   if(req.mode==='navigate'){
