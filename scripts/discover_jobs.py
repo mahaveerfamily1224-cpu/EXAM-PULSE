@@ -62,9 +62,9 @@ def parse_post(post, sources, checked_at):
     slug=post.get("slug") or hashlib.sha256(link.encode()).hexdigest()[:16]
     lead_id="tg-"+re.sub(r"[^a-z0-9-]+","-",slug.lower()).strip("-")[:72]
     text=" ".join(parser.text)
-    vacancy_match=re.search(r"(?i)(?:vacanc(?:y|ies)|posts?|காலிப்பணியிடங்கள்)\\D{0,20}(\\d[\\d,]*)",text)
-    date_match=re.search(r"(?i)(?:last date|closing date|இறுதி நாள்)\\D{0,20}(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})",text)
-    qualification_match=re.search(r"(?i)(?:qualification|educational qualification|கல்வி தகுதி)\\s*[:：-]\\s*([^|.]{3,220})",text)
+    vacancy_match=re.search(r"(?i)(?:vacanc(?:y|ies)|posts?|காலிப்பணியிடங்கள்)\D{0,20}(\d[\d,]*)",text)
+    date_match=re.search(r"(?i)(?:last date|closing date|இறுதி நாள்)\D{0,20}(\d{1,2}[./-]\d{1,2}[./-]\d{4})",text)
+    qualification_match=re.search(r"(?i)(?:qualification|educational qualification|கல்வி தகுதி)\s*[:：-]\s*([^|.]{3,220})",text)
     return {"id":lead_id,"title":title,"discovery_source":"tamilanguide","discovery_url":link,
             "published_at":post.get("date"),"detected_official_links":official,
             "extracted_text":text[:3500],
