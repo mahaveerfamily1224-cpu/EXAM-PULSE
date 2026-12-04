@@ -1989,6 +1989,20 @@
       "source_type": "government_directory",
       "enabled": true,
       "verification_mode": "corroboration_only"
+    },
+    {
+      "id": "gcc-recruitment",
+      "name": "Greater Chennai Corporation – Chennai City Urban Health Mission",
+      "region": "TN",
+      "category": "health",
+      "url": "https://chennaicorporation.gov.in/gcc/",
+      "recruitment_url": "https://chennaicorporation.gov.in/gcc/CCUHM1/",
+      "domain_allowlist": [
+        "chennaicorporation.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "official_notification_review"
     }
   ],
   "discovery_sources": [
