@@ -84,7 +84,7 @@ def main():
         "reachable_links": sum(x.get("reachable", False) for x in results_by_key.values()),
         "failed_links": sum(not x.get("reachable", False) for x in results_by_key.values())
     }
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Checked {len(unique_items)} unique official links concurrently; "
           f"{payload['official_link_verification']['reachable_links']} reachable. "
           "Source authenticity is not confused with vacancy eligibility.")
