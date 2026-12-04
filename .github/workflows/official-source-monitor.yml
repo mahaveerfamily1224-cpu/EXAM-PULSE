@@ -1,6 +1,12 @@
 name: EXAM PULSE daily discovery and publishing pipeline
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "sources/sources.json"
+      - ".github/workflows/official-source-monitor.yml"
   schedule:
     - cron: "30 7 * * *"
   workflow_dispatch:
