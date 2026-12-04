@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#10243A"/>
-  <path d="M142 88h170l62 62v266a22 22 0 0 1-22 22H142a22 22 0 0 1-22-22V110a22 22 0 0 1 22-22Z" fill="#F7FAFD"/>
-  <path d="M312 88v48a14 14 0 0 0 14 14h48" fill="#D9E5EF"/>
-  <rect x="166" y="190" width="138" height="18" rx="9" fill="#A9BACB"/>
-  <rect x="166" y="232" width="112" height="18" rx="9" fill="#A9BACB"/>
-  <rect x="166" y="274" width="94" height="18" rx="9" fill="#A9BACB"/>
-  <circle cx="342" cy="350" r="82" fill="#12B8A6" stroke="#10243A" stroke-width="14"/>
-  <path d="m302 350 27 28 55-62" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="390" cy="122" r="19" fill="#FFB84D"/>
+  <text x="256" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="184" font-weight="800" letter-spacing="-12" fill="#F7FAFD">EP</text>
+  <path d="M94 354h76l31-49 43 91 43-73 28 31h103" fill="none" stroke="#23D6B7" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
