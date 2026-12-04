@@ -105,8 +105,8 @@
       "name": "Tamil Nadu Public Service Commission",
       "region": "TN",
       "category": "tamil-nadu",
-      "url": "https://www.tnpsc.gov.in/",
-      "recruitment_url": "https://www.tnpsc.gov.in/",
+      "url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "recruitment_url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
       "domain_allowlist": [
         "tnpsc.gov.in"
       ],
@@ -812,6 +812,34 @@
       ],
       "source_type": "official_portal",
       "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-careers",
+      "name": "Tamil Nadu Career Services — Government Vacancies",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tamilnaducareerservices.tn.gov.in/",
+      "recruitment_url": "https://tamilnaducareerservices.tn.gov.in/",
+      "domain_allowlist": [
+        "tamilnaducareerservices.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-district-recruitment",
+      "name": "Tamil Nadu District Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://www.tn.gov.in/",
+      "recruitment_url": "https://www.tn.gov.in/",
+      "domain_allowlist": [
+        "tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": false,
       "verification_mode": "manual_review_required"
     }
   ],
