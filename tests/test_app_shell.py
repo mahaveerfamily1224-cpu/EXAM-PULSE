@@ -11,13 +11,14 @@ class AppShellQualityTests(unittest.TestCase):
     def test_manifest_is_valid_json_and_declares_icon(self):
         manifest = json.loads((APP / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "EXAM PULSE")
+        self.assertEqual(manifest["version"], "0.7.0")
         icon = APP / manifest["icons"][0]["src"].removeprefix("./")
         self.assertTrue(icon.is_file(), "Manifest icon path must exist")
         ET.parse(icon)
 
     def test_html_references_existing_bundle_styles_and_manifest(self):
         html = (APP / "index.html").read_text(encoding="utf-8")
-        refs = re.findall(r'(?:src|href)="\\./([^"]+)"', html)
+        refs = re.findall(r'(?:src|href)="\./([^"]+)"', html)
         for ref in refs:
             self.assertTrue((APP / ref).is_file(), f"Missing app asset: {ref}")
         self.assertIn('src="./app.bundle.js"', html)
