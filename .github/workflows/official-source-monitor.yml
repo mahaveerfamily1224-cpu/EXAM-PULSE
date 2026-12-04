@@ -35,6 +35,8 @@ jobs:
         run: python scripts/discover_official_portals.py
       - name: Verify official-domain links
         run: python scripts/verify_discoveries.py
+      - name: Import current openings from the official IBPS recruitment table
+        run: python scripts/import_official_openings.py
       - name: Validate all job records
         run: python scripts/validator.py
       - name: Publish only manually verified records
