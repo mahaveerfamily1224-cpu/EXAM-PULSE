@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#10243A"/>
-  <circle cx="390" cy="122" r="19" fill="#FFB84D"/>
-  <text x="256" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="184" font-weight="800" letter-spacing="-12" fill="#F7FAFD">EP</text>
-  <path d="M94 354h76l31-49 43 91 43-73 28 31h103" fill="none" stroke="#23D6B7" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="390" cy="112" r="17" fill="#FFB84D"/>
+  <g fill="none" stroke="#F7FAFD" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 142H224 M132 142V292 M132 217H204 M132 292H224"/>
+    <path d="M276 292V142H342C386 142 386 226 342 226H276"/>
+  </g>
+  <path d="M92 365H174L204 319L244 398L282 337L309 365H420" fill="none" stroke="#23D6B7" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
