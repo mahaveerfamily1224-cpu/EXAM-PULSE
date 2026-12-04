@@ -11,7 +11,7 @@ class AppShellQualityTests(unittest.TestCase):
     def test_manifest_is_valid_json_and_declares_icon(self):
         manifest = json.loads((APP / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "EXAM PULSE")
-        self.assertEqual(manifest["version"], "0.8.1")
+        self.assertEqual(manifest["version"], "0.8.2")
         icon = APP / manifest["icons"][0]["src"].removeprefix("./")
         self.assertTrue(icon.is_file(), "Manifest icon path must exist")
         ET.parse(icon)
