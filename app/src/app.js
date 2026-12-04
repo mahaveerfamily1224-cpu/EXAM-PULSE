@@ -2,7 +2,7 @@
 if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) document.documentElement.classList.add('native-app');
 
 const STORAGE_KEY='exam-pulse-v1';
-const state={page:'home',lang:'en',theme:'system',jobs:[],events:[],categories:[],sources:[],saved:[],tracker:{},profile:null,selectedJob:null,query:'',filters:{region:'',category:'',qualification:'',status:'open'},dataMeta:{lastCheck:null,source:'not-loaded'}};
+const state={page:'home',lang:'en',theme:'system',jobs:[],events:[],categories:[],sources:[],sourceChecks:[],saved:[],tracker:{},profile:null,selectedJob:null,query:'',filters:{region:'',category:'',qualification:'',status:'open'},dataMeta:{lastCheck:null,source:'not-loaded'}};
 const stages=['Interested','To Apply','Applied','Admit Card','Exam Completed','Result Awaited'];
 const dict={
 en:{home:'Home',explore:'Explore jobs',eligibility:'Eligibility',calendar:'Exam calendar',saved:'Saved jobs',tracker:'Application tracker',notifications:'Reminders',profile:'Profile & settings',menu:'MENU',welcome:'Find your next opportunity',sub:'Government recruitment information, with official sources at the centre.',open:'Open applications',closing:'Closing soon',savedCount:'Saved jobs',upcoming:'Upcoming dates',latest:'Recruitment opportunities',browse:'Browse categories',search:'Search post, department or notification number',region:'Region',category:'Category',qualification:'Qualification',all:'All',central:'All India',tn:'Tamil Nadu',status:'Application status',openOnly:'Open only',allStatuses:'All statuses',applyBy:'Apply by',vacancies:'Vacancies',source:'Official source',lastChecked:'Last checked',save:'Save job',unsave:'Remove saved',details:'View details',noJobs:'No published vacancies yet',noJobsSub:'Only records that pass the official verification process will appear here.',demoWarning:'No live recruitment records are currently published. Please check official portals directly.',verified:'Verified',review:'Review required',notVerified:'Not verified',jobDetails:'Recruitment details',notification:'Official notification',apply:'Official application',overview:'Overview',eligibilityTitle:'Your eligibility profile',eligibilitySub:'Enter your details. Results are preliminary and depend on the rules recorded from each official notification.',dob:'Date of birth',degree:'Qualification',discipline:'Discipline / degree',categoryLabel:'Category',preferredRegion:'Preferred region',saveProfile:'Save profile',evaluate:'Check against published jobs',match:'Eligibility result',potential:'Potentially eligible',notEligible:'Not eligible',reviewRequired:'Review required',reason:'Reason',noProfile:'Add your eligibility profile to check matching jobs.',profileSaved:'Profile saved on this device.',events:'Exam and recruitment dates',noEvents:'No verified calendar events yet.',trackerSub:'Follow each opportunity from interest to result.',stage:'Application stage',change:'Update stage',addTracker:'Track this job',emptySaved:'No saved jobs',emptyTracker:'No tracked applications',emptySub:'Save or track a published opportunity to see it here.',reminders:'Local reminders',reminderSub:'Set a reminder for a saved job deadline. Reminders are stored on this device.',setReminder:'Remind me',reminderSet:'Reminder saved locally',noReminders:'No local reminders set.',language:'Language',theme:'Theme',light:'Light',dark:'Dark',system:'System default',export:'Export my data',import:'Import backup',dataPrivacy:'Your profile, saved jobs and tracker remain on this device.',offline:'Offline data',lastSync:'Last data update',noUpdate:'Not recorded',officialNote:'Always read the original official notification before applying. EXAM PULSE is not a recruiting authority.',back:'Back',allIndia:'All India',state:'State',salary:'Salary',age:'Age limit',fees:'Application fee',selection:'Selection process',dates:'Important dates',qualificationReq:'Educational qualification',noInfo:'Not stated in structured data — read the official notice.',searchEmpty:'No matching jobs. Try changing your filters.',newReminder:'Choose a deadline reminder',daysBefore:'Days before deadline',oneDay:'1 day',threeDays:'3 days',sevenDays:'7 days',reminderPermission:'Browser notifications are optional. This app cannot guarantee background alerts.',unknown:'Not available',profileName:'Candidate profile',statusPublished:'Published',disclaimer:'Preliminary matching only. Final eligibility is decided by the recruiting authority.'},
@@ -13,7 +13,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString(state.lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):t('unknown');
 function loadLocal(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state.lang=x.lang||'en';state.theme=x.theme||'system';state.saved=Array.isArray(x.saved)?x.saved:[];state.tracker=x.tracker||{};state.reminders=x.reminders||[];state.profile=x.profile||null;state.reminders=x.reminders||[]}catch{}}
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify({lang:state.lang,theme:state.theme,saved:state.saved,tracker:state.tracker,profile:state.profile,reminders:state.reminders||[]}))}
-async function loadData(){const paths=[['jobs','./data/published-jobs.json'],['events','./data/exam-calendar.json'],['categories','./data/categories.json'],['sources','./data/sources.json']];for(const [key,url] of paths){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();state[key]=key==='jobs'?(data.jobs||[]).filter(j=>j.status==='published'):key==='events'?(data.events||[]):key==='categories'?(data.categories||[]):(data.sources||[]);if(key==='jobs')state.dataMeta.lastCheck=data.generated_at||null;}catch(e){state[key]=[];}}state.dataMeta.source='local JSON';}
+async function loadData(){const paths=[['jobs','./data/published-jobs.json'],['events','./data/exam-calendar.json'],['categories','./data/categories.json'],['sources','./data/sources.json'],['sourceChecks','./data/source-checks.json']];for(const [key,url] of paths){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();state[key]=key==='jobs'?(data.jobs||[]).filter(j=>j.status==='published'):key==='events'?(data.events||[]):key==='categories'?(data.categories||[]):(data.sources||[]):key==='sourceChecks'?(data.checks||[]):(data.sources||[]);if(key==='jobs')state.dataMeta.lastCheck=data.generated_at||null;}catch(e){state[key]=[];}}state.dataMeta.source='local JSON';}
 function pageHead(title,sub,action=''){return '<div class="page-head"><div><div class="eyebrow">EXAM PULSE / '+esc(t(state.page))+'</div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
 function notice(text){return '<div class="notice"><strong>ⓘ '+t('officialNote')+'</strong>'+text+'</div>'}
 function getJob(id){return state.jobs.find(j=>j.id===id)}
@@ -50,3 +50,57 @@ function filter(){const box=document.getElementById('job-results');if(box)box.in
 function wireCards(){document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>save(b.dataset.save))}
 document.getElementById('language-toggle').onclick=()=>{state.lang=state.lang==='en'?'ta':'en';persist();render()};document.getElementById('theme-toggle').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';persist();render()};document.getElementById('profile-shortcut').onclick=()=>go('profile');document.getElementById('menu-toggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
 loadLocal();checkDueReminders();loadData().finally(render);if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+
+/* EXAM PULSE Phase 5–8 quality upgrades: offline-first UI, safer matching and Android navigation. */
+function profile(){
+ const checks=Array.isArray(state.sourceChecks)?state.sourceChecks:[];
+ const checked=checks.length?checks.map(c=>'<div class="settings-row"><div><strong>'+esc(c.name||c.source_id)+'</strong><small>'+esc(c.status||'Not checked')+' · '+esc(c.checked_at||'')+'</small></div><span class="chip '+(c.status==='ok'?'teal':'amber')+'">'+(c.status==='ok'?'Reachable':'Review')+'</span></div>').join(''):'<p class="stat-note">'+(state.lang==='ta'?'தினசரி அதிகாரப்பூர்வ தளச் சரிபார்ப்பு இன்னும் கிடைக்கவில்லை.':'Daily official portal checks have not reported yet.')+'</p>';
+ return pageHead(t('profile'),t('dataPrivacy'))+'<section class="panel"><div class="settings-row"><div><strong>'+t('language')+'</strong></div><button class="secondary-btn" id="lang-toggle">'+(state.lang==='en'?'தமிழ்':'English')+'</button></div><div class="settings-row"><div><strong>'+t('theme')+'</strong></div><select id="theme-select"><option value="system">'+t('system')+'</option><option value="light">'+t('light')+'</option><option value="dark">'+t('dark')+'</option></select></div><div class="settings-row"><div><strong>'+t('offline')+'</strong><small>'+t('lastSync')+': '+(state.dataMeta.lastCheck?new Date(state.dataMeta.lastCheck).toLocaleString():t('noUpdate'))+'</small></div></div><div class="settings-row"><div><strong>'+(state.lang==='ta'?'அதிகாரப்பூர்வ தள நிலை':'Official source status')+'</strong><small>'+(state.lang==='ta'?'தள அணுகல் சரிபார்ப்பு மட்டுமே; காலியிடச் சரிபார்ப்பு அல்ல.':'Reachability checks only — not vacancy verification.')+'</small></div></div>'+checked+'<div class="settings-row"><div><strong>'+t('dataPrivacy')+'</strong></div><button class="secondary-btn" id="export-data">'+t('export')+'</button></div><div class="settings-row"><div><strong>'+t('import')+'</strong></div><input type="file" id="import-data" accept="application/json"></div><p class="stat-note">'+(state.lang==='ta'?'நினைவூட்டல்கள் இந்த ஆப் திறந்திருக்கும் போது மட்டுமே காட்டப்படும்.':'Reminders are shown while the app is open; background delivery is not guaranteed.')+'</p></section>';
+}
+function assess(j,p){
+ if(!p)return {status:'review',reasons:[t('noProfile')]};
+ const reasons=[];let uncertain=false;
+ if(j.region&&p.region==='TN'&&j.region!=='TN'&&j.region!=='IN')reasons.push('Region preference does not match.');
+ const ranks={'10th pass':1,'12th pass':2,'diploma':3,'graduate':4,'postgraduate':5,'phd':6};
+ const required=String(j.qualification_level||j.qualification_summary||'').toLowerCase();
+ const actual=String(p.qualification||'').toLowerCase();
+ const reqRank=Object.entries(ranks).find(([k])=>required.includes(k))?.[1];
+ const actualRank=ranks[actual];
+ if(reqRank&&actualRank){if(actualRank<reqRank)reasons.push('Recorded education level is below the stated minimum.');}
+ else uncertain=true;
+ if(j.discipline_required){if(!p.discipline)uncertain=true;else if(!String(p.discipline).toLowerCase().includes(String(j.discipline_required).toLowerCase()))uncertain=true;}
+ if(j.age_min!=null||j.age_max!=null){
+  const age=ageOn(p.dob,j.age_cutoff_date||j.notification_date);
+  if(age==null)uncertain=true;
+  else if((j.age_min!=null&&age<j.age_min)||(j.age_max!=null&&age>j.age_max))uncertain=true;
+  if(p.category&&p.category!=='General'&&j.age_relaxation_by_category)uncertain=true;
+ }else uncertain=true;
+ if(j.category_restrictions)uncertain=true;
+ if(reasons.length)return {status:'no',reasons};
+ return {status:uncertain?'review':'yes',reasons:uncertain?['Some notification-specific rules or relaxations need manual review.']:['Recorded minimum criteria appear to match.']};
+}
+function runMatch(){
+ const box=document.getElementById('match-results');if(!box)return;
+ if(!state.profile){box.innerHTML='<p>'+t('noProfile')+'</p>';return;}
+ const matches=state.jobs.map(j=>({j,r:assess(j,state.profile)})).sort((a,b)=>({yes:0,review:1,no:2}[a.r.status]-{yes:0,review:1,no:2}[b.r.status]));
+ box.innerHTML='<h3>'+t('match')+'</h3>'+matches.map(({j,r})=>'<div class="match-card"><strong>'+esc(jobTitle(j))+'</strong><span class="chip '+(r.status==='yes'?'teal':r.status==='no'?'amber':'')+'">'+(r.status==='yes'?t('potential'):r.status==='no'?t('notEligible'):t('reviewRequired'))+'</span><small>'+t('reason')+': '+esc(r.reasons.join(' '))+'</small><button class="text-link" data-detail="'+esc(j.id)+'">'+t('details')+' →</button></div>').join('')+'<p class="stat-note">'+t('disclaimer')+'</p>';
+ wireCards();
+}
+function go(p){
+ const previous=state.page;state.page=p;document.querySelector('.sidebar')?.classList.remove('open');
+ try{history.pushState({page:p},'', '#'+p);}catch{}
+ render();window.scrollTo(0,0);
+}
+try{history.replaceState({page:state.page},'','#home');}catch{}
+window.addEventListener('popstate',event=>{state.page=event.state?.page||'home';document.querySelector('.sidebar')?.classList.remove('open');render();});
+function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function checkDueReminders(){
+ const today=localDay();
+ (state.reminders||[]).forEach(r=>{
+  const target=new Date(r.date+'T00:00:00');target.setDate(target.getDate()-Number(r.days));
+  const due=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0')+'-'+String(target.getDate()).padStart(2,'0');
+  if(due<=today&&!r.notified){r.notified=true;toast(r.title+' — '+t('reminderSet'));if('Notification' in window&&Notification.permission==='granted')new Notification('EXAM PULSE',{body:r.title+' deadline reminder'});}
+ });
+ persist();
+}
