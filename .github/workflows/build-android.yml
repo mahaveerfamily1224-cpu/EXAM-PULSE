@@ -1,57 +1,55 @@
 name: Build EXAM PULSE Android APK
-
 on:
   push:
     branches: [main]
-    paths:
-      - "app/**"
-      - "package.json"
-      - "capacitor.config.json"
-      - ".github/workflows/build-android.yml"
+    paths: ["app/**", "package.json", "capacitor.config.json", "scripts/configure_android_native.py", ".github/workflows/build-android.yml"]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: exam-pulse-android
   cancel-in-progress: true
-
 jobs:
   build-android:
     name: Build installable debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
-      - name: Install Capacitor dependencies
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Generate Android project
         run: npx cap add android
-
-      - name: Sync EXAM PULSE web app into Android
+      - name: Add native background feed sync
+        run: python scripts/configure_android_native.py
+      - name: Configure Firebase Android app (optional)
+        env:
+          FIREBASE_ANDROID_CONFIG_JSON: ${{ secrets.FIREBASE_ANDROID_CONFIG_JSON }}
+        run: |
+          if [ -n "$FIREBASE_ANDROID_CONFIG_JSON" ]; then
+            printf '%s' "$FIREBASE_ANDROID_CONFIG_JSON" > android/app/google-services.json
+            printf 'window.EXAM_PULSE_FCM_ENABLED = true;\\n' > app/src/firebase-config.js
+            echo "Firebase config found; push registration enabled."
+          else
+            printf 'window.EXAM_PULSE_FCM_ENABLED = false;\\n' > app/src/firebase-config.js
+            echo "Firebase config not set; push notifications remain disabled."
+          fi
+      - name: Bundle app
+        run: npm run build:app
+      - name: Sync web assets and plugins
         run: npx cap sync android
-
       - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -59,8 +57,3 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
-      - name: Build summary
-        run: |
-          echo "## EXAM PULSE Android build" >> "$GITHUB_STEP_SUMMARY"
-          echo "Debug APK built successfully. Download the EXAM-PULSE-Android-debug artifact from this workflow run." >> "$GITHUB_STEP_SUMMARY"
