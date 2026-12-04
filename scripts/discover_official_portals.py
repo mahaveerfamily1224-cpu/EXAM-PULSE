@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
-WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|\\bexam\\b|corrigendum|short.?notice|selection|application|post.?wise",re.I)
+WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|exam|corrigendum|short.?notice|selection|application|post.?wise",re.I)
 class Parser(HTMLParser):
     def __init__(self): super().__init__(); self.items=[]; self.current=None
     def handle_starttag(self,tag,attrs):
