@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "categories": [
+    {"id":"central","name_en":"Central Government","name_ta":"மத்திய அரசு"},
+    {"id":"tamil-nadu","name_en":"Tamil Nadu Government","name_ta":"தமிழ்நாடு அரசு"},
+    {"id":"banking","name_en":"Banking and Financial Institutions","name_ta":"வங்கி மற்றும் நிதி நிறுவனங்கள்"},
+    {"id":"railways","name_en":"Railways","name_ta":"ரயில்வே"},
+    {"id":"police-uniformed","name_en":"Police and Uniformed Services","name_ta":"காவல் மற்றும் சீருடைப் பணிகள்"},
+    {"id":"teaching","name_en":"Teaching and Education","name_ta":"கற்பித்தல் மற்றும் கல்வி"},
+    {"id":"health","name_en":"Health and Medical","name_ta":"சுகாதாரம் மற்றும் மருத்துவம்"},
+    {"id":"psu","name_en":"Public Sector Undertakings","name_ta":"பொதுத்துறை நிறுவனங்கள்"}
+  ]
+}

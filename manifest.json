@@ -1,0 +1,10 @@
+{
+  "name": "EXAM PULSE",
+  "short_name": "EXAM PULSE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F6FA",
+  "theme_color": "#10243A",
+  "description": "Government exam and recruitment discovery app",
+  "lang": "en"
+}

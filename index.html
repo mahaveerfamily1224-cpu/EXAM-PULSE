@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10243A">
+  <meta name="description" content="Discover, verify, qualify and apply for government recruitment opportunities.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles/main.css">
+  <title>EXAM PULSE</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="EXAM PULSE home"><span class="brand-mark">EP</span><span><strong>EXAM PULSE</strong><small>Discover your next opportunity</small></span></a>
+      <nav id="side-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><span data-i18n="offlineReady">Offline-ready interface</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span data-i18n="workspace">Workspace</span><span class="crumb-sep">/</span><strong id="page-name">Home</strong></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="language-toggle" aria-label="Switch language">தமிழ்</button>
+          <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle theme">◐</button>
+          <button class="avatar" id="profile-shortcut" aria-label="Open profile">G</button>
+        </div>
+      </header>
+      <section id="view" class="content" tabindex="-1"></section>
+      <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile navigation"></nav>
+      <footer class="app-footer"><span>EXAM PULSE · v0.4</span><span data-i18n="officialOnly">Official notifications are the final authority.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./src/app.js" defer></script>
+</body>
+</html>
