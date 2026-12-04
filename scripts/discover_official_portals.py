@@ -9,16 +9,19 @@ from urllib.request import Request, urlopen
 ROOT=Path(__file__).resolve().parents[1]
 WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|exam|corrigendum|short.?notice|selection|application|post.?wise",re.I)
 class Parser(HTMLParser):
-    def __init__(self): super().__init__(); self.items=[]; self.current=None
+    def __init__(self): super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]
     def handle_starttag(self,tag,attrs):
+        if tag=="tr": self.row_depth=1; self.row_text=[]
         if tag=="a": self.current={"href":dict(attrs).get("href"),"text":[]}
     def handle_data(self,data):
         if self.current:
             s=" ".join(data.split())
             if s: self.current["text"].append(s)
+        if self.row_depth and s: self.row_text.append(s)
     def handle_endtag(self,tag):
         if tag=="a" and self.current is not None:
-            self.items.append({"href":self.current["href"],"text":" ".join(self.current["text"]).strip()}); self.current=None
+            self.items.append({"href":self.current["href"],"text":" ".join(self.current["text"]).strip(),"row_text":" ".join(self.row_text).strip()}); self.current=None
+        if tag=="tr": self.row_depth=0; self.row_text=[]
 
 def allowed(url,domains):
     host=(urlparse(url).hostname or "").lower().rstrip(".")
@@ -31,8 +34,11 @@ def extract_candidates(source,page_html,checked_at):
         if not a["href"]: continue
         url=urljoin(base,a["href"]); parsed=urlparse(url)
         if parsed.scheme!="https" or not allowed(url,source.get("domain_allowlist",[])): continue
-        label=a["text"] or parsed.path.rsplit("/",1)[-1] or "Official portal notice"
-        if not WORDS.search(label+" "+parsed.path): continue
+        row_text=a.get("row_text","")
+        label=row_text or a["text"] or parsed.path.rsplit("/",1)[-1] or "Official portal notice"
+        focused_notifications="notification" in (base.lower()) or "recruitment" in (base.lower()) or "career" in (base.lower())
+        is_document=parsed.path.lower().endswith((".pdf",".doc",".docx"))
+        if not WORDS.search(label+" "+parsed.path) and not (focused_notifications and is_document): continue
         url=url.split("#",1)[0]
         digest=hashlib.sha256((source["id"]+"|"+url).encode()).hexdigest()[:20]
         out[digest]={"id":"official-"+digest,"title":label[:240],"discovery_source":"official_portal_monitor",
