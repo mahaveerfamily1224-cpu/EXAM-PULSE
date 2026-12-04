@@ -63,6 +63,7 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("exam-pulse-shell-v2", sw)
         self.assertIn("exam-pulse-data-v2", sw)
         self.assertIn("./app.bundle.js", sw)
+        self.assertIn("ignoreSearch:true", sw)
 
     def test_launcher_icon_is_simple_ep_pulse_mark(self):
         icon = (APP / "assets/exam-pulse-icon.svg").read_text(encoding="utf-8")
