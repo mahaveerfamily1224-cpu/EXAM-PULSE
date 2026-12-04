@@ -67,7 +67,9 @@ class AppShellQualityTests(unittest.TestCase):
 
     def test_launcher_icon_is_simple_ep_pulse_mark(self):
         icon = (APP / "assets/exam-pulse-icon.svg").read_text(encoding="utf-8")
-        self.assertIn(">EP</text>", icon)
+        self.assertIn("M132 142H224", icon)
+        self.assertIn("M276 292V142H342", icon)
+        self.assertNotIn("<text", icon)
         self.assertIn("23D6B7", icon)
         self.assertNotIn("M142 88h170", icon)
 
