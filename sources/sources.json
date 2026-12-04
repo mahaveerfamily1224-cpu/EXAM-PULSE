@@ -855,6 +855,832 @@
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "official_notification_review"
+    },
+    {
+      "id": "appsc",
+      "name": "Arunachal Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://appsc.gov.in/",
+      "recruitment_url": "https://appsc.gov.in/",
+      "domain_allowlist": [
+        "appsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ap-psc",
+      "name": "Andhra Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.ap.gov.in/",
+      "recruitment_url": "https://psc.ap.gov.in/",
+      "domain_allowlist": [
+        "psc.ap.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "apsc",
+      "name": "Assam Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://apsc.nic.in/",
+      "recruitment_url": "https://apsc.nic.in/",
+      "domain_allowlist": [
+        "apsc.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bpsc",
+      "name": "Bihar Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://bpsc.bihar.gov.in/",
+      "recruitment_url": "https://bpsc.bihar.gov.in/",
+      "domain_allowlist": [
+        "bpsc.bihar.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cgpsc",
+      "name": "Chhattisgarh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.cg.gov.in/",
+      "recruitment_url": "https://psc.cg.gov.in/",
+      "domain_allowlist": [
+        "psc.cg.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "gpsc-goa",
+      "name": "Goa Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://gpsc.goa.gov.in/",
+      "recruitment_url": "https://gpsc.goa.gov.in/",
+      "domain_allowlist": [
+        "gpsc.goa.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "gpsc-gujarat",
+      "name": "Gujarat Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://gpsc.gujarat.gov.in/",
+      "recruitment_url": "https://gpsc.gujarat.gov.in/",
+      "domain_allowlist": [
+        "gpsc.gujarat.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "hpsc",
+      "name": "Haryana Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://hpsc.gov.in/",
+      "recruitment_url": "https://hpsc.gov.in/",
+      "domain_allowlist": [
+        "hpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "hppsc",
+      "name": "Himachal Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://hppsc.hp.gov.in/",
+      "recruitment_url": "https://hppsc.hp.gov.in/",
+      "domain_allowlist": [
+        "hppsc.hp.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "jkpsc",
+      "name": "Jammu and Kashmir Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://jkpsc.nic.in/",
+      "recruitment_url": "https://jkpsc.nic.in/",
+      "domain_allowlist": [
+        "jkpsc.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "jpsc",
+      "name": "Jharkhand Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.jpsc.gov.in/",
+      "recruitment_url": "https://www.jpsc.gov.in/",
+      "domain_allowlist": [
+        "jpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "kpsc",
+      "name": "Karnataka Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://kpsc.kar.nic.in/",
+      "recruitment_url": "https://kpsc.kar.nic.in/",
+      "domain_allowlist": [
+        "kpsc.kar.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "kerala-psc",
+      "name": "Kerala Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.keralapsc.gov.in/",
+      "recruitment_url": "https://www.keralapsc.gov.in/",
+      "domain_allowlist": [
+        "keralapsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mppsc",
+      "name": "Madhya Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://mppsc.mp.gov.in/",
+      "recruitment_url": "https://mppsc.mp.gov.in/",
+      "domain_allowlist": [
+        "mppsc.mp.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mpsc-maharashtra",
+      "name": "Maharashtra Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://mpsc.gov.in/",
+      "recruitment_url": "https://mpsc.gov.in/",
+      "domain_allowlist": [
+        "mpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mpsc-manipur",
+      "name": "Manipur Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://mpscmanipur.gov.in/",
+      "recruitment_url": "https://mpscmanipur.gov.in/",
+      "domain_allowlist": [
+        "mpscmanipur.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mpsc-meghalaya",
+      "name": "Meghalaya Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://mpsc.meghalaya.gov.in/",
+      "recruitment_url": "https://mpsc.meghalaya.gov.in/",
+      "domain_allowlist": [
+        "mpsc.meghalaya.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mpsc-mizoram",
+      "name": "Mizoram Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://mpsc.mizoram.gov.in/",
+      "recruitment_url": "https://mpsc.mizoram.gov.in/",
+      "domain_allowlist": [
+        "mpsc.mizoram.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "npsc",
+      "name": "Nagaland Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://npsc.nagaland.gov.in/",
+      "recruitment_url": "https://npsc.nagaland.gov.in/",
+      "domain_allowlist": [
+        "npsc.nagaland.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "opsc",
+      "name": "Odisha Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.opsc.gov.in/",
+      "recruitment_url": "https://www.opsc.gov.in/",
+      "domain_allowlist": [
+        "opsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ppsc",
+      "name": "Punjab Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.ppsc.gov.in/",
+      "recruitment_url": "https://www.ppsc.gov.in/",
+      "domain_allowlist": [
+        "ppsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rpsc",
+      "name": "Rajasthan Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://rpsc.rajasthan.gov.in/",
+      "recruitment_url": "https://rpsc.rajasthan.gov.in/",
+      "domain_allowlist": [
+        "rpsc.rajasthan.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "spsc",
+      "name": "Sikkim Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://spsc.sikkim.gov.in/",
+      "recruitment_url": "https://spsc.sikkim.gov.in/",
+      "domain_allowlist": [
+        "spsc.sikkim.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tgpsc",
+      "name": "Telangana Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.tgpsc.gov.in/",
+      "recruitment_url": "https://www.tgpsc.gov.in/",
+      "domain_allowlist": [
+        "tgpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tpsc",
+      "name": "Tripura Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://tpsc.tripura.gov.in/",
+      "recruitment_url": "https://tpsc.tripura.gov.in/",
+      "domain_allowlist": [
+        "tpsc.tripura.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "uppsc",
+      "name": "Uttar Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://uppsc.up.nic.in/",
+      "recruitment_url": "https://uppsc.up.nic.in/",
+      "domain_allowlist": [
+        "uppsc.up.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ukpsc",
+      "name": "Uttarakhand Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.uk.gov.in/",
+      "recruitment_url": "https://psc.uk.gov.in/",
+      "domain_allowlist": [
+        "psc.uk.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "wbpsc",
+      "name": "West Bengal Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.wb.gov.in/",
+      "recruitment_url": "https://psc.wb.gov.in/",
+      "domain_allowlist": [
+        "psc.wb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "hssc",
+      "name": "Haryana Staff Selection Commission",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://www.hssc.gov.in/",
+      "recruitment_url": "https://www.hssc.gov.in/",
+      "domain_allowlist": [
+        "hssc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dsssb",
+      "name": "Delhi Subordinate Services Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://dsssb.delhi.gov.in/",
+      "recruitment_url": "https://dsssb.delhi.gov.in/",
+      "domain_allowlist": [
+        "dsssb.delhi.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rsmssb",
+      "name": "Rajasthan Staff Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://rssb.rajasthan.gov.in/",
+      "recruitment_url": "https://rssb.rajasthan.gov.in/",
+      "domain_allowlist": [
+        "rssb.rajasthan.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "jssc",
+      "name": "Jharkhand Staff Selection Commission",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://jssc.nic.in/",
+      "recruitment_url": "https://jssc.nic.in/",
+      "domain_allowlist": [
+        "jssc.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "gsssb",
+      "name": "Gujarat Subordinate Service Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://gsssb.gujarat.gov.in/",
+      "recruitment_url": "https://gsssb.gujarat.gov.in/",
+      "domain_allowlist": [
+        "gsssb.gujarat.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sssb-punjab",
+      "name": "Punjab Subordinate Services Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://sssb.punjab.gov.in/",
+      "recruitment_url": "https://sssb.punjab.gov.in/",
+      "domain_allowlist": [
+        "sssb.punjab.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "jkssb",
+      "name": "Jammu and Kashmir Services Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://jkssb.nic.in/",
+      "recruitment_url": "https://jkssb.nic.in/",
+      "domain_allowlist": [
+        "jkssb.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mpesb",
+      "name": "Madhya Pradesh Employees Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://esb.mp.gov.in/",
+      "recruitment_url": "https://esb.mp.gov.in/",
+      "domain_allowlist": [
+        "esb.mp.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cg-vyapam",
+      "name": "Chhattisgarh Professional Examination Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://vyapam.cgstate.gov.in/",
+      "recruitment_url": "https://vyapam.cgstate.gov.in/",
+      "domain_allowlist": [
+        "vyapam.cgstate.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "slprb-assam",
+      "name": "State Level Police Recruitment Board Assam",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://slprbassam.in/",
+      "recruitment_url": "https://slprbassam.in/",
+      "domain_allowlist": [
+        "slprbassam.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tgprb",
+      "name": "Telangana State Level Police Recruitment Board",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://www.tgprb.in/",
+      "recruitment_url": "https://www.tgprb.in/",
+      "domain_allowlist": [
+        "tgprb.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ksp-recruitment",
+      "name": "Karnataka State Police Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://ksp-recruitment.in/",
+      "recruitment_url": "https://ksp-recruitment.in/",
+      "domain_allowlist": [
+        "ksp-recruitment.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "wb-police",
+      "name": "West Bengal Police Recruitment Board",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://prb.wb.gov.in/",
+      "recruitment_url": "https://prb.wb.gov.in/",
+      "domain_allowlist": [
+        "prb.wb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "up-police",
+      "name": "Uttar Pradesh Police Recruitment and Promotion Board",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://uppbpb.gov.in/",
+      "recruitment_url": "https://uppbpb.gov.in/",
+      "domain_allowlist": [
+        "uppbpb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bihar-police",
+      "name": "Central Selection Board of Constable Bihar",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://csbc.bihar.gov.in/",
+      "recruitment_url": "https://csbc.bihar.gov.in/",
+      "domain_allowlist": [
+        "csbc.bihar.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "odisha-police",
+      "name": "Odisha Police Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://odishapolice.gov.in/",
+      "recruitment_url": "https://odishapolice.gov.in/",
+      "domain_allowlist": [
+        "odishapolice.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "aiims-madurai",
+      "name": "AIIMS Madurai Recruitment",
+      "region": "TN",
+      "category": "health",
+      "url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
+      "recruitment_url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
+      "domain_allowlist": [
+        "aiimsmadurai.edu.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-nhm",
+      "name": "Tamil Nadu National Health Mission",
+      "region": "TN",
+      "category": "health",
+      "url": "https://nhm.tn.gov.in/",
+      "recruitment_url": "https://nhm.tn.gov.in/",
+      "domain_allowlist": [
+        "nhm.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-health",
+      "name": "Tamil Nadu Health and Family Welfare Department",
+      "region": "TN",
+      "category": "health",
+      "url": "https://www.tnhealth.tn.gov.in/",
+      "recruitment_url": "https://www.tnhealth.tn.gov.in/",
+      "domain_allowlist": [
+        "tnhealth.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-district-jobs",
+      "name": "Tiruvannamalai District Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tiruvannamalai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "emrs",
+      "name": "Eklavya Model Residential Schools / NESTS",
+      "region": "IN",
+      "category": "teaching",
+      "url": "https://nests.tribal.gov.in/",
+      "recruitment_url": "https://nests.tribal.gov.in/",
+      "domain_allowlist": [
+        "nests.tribal.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ugc",
+      "name": "University Grants Commission",
+      "region": "IN",
+      "category": "education",
+      "url": "https://www.ugc.gov.in/",
+      "recruitment_url": "https://www.ugc.gov.in/",
+      "domain_allowlist": [
+        "ugc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "airforce-careers",
+      "name": "Indian Air Force Recruitment",
+      "region": "IN",
+      "category": "defence",
+      "url": "https://careerairforce.gov.in/",
+      "recruitment_url": "https://careerairforce.gov.in/",
+      "domain_allowlist": [
+        "careerairforce.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "assam-rifles",
+      "name": "Assam Rifles Recruitment",
+      "region": "IN",
+      "category": "defence",
+      "url": "https://www.assamrifles.gov.in/",
+      "recruitment_url": "https://www.assamrifles.gov.in/",
+      "domain_allowlist": [
+        "assamrifles.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ssb-recruitment",
+      "name": "Sashastra Seema Bal Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://ssb.gov.in/",
+      "recruitment_url": "https://ssb.gov.in/",
+      "domain_allowlist": [
+        "ssb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nia",
+      "name": "National Investigation Agency Recruitment",
+      "region": "IN",
+      "category": "central",
+      "url": "https://nia.gov.in/",
+      "recruitment_url": "https://nia.gov.in/",
+      "domain_allowlist": [
+        "nia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dghs",
+      "name": "Directorate General of Health Services",
+      "region": "IN",
+      "category": "health",
+      "url": "https://dghs.gov.in/",
+      "recruitment_url": "https://dghs.gov.in/",
+      "domain_allowlist": [
+        "dghs.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nhm-india",
+      "name": "National Health Mission India",
+      "region": "IN",
+      "category": "health",
+      "url": "https://nhm.gov.in/",
+      "recruitment_url": "https://nhm.gov.in/",
+      "domain_allowlist": [
+        "nhm.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sci",
+      "name": "Supreme Court of India Recruitment",
+      "region": "IN",
+      "category": "judiciary",
+      "url": "https://www.sci.gov.in/recruitments/",
+      "recruitment_url": "https://www.sci.gov.in/recruitments/",
+      "domain_allowlist": [
+        "sci.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "madras-hc",
+      "name": "Madras High Court Recruitment",
+      "region": "TN",
+      "category": "judiciary",
+      "url": "https://www.mhc.tn.gov.in/recruitment/",
+      "recruitment_url": "https://www.mhc.tn.gov.in/recruitment/",
+      "domain_allowlist": [
+        "mhc.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-hrce",
+      "name": "Tamil Nadu Hindu Religious and Charitable Endowments Department",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://hrce.tn.gov.in/",
+      "recruitment_url": "https://hrce.tn.gov.in/",
+      "domain_allowlist": [
+        "hrce.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
     }
   ],
   "discovery_sources": [
