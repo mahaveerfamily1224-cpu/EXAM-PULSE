@@ -1,5 +1,6 @@
 """Discover notice links directly from configured official recruitment portals; never publish."""
 import hashlib, json, re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -64,9 +65,23 @@ def main():
     existing={x["id"]:x for x in q.get("leads",[])}; now=datetime.now(timezone.utc).isoformat()
     scanned=added=0; errors=[]
     sources=[s for s in cfg.get("sources",[]) if s.get("enabled") and s.get("source_type")=="official_portal"]
-    for source in sources:
+
+    def scan_one(args):
+        source, checked_at = args
         try:
-            leads=extract_candidates(source,fetch(source),now); scanned+=1
+            return source, extract_candidates(source, fetch(source), checked_at), None
+        except Exception as exc:
+            return source, [], {"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]}
+
+    # Scan in bounded parallel batches so 60+ portals do not block daily publishing serially.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = pool.map(scan_one, [(source, now) for source in sources])
+        for source, leads, error in results:
+            if error:
+                errors.append(error)
+                print(f'{source.get("id")}: unavailable ({error["error"]})')
+                continue
+            scanned += 1
             for lead in leads:
                 prior=existing.get(lead["id"])
                 if prior:
@@ -77,9 +92,6 @@ def main():
                 else: added+=1
                 existing[lead["id"]]=lead
             print(f'{source["id"]}: {len(leads)} candidate notice links')
-        except Exception as exc:
-            errors.append({"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]})
-            print(f'{source.get("id")}: unavailable ({type(exc).__name__})')
     q.update({"schema_version":"1.0.0","generated_at":now,
       "official_portal_scan":{"sources_scanned":scanned,"sources_configured":len(sources),"new_leads":added,"errors":errors},
       "leads":sorted(existing.values(),key=lambda x:(x.get("last_seen_at") or "",x["id"]),reverse=True)})
