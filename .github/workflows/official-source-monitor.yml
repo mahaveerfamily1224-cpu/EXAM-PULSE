@@ -8,6 +8,7 @@ on:
       - "sources/sources.json"
       - ".github/workflows/official-source-monitor.yml"
   schedule:
+    # 07:30 UTC = 13:00 India Standard Time (daily)
     - cron: "30 7 * * *"
   workflow_dispatch:
 
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   discover-verify-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
