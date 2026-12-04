@@ -35,6 +35,11 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("loadData().finally(safeRender)", app)
         self.assertIn("checkDueReminders();safeRender();loadData()", app)
 
+    def test_launcher_generator_builds_transparent_adaptive_foreground_at_android_sizes(self):
+        generator = (ROOT / "scripts/configure_android_native.py").read_text(encoding="utf-8")
+        self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
+        self.assertIn('foreground_svg = re.sub(r\'<rect width="512" height="512" rx="112" fill="[^"]+"\\s*/>\'', generator)
+
     def test_tamil_nadu_verified_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
         tn_jobs = [job for job in master["jobs"] if job.get("region") == "TN" and job.get("status") == "verified"]
