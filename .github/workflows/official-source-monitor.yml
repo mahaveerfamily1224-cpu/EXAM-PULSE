@@ -1,0 +1,38 @@
+name: Official recruitment portal reachability check
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exam-pulse-source-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-official-portals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check official portal reachability
+        run: python scripts/source_monitor.py
+      - name: Commit source health report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-checks.json app/data/source-checks.json
+          if git diff --cached --quiet; then
+            echo "No source health report changes."
+          else
+            git commit -m "Update official portal reachability report"
+            git push
+          fi
