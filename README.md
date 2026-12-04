@@ -2,46 +2,45 @@
 
 **Discover. Verify. Qualify. Apply.**
 
-EXAM PULSE is an India-wide and Tamil Nadu government recruitment discovery app. It is built as a guest-first, offline-capable web app with English and Tamil support.
+EXAM PULSE is an Android-first government recruitment discovery app for India-wide and Tamil Nadu opportunities.
 
 ## Product principles
 
-- Official recruitment notifications are the authority.
-- Uncertain eligibility or source information must be marked for review, never presented as verified.
+- Official recruitment notifications are authoritative.
+- Uncertain information must be marked for review, never presented as verified.
 - Local-first operation and cached browsing.
 - No account required in v1.
-- Target: ₹0 recurring infrastructure cost (subject to GitHub/platform limits).
-- English and Tamil; system theme with Light/Dark controls.
+- English and Tamil.
+- Target: ₹0 recurring infrastructure cost, subject to platform limits.
 
 ## Current implementation
 
-- Phase 1 — repository foundation and documentation: complete.
-- Phase 2 — responsive interface, navigation, language and theme controls: implemented.
-- Phase 3 — recruitment data schema, official-source registry, candidate discovery, review queue, duplicate checks, validation and publication gate: implemented.
-- Phase 4 — verified-only feed integration, search and filters, job details, preliminary eligibility matching, saved jobs, application tracker, exam calendar, local reminders and backup import/export: implemented.
-- Web deployment — GitHub Actions workflow publishes the `app/` directory to the `gh-pages` branch: configured.
-- Android packaging and release automation: not yet configured.
+- Phase 1 — repository foundation and documentation.
+- Phase 2 — responsive app interface, navigation, English/Tamil and themes.
+- Phase 3 — recruitment data schema, official-source registry, discovery, review queue, duplicate checks, validation and publication gate.
+- Phase 4 — verified-only feed integration, search and filters, job details, preliminary eligibility matching, saved jobs, application tracker, exam calendar, local reminders and backup import/export.
+- Android packaging — Capacitor Android project generation and debug APK build through GitHub Actions.
 
-## Important data status
+## Build Android APK
 
-The published recruitment feed is intentionally empty until vacancies pass the official-source verification and publication process. The app does not invent vacancies or treat aggregator listings as official confirmation. Eligibility matching is preliminary; the recruiting authority makes the final decision.
+The repository includes `capacitor.config.json` with `webDir: app` and the Android build workflow at:
 
-## Deploy the web app
+`.github/workflows/build-android.yml`
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **gh-pages** and folder **/(root)**, then save.
-4. Open **Actions** and confirm the **Deploy EXAM PULSE web app** workflow completes successfully.
-5. The public site will be available at:
+To build:
+1. Open the repository's **Actions** tab.
+2. Select **Build EXAM PULSE Android APK**.
+3. Select **Run workflow** (or wait for a push to the app/build files).
+4. Open the completed workflow run.
+5. Under **Artifacts**, download `EXAM-PULSE-Android-debug`.
+6. Extract the ZIP and install `app-debug.apk` on an Android device. Allow installation from that source if Android asks.
 
-   `https://mahaveerfamily1224-cpu.github.io/EXAM-PULSE/`
+The debug APK is for testing and direct installation. It is not a signed Google Play release. A production release requires a protected signing key and release configuration; never commit signing credentials to this public repository.
 
-The workflow validates the app entry point and bundled JSON files, then publishes only the `app/` folder. Future changes under `app/` automatically trigger another deployment. A manual run is also available through Actions → Deploy EXAM PULSE web app → Run workflow.
+## Recruitment data status
 
-## Planned technology
+The published feed remains intentionally empty until vacancies pass official-source verification and the publication process. No fake or unverified vacancies are displayed. Eligibility matching is preliminary; the recruiting authority makes the final decision.
 
-HTML, CSS, JavaScript, Capacitor, Python utility scripts and GitHub Actions.
+## Repository independence
 
-## Independence
-
-This repository is independent. Do not copy, move, or reuse files, credentials, signing keys, or assets from DAYKIT.
+EXAM PULSE is a clean, separate project. Do not copy, move, or reuse files, credentials, signing keys, or build artifacts from DAYKIT.
