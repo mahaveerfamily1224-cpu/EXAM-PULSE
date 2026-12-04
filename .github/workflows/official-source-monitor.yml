@@ -47,7 +47,7 @@ jobs:
       - name: Run data-engine tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Notify users about newly published jobs (Firebase optional)
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON != '' }}
+        if: env.FIREBASE_SERVICE_ACCOUNT_JSON != ''
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
