@@ -53,10 +53,10 @@ def fetch(source):
     url=source.get("recruitment_url") or source.get("url"); domains=source.get("domain_allowlist",[])
     if urlparse(url).scheme!="https" or not allowed(url,domains): raise ValueError("Configured URL outside HTTPS allowlist")
     req=Request(url,headers={"User-Agent":"EXAM-PULSE-OfficialPortalDiscovery/1.0","Accept":"text/html"})
-    with urlopen(req,timeout=18) as r:
+    with urlopen(req,timeout=12) as r:
         if urlparse(r.geturl()).scheme!="https" or not allowed(r.geturl(),domains): raise ValueError("Redirect outside allowlist")
         if "html" not in r.headers.get("Content-Type","").lower(): raise ValueError("Not an HTML page")
-        return r.read(2_000_000).decode("utf-8","replace")
+        return r.read(3_000_000).decode("utf-8","replace")
 
 def main():
     cfg=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
@@ -73,8 +73,8 @@ def main():
         except Exception as exc:
             return source, [], {"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]}
 
-    # Scan in bounded parallel batches so 60+ portals do not block daily publishing serially.
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    # Scan all enabled official portals concurrently; per-source timeouts prevent one slow government site from blocking the full scan.
+    with ThreadPoolExecutor(max_workers=16) as pool:
         results = pool.map(scan_one, [(source, now) for source in sources])
         for source, leads, error in results:
             if error:
