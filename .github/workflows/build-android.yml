@@ -1,8 +1,6 @@
 name: Build EXAM PULSE Android APK
 on:
-  push:
-    branches: [main]
-    paths: ["app/**", "data/jobs.json", "data/published-jobs.json", "sources/**", "package.json", "capacitor.config.json", "scripts/configure_android_native.py", ".github/workflows/build-android.yml"]
+  # APK builds are manual only; ordinary commits run checks without rebuilding the APK.
   workflow_dispatch:
 permissions:
   contents: read
