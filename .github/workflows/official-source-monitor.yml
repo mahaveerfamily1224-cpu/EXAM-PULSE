@@ -31,6 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Discover recruitment leads from Tamilanguide
         run: python scripts/discover_jobs.py
+      - name: Discover notice links from official recruitment portals
+        run: python scripts/discover_official_portals.py
       - name: Verify official-domain links
         run: python scripts/verify_discoveries.py
       - name: Validate all job records
