@@ -1,0 +1,82 @@
+"""Discover notice links directly from configured official recruitment portals; never publish."""
+import hashlib, json, re
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+
+ROOT=Path(__file__).resolve().parents[1]
+WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|\\bexam\\b|corrigendum|short.?notice|selection|application|post.?wise",re.I)
+class Parser(HTMLParser):
+    def __init__(self): super().__init__(); self.items=[]; self.current=None
+    def handle_starttag(self,tag,attrs):
+        if tag=="a": self.current={"href":dict(attrs).get("href"),"text":[]}
+    def handle_data(self,data):
+        if self.current:
+            s=" ".join(data.split())
+            if s: self.current["text"].append(s)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.current is not None:
+            self.items.append({"href":self.current["href"],"text":" ".join(self.current["text"]).strip()}); self.current=None
+
+def allowed(url,domains):
+    host=(urlparse(url).hostname or "").lower().rstrip(".")
+    return bool(host) and any(host==d or host.endswith("."+d) for d in domains)
+
+def extract_candidates(source,page_html,checked_at):
+    p=Parser(); p.feed(page_html); out={}
+    base=source.get("recruitment_url") or source.get("url")
+    for a in p.items:
+        if not a["href"]: continue
+        url=urljoin(base,a["href"]); parsed=urlparse(url)
+        if parsed.scheme!="https" or not allowed(url,source.get("domain_allowlist",[])): continue
+        label=a["text"] or parsed.path.rsplit("/",1)[-1] or "Official portal notice"
+        if not WORDS.search(label+" "+parsed.path): continue
+        url=url.split("#",1)[0]
+        digest=hashlib.sha256((source["id"]+"|"+url).encode()).hexdigest()[:20]
+        out[digest]={"id":"official-"+digest,"title":label[:240],"discovery_source":"official_portal_monitor",
+          "source_id":source["id"],"discovery_url":base,
+          "detected_official_links":[{"url":url,"source_id":source["id"],"source_name":source.get("name",source["id"])}],
+          "status":"needs_review","verification_note":"Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+          "last_seen_at":checked_at}
+    return list(out.values())
+
+def fetch(source):
+    url=source.get("recruitment_url") or source.get("url"); domains=source.get("domain_allowlist",[])
+    if urlparse(url).scheme!="https" or not allowed(url,domains): raise ValueError("Configured URL outside HTTPS allowlist")
+    req=Request(url,headers={"User-Agent":"EXAM-PULSE-OfficialPortalDiscovery/1.0","Accept":"text/html"})
+    with urlopen(req,timeout=18) as r:
+        if urlparse(r.geturl()).scheme!="https" or not allowed(r.geturl(),domains): raise ValueError("Redirect outside allowlist")
+        if "html" not in r.headers.get("Content-Type","").lower(): raise ValueError("Not an HTML page")
+        return r.read(2_000_000).decode("utf-8","replace")
+
+def main():
+    cfg=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
+    path=ROOT/"data/discovery-queue.json"
+    q=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"leads":[]}
+    existing={x["id"]:x for x in q.get("leads",[])}; now=datetime.now(timezone.utc).isoformat()
+    scanned=added=0; errors=[]
+    sources=[s for s in cfg.get("sources",[]) if s.get("enabled") and s.get("source_type")=="official_portal"]
+    for source in sources:
+        try:
+            leads=extract_candidates(source,fetch(source),now); scanned+=1
+            for lead in leads:
+                prior=existing.get(lead["id"])
+                if prior:
+                    lead["status"]=prior.get("status","needs_review")
+                    lead["reviewer_notes"]=prior.get("reviewer_notes","")
+                    lead["verified_job_id"]=prior.get("verified_job_id")
+                    if prior.get("status") in {"verified","published","rejected"}: lead["status"]=prior["status"]
+                else: added+=1
+                existing[lead["id"]]=lead
+            print(f'{source["id"]}: {len(leads)} candidate notice links')
+        except Exception as exc:
+            errors.append({"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]})
+            print(f'{source.get("id")}: unavailable ({type(exc).__name__})')
+    q.update({"schema_version":"1.0.0","generated_at":now,
+      "official_portal_scan":{"sources_scanned":scanned,"sources_configured":len(sources),"new_leads":added,"errors":errors},
+      "leads":sorted(existing.values(),key=lambda x:(x.get("last_seen_at") or "",x["id"]),reverse=True)})
+    path.write_text(json.dumps(q,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print(f"Scanned {scanned}/{len(sources)} official portals; {added} new review leads. Nothing auto-published.")
+if __name__=="__main__": main()
