@@ -73,6 +73,16 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("23D6B7", icon)
         self.assertNotIn("M142 88h170", icon)
 
+    def test_expanded_official_sources_and_job_categories_are_synced(self):
+        registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
+        app_sources = json.loads((APP / "data/sources.json").read_text(encoding="utf-8"))
+        categories = json.loads((APP / "data/categories.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(registry["sources"]), 100)
+        self.assertEqual({s["id"] for s in registry["sources"]}, {s["id"] for s in app_sources["sources"]})
+        category_ids = {c["id"] for c in categories["categories"]}
+        self.assertTrue({s["category"] for s in registry["sources"]}.issubset(category_ids))
+        self.assertTrue({"state-psc", "state-staff-selection", "police-uniformed", "teaching", "health", "railways"}.issubset(category_ids))
+
     def test_tamil_nadu_verified_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
         tn_jobs = [job for job in master["jobs"] if job.get("region") == "TN" and job.get("status") == "verified"]
