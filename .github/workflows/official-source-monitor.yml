@@ -38,6 +38,7 @@ jobs:
       - name: Verify official-domain links
         run: python scripts/verify_discoveries.py
       - name: Import current openings from the official IBPS recruitment table
+        continue-on-error: true
         run: python scripts/import_official_openings.py
       - name: Validate all job records
         run: python scripts/validator.py
