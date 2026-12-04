@@ -2,7 +2,7 @@
 if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) document.documentElement.classList.add('native-app');
 
 const STORAGE_KEY='exam-pulse-v1';
-const state={page:'home',lang:'en',theme:'system',jobs:[],events:[],categories:[],sources:[],sourceChecks:[],saved:[],tracker:{},profile:null,selectedJob:null,query:'',filters:{region:'',category:'',qualification:'',status:'open'},dataMeta:{lastCheck:null,source:'not-loaded'}};
+const state={page:'home',lang:'en',theme:'system',jobs:[],events:[],categories:[],sources:[],sourceChecks:[],saved:[],tracker:{},profile:null,selectedJob:null,query:'',filters:{region:'',category:'',qualification:'',status:'open'},dataMeta:{lastCheck:null,source:'not-loaded',loading:true,error:null}};
 const stages=['Interested','To Apply','Applied','Admit Card','Exam Completed','Result Awaited'];
 const dict={
 en:{home:'Home',explore:'Explore jobs',closed:'Closed vacancies',closedSub:'Application deadline has passed. These vacancies remain available for reference.',eligibility:'Eligibility',calendar:'Exam calendar',saved:'Saved jobs',tracker:'Application tracker',notifications:'Reminders',profile:'Profile & settings',menu:'MENU',welcome:'Find your next opportunity',sub:'Government recruitment information, with official sources at the centre.',open:'Open applications',closing:'Closing soon',savedCount:'Saved jobs',upcoming:'Upcoming dates',latest:'Recruitment opportunities',browse:'Browse categories',search:'Search post, department or notification number',region:'Region',category:'Category',qualification:'Qualification',all:'All',central:'All India',tn:'Tamil Nadu',status:'Application status',openOnly:'Open only',allStatuses:'All statuses',applyBy:'Apply by',vacancies:'Vacancies',source:'Official source',lastChecked:'Last checked',save:'Save job',unsave:'Remove saved',details:'View details',noJobs:'No published vacancies yet',noJobsSub:'Only records that pass the official verification process will appear here.',demoWarning:'No live recruitment records are currently published. Please check official portals directly.',verified:'Verified',review:'Review required',notVerified:'Not verified',jobDetails:'Recruitment details',notification:'Official notification',apply:'Official application',overview:'Overview',eligibilityTitle:'Your eligibility profile',eligibilitySub:'Enter your details. Results are preliminary and depend on the rules recorded from each official notification.',dob:'Date of birth',degree:'Qualification',discipline:'Discipline / degree',categoryLabel:'Category',preferredRegion:'Preferred region',saveProfile:'Save profile',evaluate:'Check against published jobs',match:'Eligibility result',potential:'Potentially eligible',notEligible:'Not eligible',reviewRequired:'Review required',reason:'Reason',noProfile:'Add your eligibility profile to check matching jobs.',profileSaved:'Profile saved on this device.',events:'Exam and recruitment dates',noEvents:'No verified calendar events yet.',trackerSub:'Follow each opportunity from interest to result.',stage:'Application stage',change:'Update stage',addTracker:'Track this job',emptySaved:'No saved jobs',emptyTracker:'No tracked applications',emptySub:'Save or track a published opportunity to see it here.',reminders:'Local reminders',reminderSub:'Set a reminder for a saved job deadline. Reminders are stored on this device.',setReminder:'Remind me',reminderSet:'Reminder saved locally',noReminders:'No local reminders set.',language:'Language',theme:'Theme',light:'Light',dark:'Dark',system:'System default',export:'Export my data',import:'Import backup',dataPrivacy:'Your profile, saved jobs and tracker remain on this device.',offline:'Offline data',lastSync:'Last data update',noUpdate:'Not recorded',officialNote:'Always read the original official notification before applying. EXAM PULSE is not a recruiting authority.',back:'Back',allIndia:'All India',state:'State',salary:'Salary',age:'Age limit',fees:'Application fee',selection:'Selection process',dates:'Important dates',qualificationReq:'Educational qualification',eligibilityReq:'Eligibility',noInfo:'Not stated in structured data — read the official notice.',searchEmpty:'No matching jobs. Try changing your filters.',newReminder:'Choose a deadline reminder',daysBefore:'Days before deadline',oneDay:'1 day',threeDays:'3 days',sevenDays:'7 days',reminderPermission:'Browser notifications are optional. This app cannot guarantee background alerts.',unknown:'Not available',profileName:'Candidate profile',statusPublished:'Published',disclaimer:'Preliminary matching only. Final eligibility is decided by the recruiting authority.'},
@@ -13,20 +13,64 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString(state.lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):t('unknown');
 function loadLocal(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state.lang=x.lang||'en';state.theme=x.theme||'system';state.saved=Array.isArray(x.saved)?x.saved:[];state.tracker=x.tracker||{};state.reminders=x.reminders||[];state.profile=x.profile||null;state.reminders=x.reminders||[]}catch{}}
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify({lang:state.lang,theme:state.theme,saved:state.saved,tracker:state.tracker,profile:state.profile,reminders:state.reminders||[]}))}
+async function fetchJsonWithTimeout(url,timeoutMs=10000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status+' for '+url);
+  return await response.json();
+ }finally{clearTimeout(timer);}
+}
+function extractPublishedJobs(feed){
+ if(!feed||!Array.isArray(feed.jobs))throw Error('Invalid vacancy feed: jobs array missing');
+ return feed.jobs.filter(j=>j&&['published','verified'].includes(j.status));
+}
 async function loadData(){
- let nativeCached=null;
- if(window.ExamPulseSync){try{const cached=await window.ExamPulseSync.getCachedFeed();if(cached?.feed){const parsed=JSON.parse(cached.feed);if(Array.isArray(parsed.jobs))nativeCached=parsed;}}catch(e){console.warn('Native cache unavailable',e);}}
- const paths=[['jobs','./data/published-jobs.json'],['events','./data/exam-calendar.json'],['categories','./data/categories.json'],['sources','./data/sources.json'],['sourceChecks','./data/source-checks.json']];
+ state.dataMeta.loading=true;state.dataMeta.error=null;
+ let nativeCached=null,selectedFeed=null,selectedJobs=[];
+ try{
+  if(window.ExamPulseSync){
+   try{const cached=await window.ExamPulseSync.getCachedFeed();if(cached?.feed){const parsed=JSON.parse(cached.feed);if(Array.isArray(parsed.jobs)&&parsed.jobs.length)nativeCached=parsed;}}
+   catch(e){console.warn('Native cache unavailable',e);}
+  }
+  const feedSources=[
+   ['Live official feed','https://raw.githubusercontent.com/mahaveerfamily1224-cpu/EXAM-PULSE/main/app/data/published-jobs.json?refresh='+Date.now()],
+   ['Bundled offline feed','./data/published-jobs.json?build=0.8.1']
+  ];
+  for(const [label,url] of feedSources){
+   try{
+    const feed=await fetchJsonWithTimeout(url);
+    const jobs=extractPublishedJobs(feed);
+    if(jobs.length){selectedFeed=feed;selectedJobs=jobs;state.dataMeta.source=label;break;}
+    console.warn(label+' returned no published jobs; trying next source.');
+   }catch(error){console.warn(label+' unavailable:',error);}
+  }
+  if(!selectedJobs.length&&nativeCached){
+   const jobs=extractPublishedJobs(nativeCached);
+   if(jobs.length){selectedFeed=nativeCached;selectedJobs=jobs;state.dataMeta.source='Android background cache';}
+  }
+  if(selectedJobs.length){
+   state.jobs=selectedJobs;
+   state.dataMeta.lastCheck=selectedFeed.generated_at||null;
+   if(window.ExamPulseSync)window.ExamPulseSync.cacheFeed({feed:JSON.stringify(selectedFeed),updatedAt:selectedFeed.generated_at||''}).catch(()=>{});
+  }else if(!state.jobs.length){
+   state.dataMeta.error='The official vacancy feed could not be loaded. Check your connection and tap Refresh.';
+   state.dataMeta.source='Feed unavailable';
+  }
+ }catch(error){
+  console.error('Vacancy feed loading failed:',error);
+  if(!state.jobs.length)state.dataMeta.error='The official vacancy feed could not be loaded. Tap Refresh to try again.';
+ }finally{
+  state.dataMeta.loading=false;
+ }
+ const paths=[['events','./data/exam-calendar.json'],['categories','./data/categories.json'],['sources','./data/sources.json'],['sourceChecks','./data/source-checks.json']];
  for(const [key,url] of paths){
   try{
-   let response,data;
-   if(key==='jobs'){
-    try{response=await fetch('https://raw.githubusercontent.com/mahaveerfamily1224-cpu/EXAM-PULSE/main/app/data/published-jobs.json',{cache:'no-store'});if(!response.ok)throw Error('remote HTTP '+response.status);data=await response.json();state.dataMeta.source='Live GitHub feed';if(window.ExamPulseSync)window.ExamPulseSync.cacheFeed({feed:JSON.stringify(data),updatedAt:data.generated_at||''}).catch(()=>{});}
-    catch(remoteError){if(nativeCached){data=nativeCached;state.dataMeta.source='Android background cache';}else{response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('bundled HTTP '+response.status);data=await response.json();state.dataMeta.source='Bundled offline feed';}}
-   }else{response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();}
-   state[key]=key==='jobs'?(data.jobs||[]).filter(j=>j.status==='published'):key==='events'?(data.events||[]):key==='categories'?(data.categories||[]):key==='sources'?(data.sources||[]):(data.checks||[]);
-   if(key==='jobs')state.dataMeta.lastCheck=data.generated_at||nativeCached?.generated_at||null;
-  }catch(e){if(key==='jobs'&&nativeCached){state.jobs=(nativeCached.jobs||[]).filter(j=>j.status==='published');state.dataMeta.source='Android background cache';state.dataMeta.lastCheck=nativeCached.generated_at||null;}else state[key]=[];}
+   const data=await fetchJsonWithTimeout(url,7000);
+   const field={events:'events',categories:'categories',sources:'sources',sourceChecks:'checks'}[key];
+   state[key]=Array.isArray(data[field])?data[field]:[];
+  }catch(error){console.warn('Could not load '+key,error);if(!Array.isArray(state[key]))state[key]=[];}
  }
 }
 function pageHead(title,sub,action=''){return '<div class="page-head"><div><div class="eyebrow">EXAM PULSE / '+esc(t(state.page))+'</div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
