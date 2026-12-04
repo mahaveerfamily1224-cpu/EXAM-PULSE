@@ -114,7 +114,7 @@ try:
         values = ROOT / "android/app/src/main/res/values"
         values.mkdir(parents=True, exist_ok=True)
         (values / "ic_launcher_background.xml").write_text(
-            '<resources><color name="ic_launcher_background">#10243A</color></resources>\\n',
+            '<resources><color name="ic_launcher_background">#10243A</color></resources>\n',
             encoding="utf-8")
         adaptive = ROOT / "android/app/src/main/res/mipmap-anydpi-v26"
         adaptive.mkdir(parents=True, exist_ok=True)
