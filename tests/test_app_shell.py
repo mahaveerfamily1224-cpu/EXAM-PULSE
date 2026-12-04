@@ -42,7 +42,7 @@ class AppShellQualityTests(unittest.TestCase):
     def test_launcher_generator_builds_android_icons_from_png(self):
         generator = (ROOT / "scripts/configure_android_native.py").read_text(encoding="utf-8")
         self.assertIn('Image.open(icon_png)', generator)
-        self.assertIn('adaptive_sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}', generator)
+        self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
         self.assertIn('ic_launcher_foreground.png', generator)
 
     def test_vacancy_feed_contains_published_jobs_and_tnpsc_notice(self):
