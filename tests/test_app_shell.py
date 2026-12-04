@@ -36,11 +36,11 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("loadData().finally(safeRender)", app)
         self.assertIn("checkDueReminders();safeRender();loadData()", app)
 
-    def test_launcher_generator_builds_transparent_adaptive_foreground_at_android_sizes(self):
+    def test_launcher_generator_builds_android_icons_from_png(self):
         generator = (ROOT / "scripts/configure_android_native.py").read_text(encoding="utf-8")
-        self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
-        self.assertIn('foreground_svg = re.sub(r\'<rect width="512" height="512" rx="112" fill="[^"]+"\\s*/>\'', generator)
-
+        self.assertIn('Image.open(icon_png)', generator)
+        self.assertIn('adaptive_sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}', generator)
+        self.assertIn('ic_launcher_foreground.png', generator)
 
     def test_vacancy_feed_contains_published_jobs_and_tnpsc_notice(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
@@ -66,10 +66,9 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("ignoreSearch:true", sw)
 
     def test_launcher_icon_uses_the_user_provided_artwork(self):
-        icon = (APP / "assets/exam-pulse-icon.svg").read_text(encoding="utf-8")
-        self.assertIn("data:image/png;base64,", icon)
-        self.assertIn("<image", icon)
-        self.assertNotIn("<text", icon)
+        icon = APP / "assets/exam-pulse-icon.png"
+        self.assertTrue(icon.is_file())
+        self.assertEqual(icon.read_bytes()[:8], b"\\x89PNG\\r\\n\\x1a\\n")
 
     def test_tnrd_village_panchayat_secretary_is_published(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))

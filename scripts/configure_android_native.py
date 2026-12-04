@@ -106,17 +106,13 @@ try:
         for density, size in legacy_sizes.items():
             res = ROOT / "android/app/src/main/res" / f"mipmap-{density}"
             res.mkdir(parents=True, exist_ok=True)
-            rendered = artwork.resize((size, size), Image.Resampling.LANCZOS)
-            rendered.save(res / "ic_launcher.png", optimize=True)
-            rendered.save(res / "ic_launcher_round.png", optimize=True)
+            artwork.resize((size, size), Image.Resampling.LANCZOS).save(res / "ic_launcher.png", optimize=True)
+            artwork.resize((size, size), Image.Resampling.LANCZOS).save(res / "ic_launcher_round.png", optimize=True)
             adaptive_size = adaptive_sizes[density]
-            foreground = artwork.resize((adaptive_size, adaptive_size), Image.Resampling.LANCZOS)
-            foreground.save(res / "ic_launcher_foreground.png", optimize=True)
+            artwork.resize((adaptive_size, adaptive_size), Image.Resampling.LANCZOS).save(res / "ic_launcher_foreground.png", optimize=True)
     values = ROOT / "android/app/src/main/res/values"
     values.mkdir(parents=True, exist_ok=True)
-    (values / "ic_launcher_background.xml").write_text(
-        '<resources><color name="ic_launcher_background">#061B49</color></resources>\\n',
-        encoding="utf-8")
+    (values / "ic_launcher_background.xml").write_text('<resources><color name="ic_launcher_background">#061B49</color></resources>\\n', encoding="utf-8")
     adaptive = ROOT / "android/app/src/main/res/mipmap-anydpi-v26"
     adaptive.mkdir(parents=True, exist_ok=True)
     adaptive_xml = '''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
