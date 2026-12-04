@@ -1,17 +1,185 @@
 {
   "schema_version": "1.0.0",
   "sources": [
-    {"id":"upsc","name":"Union Public Service Commission","region":"IN","category":"central","url":"https://upsc.gov.in/","recruitment_url":"https://upsc.gov.in/","domain_allowlist":["upsc.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"ssc","name":"Staff Selection Commission","region":"IN","category":"central","url":"https://ssc.gov.in/","recruitment_url":"https://ssc.gov.in/","domain_allowlist":["ssc.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"ibps","name":"Institute of Banking Personnel Selection","region":"IN","category":"banking","url":"https://www.ibps.in/","recruitment_url":"https://www.ibps.in/","domain_allowlist":["ibps.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"sbi-careers","name":"State Bank of India Careers","region":"IN","category":"banking","url":"https://sbi.co.in/web/careers","recruitment_url":"https://sbi.co.in/web/careers/current-openings","domain_allowlist":["sbi.co.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"rbi-opportunities","name":"Reserve Bank of India Opportunities","region":"IN","category":"banking","url":"https://opportunities.rbi.org.in/","recruitment_url":"https://opportunities.rbi.org.in/scripts/vacancies.aspx","domain_allowlist":["opportunities.rbi.org.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"rrb-central","name":"Railway Recruitment Boards","region":"IN","category":"railways","url":"https://www.rrbcdg.gov.in/","recruitment_url":"https://www.rrbcdg.gov.in/","domain_allowlist":["rrbcdg.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"rrb-chennai","name":"Railway Recruitment Board Chennai","region":"TN","category":"railways","url":"https://www.rrbchennai.gov.in/","recruitment_url":"https://www.rrbchennai.gov.in/","domain_allowlist":["rrbchennai.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"tnpsc","name":"Tamil Nadu Public Service Commission","region":"TN","category":"tamil-nadu","url":"https://www.tnpsc.gov.in/","recruitment_url":"https://www.tnpsc.gov.in/","domain_allowlist":["tnpsc.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"tnusrb","name":"Tamil Nadu Uniformed Services Recruitment Board","region":"TN","category":"police-uniformed","url":"https://www.tnusrb.tn.gov.in/","recruitment_url":"https://www.tnusrb.tn.gov.in/","domain_allowlist":["tnusrb.tn.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"trb","name":"Teachers Recruitment Board Tamil Nadu","region":"TN","category":"teaching","url":"https://trb.tn.gov.in/","recruitment_url":"https://trb.tn.gov.in/","domain_allowlist":["trb.tn.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"mrb","name":"Medical Services Recruitment Board Tamil Nadu","region":"TN","category":"health","url":"https://mrb.tn.gov.in/","recruitment_url":"https://mrb.tn.gov.in/","domain_allowlist":["mrb.tn.gov.in"],"source_type":"official_portal","enabled":true,"verification_mode":"manual_review_required"},
-    {"id":"employment-news","name":"Employment News / Rozgar Samachar","region":"IN","category":"central","url":"https://employmentnews.gov.in/","recruitment_url":"https://employmentnews.gov.in/","domain_allowlist":["employmentnews.gov.in"],"source_type":"government_bulletin","enabled":true,"verification_mode":"corroboration_only"}
+    {
+      "id": "upsc",
+      "name": "Union Public Service Commission",
+      "region": "IN",
+      "category": "central",
+      "url": "https://upsc.gov.in/",
+      "recruitment_url": "https://upsc.gov.in/",
+      "domain_allowlist": [
+        "upsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ssc",
+      "name": "Staff Selection Commission",
+      "region": "IN",
+      "category": "central",
+      "url": "https://ssc.gov.in/",
+      "recruitment_url": "https://ssc.gov.in/",
+      "domain_allowlist": [
+        "ssc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ibps",
+      "name": "Institute of Banking Personnel Selection",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://www.ibps.in/",
+      "recruitment_url": "https://www.ibps.in/",
+      "domain_allowlist": [
+        "ibps.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sbi-careers",
+      "name": "State Bank of India Careers",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://sbi.co.in/web/careers",
+      "recruitment_url": "https://sbi.co.in/web/careers/current-openings",
+      "domain_allowlist": [
+        "sbi.co.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rbi-opportunities",
+      "name": "Reserve Bank of India Opportunities",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://opportunities.rbi.org.in/",
+      "recruitment_url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+      "domain_allowlist": [
+        "opportunities.rbi.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rrb-central",
+      "name": "Railway Recruitment Boards",
+      "region": "IN",
+      "category": "railways",
+      "url": "https://www.rrbcdg.gov.in/",
+      "recruitment_url": "https://www.rrbcdg.gov.in/",
+      "domain_allowlist": [
+        "rrbcdg.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rrb-chennai",
+      "name": "Railway Recruitment Board Chennai",
+      "region": "TN",
+      "category": "railways",
+      "url": "https://www.rrbchennai.gov.in/",
+      "recruitment_url": "https://www.rrbchennai.gov.in/",
+      "domain_allowlist": [
+        "rrbchennai.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tnpsc",
+      "name": "Tamil Nadu Public Service Commission",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://www.tnpsc.gov.in/",
+      "recruitment_url": "https://www.tnpsc.gov.in/",
+      "domain_allowlist": [
+        "tnpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tnusrb",
+      "name": "Tamil Nadu Uniformed Services Recruitment Board",
+      "region": "TN",
+      "category": "police-uniformed",
+      "url": "https://www.tnusrb.tn.gov.in/",
+      "recruitment_url": "https://www.tnusrb.tn.gov.in/",
+      "domain_allowlist": [
+        "tnusrb.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "trb",
+      "name": "Teachers Recruitment Board Tamil Nadu",
+      "region": "TN",
+      "category": "teaching",
+      "url": "https://trb.tn.gov.in/",
+      "recruitment_url": "https://trb.tn.gov.in/",
+      "domain_allowlist": [
+        "trb.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mrb",
+      "name": "Medical Services Recruitment Board Tamil Nadu",
+      "region": "TN",
+      "category": "health",
+      "url": "https://mrb.tn.gov.in/",
+      "recruitment_url": "https://mrb.tn.gov.in/",
+      "domain_allowlist": [
+        "mrb.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "employment-news",
+      "name": "Employment News / Rozgar Samachar",
+      "region": "IN",
+      "category": "central",
+      "url": "https://employmentnews.gov.in/",
+      "recruitment_url": "https://employmentnews.gov.in/",
+      "domain_allowlist": [
+        "employmentnews.gov.in"
+      ],
+      "source_type": "government_bulletin",
+      "enabled": true,
+      "verification_mode": "corroboration_only"
+    }
+  ],
+  "discovery_sources": [
+    {
+      "id": "tamilanguide",
+      "name": "Tamilanguide",
+      "url": "https://tamilanguide.in/",
+      "region": "IN",
+      "category": "discovery",
+      "source_type": "secondary_discovery",
+      "enabled": true,
+      "verification_mode": "discovery_only_official_verification_required"
+    }
   ]
 }
