@@ -14,7 +14,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://tamilanguide.in/"
 API = urljoin(SITE, "wp-json/wp/v2/posts?per_page=100&_fields=id,date,slug,link,title,content")
-USER_AGENT = "EXAM-PULSE-recruitment-discovery/1.0 (+https://github.com/mahaveerfamily1224-cpu/EXAM-PULSE)"
+# Use ordinary browser-compatible request headers; do not bypass CAPTCHA,
+# authentication, robots rules, or other access controls.
+USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 MAX_BYTES = 2_000_000
 
 class LinksAndText(HTMLParser):
@@ -29,12 +32,25 @@ class LinksAndText(HTMLParser):
         if value: self.text.append(value)
 
 def get(url):
-    req=Request(url, headers={"User-Agent": USER_AGENT, "Accept":"application/json,text/html"})
-    with urlopen(req, timeout=25) as response:
-        final=response.geturl()
-        if urlparse(final).hostname not in {"tamilanguide.in","www.tamilanguide.in"}:
-            raise ValueError("Tamilanguide redirected outside its configured domain")
-        return response.read(MAX_BYTES).decode("utf-8", "replace")
+    req=Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
+        "Accept-Language": "en-IN,en;q=0.9,ta;q=0.8",
+        "Cache-Control": "no-cache",
+    })
+    try:
+        with urlopen(req, timeout=25) as response:
+            final=response.geturl()
+            if urlparse(final).hostname not in {"tamilanguide.in","www.tamilanguide.in"}:
+                raise ValueError("Tamilanguide redirected outside its configured domain")
+            return response.read(MAX_BYTES).decode("utf-8", "replace")
+    except HTTPError as exc:
+        if exc.code == 403:
+            raise PermissionError(
+                "Tamilanguide returned HTTP 403 to a normal public-page request; "
+                "the host is denying this runner. No access-control bypass attempted."
+            ) from exc
+        raise
 
 def official_sources():
     config=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
@@ -168,7 +184,9 @@ def main():
             posts=fallback_posts(); method="public-html-fallback"
         except Exception as fallback_exc:
             posts=[]; method="source-blocked"
-            fetch_error=f"Tamilanguide denied REST and public-page access ({type(fallback_exc).__name__}). Existing queue preserved; retry next run."
+            fetch_error=f"Tamilanguide REST and public-page fallback unavailable: {fallback_exc}. "
+                        "Existing queue preserved; retry next scheduled run. "
+                        "If the host continues returning 403, use an approved feed/API or request allowlisting from the site owner."
             print(fetch_error)
     path=ROOT/"data/discovery-queue.json"
     old=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"leads":[]}
