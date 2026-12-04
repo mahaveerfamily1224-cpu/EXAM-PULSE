@@ -32,7 +32,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Discover recruitment leads from Tamilanguide
+        id: tamilanguide
+        continue-on-error: true
         run: python scripts/discover_jobs.py
+      - name: Report Tamilanguide discovery warning
+        if: steps.tamilanguide.outcome == 'failure'
+        run: echo "::warning::Tamilanguide discovery failed; its existing queue is preserved. Official portal discovery will continue."
       - name: Discover notice links from official recruitment portals
         run: python scripts/discover_official_portals.py
       - name: Verify official-domain links
