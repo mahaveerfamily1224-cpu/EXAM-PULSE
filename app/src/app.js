@@ -68,7 +68,7 @@ function wire(){document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()
 function filter(){const box=document.getElementById('job-results');if(box)box.innerHTML=renderJobResults();wireCards()}
 function wireCards(){document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>save(b.dataset.save))}
 document.getElementById('language-toggle').onclick=()=>{state.lang=state.lang==='en'?'ta':'en';persist();render()};document.getElementById('theme-toggle').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';persist();render()};document.getElementById('profile-shortcut').onclick=()=>go('profile');document.getElementById('menu-toggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
-window.addEventListener('visibilitychange',()=>{if(!document.hidden)loadData().then(safeRender)});window.addEventListener('examPulseSyncRequested',()=>loadData().then(safeRender));loadLocal();checkDueReminders();loadData().finally(safeRender);if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('visibilitychange',()=>{if(!document.hidden)loadData().then(safeRender)});window.addEventListener('examPulseSyncRequested',()=>loadData().then(safeRender));loadLocal();checkDueReminders();safeRender();loadData().finally(safeRender);if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 
 /* EXAM PULSE Phase 5–8 quality upgrades: offline-first UI, safer matching and Android navigation. */
