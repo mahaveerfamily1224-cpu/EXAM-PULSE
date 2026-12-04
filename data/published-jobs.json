@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T12:06:06.837558+00:00",
+  "generated_at": "2026-12-04T13:20:00Z",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -435,6 +435,33 @@
       "summary_en": "130 estimated contractual Staff Nurse vacancies in CEmONC, SNCU and PICU institutions. Apply by 7 December 2026 at 5:00 PM.",
       "summary_ta": "சென்னை மாநகராட்சியில் CEmONC, SNCU மற்றும் PICU மையங்களுக்கு 130 மதிப்பிடப்பட்ட ஒப்பந்த Staff Nurse பணியிடங்கள். கடைசி நாள் 07-12-2026 மாலை 5 மணி.",
       "data_note": "Official GCC/NHM PDF says 130 estimated vacancies, liable to change. Consolidated remuneration ₹21,000/month; temporary contractual engagement, not permanent government service. Application deadline 7-Dec-2026 5:00 PM."
+    },
+    {
+      "id": "tnrd-village-panchayat-secretary-2026",
+      "organization": "Tamil Nadu Rural Development and Panchayat Raj Department (TNRD)",
+      "post_title": "Village Panchayat Secretary – District-wise Recruitment 2026",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "source_id": "tnrd",
+      "source_type": "official",
+      "notification_date": "2026-12-04",
+      "official_notification_url": "https://tnrd.tn.gov.in/project/Recruitment_Report/ps_communal_category_wise_vacancy_details_roaster.php",
+      "application_url": "https://tnrd.tn.gov.in/project/recruitment/Application_form_ps_Display.php",
+      "application_start": "2026-12-04",
+      "application_end": "2026-12-18",
+      "vacancies": null,
+      "qualification_summary": "SSLC (10th) pass; Tamil language qualification and other district/post-specific conditions apply. Check the official district notification and roster.",
+      "qualification_level": "10th pass",
+      "location": "Tamil Nadu (district-wise recruitment; check district roster)",
+      "selection_process": "Shortlisting and interview/document verification as stated in the district notification.",
+      "status": "published",
+      "last_checked_at": "2026-12-04T18:45:00+05:30",
+      "verified_at": "2026-12-04T18:45:00+05:30",
+      "reviewed_by": "TNRD official recruitment portal and district-wise vacancy roster",
+      "verification_checklist": true,
+      "summary_en": "TNRD Village Panchayat Secretary recruitment is open through the official portal. District-wise vacancy roster and online application are available; apply by 18 December 2026.",
+      "summary_ta": "TNRD கிராம ஊராட்சி செயலாளர் பணியிடங்களுக்கு மாவட்ட வாரியான காலியிட விவரங்கள் மற்றும் ஆன்லைன் விண்ணப்பம் அதிகாரப்பூர்வ இணையதளத்தில் உள்ளன. கடைசி நாள் 18-12-2026.",
+      "data_note": "Vacancy count is intentionally not stated because district-wise notices/rosters may be updated and aggregate totals differ across secondary reports. Check the official TNRD roster and district notification before applying. Applications are online only."
     }
   ]
 }
