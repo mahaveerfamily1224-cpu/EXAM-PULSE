@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths: ["app/**", "package.json", "capacitor.config.json", "scripts/configure_android_native.py", ".github/workflows/build-android.yml"]
-  workflow_dispatch
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
