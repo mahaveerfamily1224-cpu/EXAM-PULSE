@@ -112,7 +112,7 @@ try:
             artwork.resize((adaptive_size, adaptive_size), Image.Resampling.LANCZOS).save(res / "ic_launcher_foreground.png", optimize=True)
     values = ROOT / "android/app/src/main/res/values"
     values.mkdir(parents=True, exist_ok=True)
-    (values / "ic_launcher_background.xml").write_text('<resources><color name="ic_launcher_background">#061B49</color></resources>\\n', encoding="utf-8")
+    (values / "ic_launcher_background.xml").write_text('<resources><color name="ic_launcher_background">#061B49</color></resources>', encoding="utf-8")
     adaptive = ROOT / "android/app/src/main/res/mipmap-anydpi-v26"
     adaptive.mkdir(parents=True, exist_ok=True)
     adaptive_xml = '''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
