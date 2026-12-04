@@ -44,4 +44,12 @@ if (Capacitor.isNativePlatform()) {
   }
 }
 
-await import('./app.js');
+try {
+  await import('./app.js');
+} catch (error) {
+  console.error('EXAM PULSE startup failed:', error);
+  const root = document.getElementById('view');
+  if (root) {
+    root.innerHTML = '<section class="panel" role="alert"><h1>EXAM PULSE could not start</h1><p>The app encountered a startup error. Please close and reopen the app. If this continues, send the support team this error code:</p><code>APP_STARTUP_ERROR</code></section>';
+  }
+}
