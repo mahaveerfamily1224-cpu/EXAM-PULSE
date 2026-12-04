@@ -104,7 +104,7 @@ try:
         # at Android's 108dp safe-canvas size for each density.
         legacy_sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
         adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}
-        foreground_svg = re.sub(r'<rect width="512" height="512" rx="112" fill="[^"]+"\\s*/>', '', svg, count=1)
+        foreground_svg = re.sub(r'<rect width="512" height="512" rx="112" fill="[^"]+"\s*/>', '', svg, count=1)
         for density, size in legacy_sizes.items():
             res = ROOT / "android/app/src/main/res" / f"mipmap-{density}"
             res.mkdir(parents=True, exist_ok=True)
