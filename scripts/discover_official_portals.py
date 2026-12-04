@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
-WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|exam|corrigendum|short.?notice|selection|application|post.?wise",re.I)
+WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|exam|corrigendum|short.?notice|selection|application|post.?wise|press.?release|direct.?recruitment|combined technical services|group.?[ivx]+",re.I)
 class Parser(HTMLParser):
     def __init__(self): super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]
     def handle_starttag(self,tag,attrs):
@@ -36,7 +36,7 @@ def extract_candidates(source,page_html,checked_at):
         if parsed.scheme!="https" or not allowed(url,source.get("domain_allowlist",[])): continue
         row_text=a.get("row_text","")
         label=row_text or a["text"] or parsed.path.rsplit("/",1)[-1] or "Official portal notice"
-        focused_notifications="notification" in (base.lower()) or "recruitment" in (base.lower()) or "career" in (base.lower())
+        focused_notifications=any(term in base.lower() for term in ("notification","recruitment","career","press_release","press-release","pressrelease"))
         is_document=parsed.path.lower().endswith((".pdf",".doc",".docx"))
         if not WORDS.search(label+" "+parsed.path) and not (focused_notifications and is_document): continue
         url=url.split("#",1)[0]
