@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: exam-pulse-recruitment-pipeline
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   discover-verify-publish:
