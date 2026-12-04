@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T15:00:00+05:30",
-  "last_source_check_at": "2026-12-04T15:00:00+05:30",
+  "generated_at": "2026-12-04T16:30:00+05:30",
+  "last_source_check_at": "2026-12-04T16:30:00+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -326,6 +326,36 @@
       "summary_en": "TNPSC Notification 14/2026: 1,166 vacancies across technical and specialist posts. Applications open 8 December 2026 and close 6 January 2027.",
       "summary_ta": "TNPSC அறிவிப்பு 14/2026: தொழில்நுட்ப மற்றும் சிறப்புப் பதவிகளில் மொத்தம் 1,166 காலியிடங்கள். விண்ணப்பம் 08.12.2026 முதல் 06.01.2027 வரை.",
       "data_note": "The notification lists 1,166 tentative vacancies. The exam date will be announced later. Eligibility, qualifications and maximum age are post-specific; read the official 77-page notification."
+    },
+    {
+      "id": "aiims-madurai-pts-ii-icope-mtm-2026",
+      "organization": "All India Institute of Medical Sciences (AIIMS), Madurai",
+      "post_title": "Project Technical Support II – ICOPE-MTM Research Project (Contract)",
+      "region": "TN",
+      "category": "health",
+      "source_id": "aiims-madurai",
+      "source_type": "official",
+      "notification_number": "AIIMS-MDU/IRC/EM-Funded/ICMR/2024/08",
+      "notification_date": "2026-11-25",
+      "official_notification_url": "https://www.aiimsmadurai.edu.in/downloads/2026/ICMR/CP%20507%20_Vacancy%20Notification.pdf",
+      "application_url": "https://shorturl.at/uliFh",
+      "application_start": "2026-11-25",
+      "application_end": "2026-12-05",
+      "vacancies": 1,
+      "qualification_summary": "12th in Science + Diploma (MLT/DMLT/Engineering or equivalent) + 5 years' relevant experience; OR a 3-year B.Sc. in specified science/health subjects + 2 years' relevant experience, or relevant postgraduate qualification. Tamil and English communication required.",
+      "qualification_level": "diploma/graduate + experience",
+      "age_max": 35,
+      "age_cutoff_date": "2026-12-05",
+      "location": "Vellore site, Tamil Nadu; project travel may include Madurai, Villupuram and Kanyakumari",
+      "selection_process": "Written assessment, hands-on exercise and interview; document verification.",
+      "status": "verified",
+      "last_checked_at": "2026-12-04T16:30:00+05:30",
+      "verified_at": "2026-12-04T16:30:00+05:30",
+      "reviewed_by": "EXAM PULSE review of official AIIMS Madurai vacancy notification",
+      "verification_checklist": true,
+      "summary_en": "One OBC Project Technical Support II contract vacancy for the ICMR-funded ICOPE-MTM project. Apply by 5 December 2026, 5:00 PM. This is a time-bound project role, not a regular/permanent government post.",
+      "summary_ta": "AIIMS மதுரை ICMR திட்டத்தில் ஒரு Project Technical Support II ஒப்பந்தப் பணி. விண்ணப்பிக்க கடைசி நாள் 05-12-2026 மாலை 5 மணி. இது நிரந்தர அரசு வேலை அல்ல; திட்டகால ஒப்பந்தப் பணி.",
+      "data_note": "Official AIIMS Madurai notification dated 25-Nov-2026. One OBC-reserved post; 18-month project duration, initial appointment 11 months. Remuneration ₹20,000 + 20% HRA per month. Posting at CMC Vellore with project travel to other Tamil Nadu districts. Application deadline 5-Dec-2026 5:00 PM; interview/assessment 9-Dec-2026 9:00 AM. Read the official PDF for category, experience and other conditions."
     }
   ]
 }
