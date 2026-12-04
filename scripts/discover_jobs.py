@@ -172,16 +172,83 @@ def fallback_posts():
             print(f"Skipping Tamilanguide page {url}: {type(exc).__name__}")
     return result
 
+
+class TableArticleLinks(HTMLParser):
+    """Collect same-site article links found inside recruitment listing tables."""
+    def __init__(self):
+        super().__init__()
+        self.table_depth = 0
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.table_depth += 1
+        elif tag == "a" and self.table_depth:
+            href = dict(attrs).get("href")
+            if href:
+                self.links.append(href)
+    def handle_endtag(self, tag):
+        if tag == "table" and self.table_depth:
+            self.table_depth -= 1
+
+def listing_table_posts():
+    """Supplement WordPress API posts with article links shown in current listing tables."""
+    listing_pages = [SITE] + [urljoin(SITE, f"page/{n}/") for n in range(2, 9)]
+    listing_pages += [urljoin(SITE, "tn-govt-jobs-2019-2020/"),
+                      urljoin(SITE, "govt-jobs-apply-link/")]
+    article_urls = []
+    for listing_url in listing_pages:
+        try:
+            parser = TableArticleLinks()
+            parser.feed(get(listing_url))
+            for href in parser.links:
+                absolute = urljoin(listing_url, html.unescape(href))
+                parsed = urlparse(absolute)
+                host = (parsed.hostname or "").lower()
+                path = parsed.path.strip("/")
+                if (parsed.scheme == "https"
+                    and host in {"tamilanguide.in", "www.tamilanguide.in"}
+                    and path and "/" not in path
+                    and not path.lower().startswith(("page-", "category-", "tag-"))
+                    and absolute not in article_urls):
+                    article_urls.append(absolute)
+        except Exception as exc:
+            print(f"Listing page unavailable {listing_url}: {type(exc).__name__}")
+    posts = []
+    for article_url in article_urls[:180]:
+        try:
+            page = get(article_url)
+            parser = LinksAndText()
+            parser.feed(page)
+            title = parser.text[0] if parser.text else urlparse(article_url).path.strip("/")
+            posts.append({
+                "slug": urlparse(article_url).path.strip("/"),
+                "link": article_url,
+                "title": {"rendered": title},
+                "content": {"rendered": page},
+                "date": None
+            })
+        except Exception as exc:
+            print(f"Skipping listing article {article_url}: {type(exc).__name__}")
+    return posts
+
 def main():
     checked=datetime.now(timezone.utc).isoformat()
     sources=official_sources()
     fetch_error=None
     try:
-        posts=rest_posts(); method="wordpress-rest-api"
+        posts=rest_posts(); method="wordpress-rest-api+listing-tables"
+        # The REST endpoint can omit archive-table listings. Supplement it with
+        # same-domain article links embedded in current and paginated job tables.
+        table_posts=listing_table_posts()
+        by_url={x.get("link"):x for x in posts if x.get("link")}
+        for item in table_posts:
+            by_url.setdefault(item["link"],item)
+        posts=list(by_url.values())
+        print(f"Listing-table supplement found {len(table_posts)} article pages.")
     except Exception as exc:
         print(f"WordPress API unavailable ({type(exc).__name__}); trying public listing HTML.")
         try:
-            posts=fallback_posts(); method="public-html-fallback"
+            posts=fallback_posts()+listing_table_posts(); method="public-html-fallback+listing-tables"
         except Exception as fallback_exc:
             posts=[]; method="source-blocked"
             fetch_error = (
