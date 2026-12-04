@@ -92,4 +92,22 @@ if "androidx.work:work-runtime" not in text:
   text, count = re.subn(r"dependencies\s*\{", lambda m: m.group(0) + '\n    implementation "androidx.work:work-runtime:2.9.1"', text, count=1)
   if count != 1: raise SystemExit("Could not find app dependencies block")
   gradle.write_text(text, encoding="utf-8")
+
+# Render the branded SVG into native Android launcher icon resources.
+try:
+    import cairosvg
+    import io
+    from PIL import Image
+    icon_svg = ROOT / "app/assets/exam-pulse-icon.svg"
+    if icon_svg.exists():
+        for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
+            res = ROOT / "android/app/src/main/res" / f"mipmap-{density}"
+            res.mkdir(parents=True, exist_ok=True)
+            png = cairosvg.svg2png(url=str(icon_svg), output_width=size, output_height=size)
+            (res / "ic_launcher.png").write_bytes(png)
+            (res / "ic_launcher_round.png").write_bytes(png)
+        print("Generated branded Android launcher icons from EXAM PULSE SVG.")
+except Exception as exc:
+    raise SystemExit("Could not generate Android launcher icons: " + str(exc))
+
 print("Configured WorkManager background feed sync.")
