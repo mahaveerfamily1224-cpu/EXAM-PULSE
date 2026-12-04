@@ -11,7 +11,7 @@ class AppShellQualityTests(unittest.TestCase):
     def test_manifest_is_valid_json_and_declares_icon(self):
         manifest = json.loads((APP / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "EXAM PULSE")
-        self.assertEqual(manifest["version"], "0.7.0")
+        self.assertEqual(manifest["version"], "0.8.1")
         icon = APP / manifest["icons"][0]["src"].removeprefix("./")
         self.assertTrue(icon.is_file(), "Manifest icon path must exist")
         ET.parse(icon)
@@ -40,6 +40,35 @@ class AppShellQualityTests(unittest.TestCase):
         generator = (ROOT / "scripts/configure_android_native.py").read_text(encoding="utf-8")
         self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
         self.assertIn('foreground_svg = re.sub(r\'<rect width="512" height="512" rx="112" fill="[^"]+"\\s*/>\'', generator)
+
+
+    def test_vacancy_feed_contains_published_jobs_and_tnpsc_notice(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(feed["jobs"]), 0, "Bundled app feed must never be empty in this release")
+        self.assertTrue(all(job.get("status") in {"published", "verified"} for job in feed["jobs"]))
+        tnpsc = [job for job in feed["jobs"] if job.get("id") == "tnpsc-cts-non-interview-ii-2026"]
+        self.assertEqual(len(tnpsc), 1)
+        self.assertEqual(tnpsc[0]["status"], "published")
+
+    def test_loader_validates_feed_and_has_fallback_and_timeout(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("async function fetchJsonWithTimeout", app)
+        self.assertIn("function extractPublishedJobs", app)
+        self.assertIn("Bundled offline feed", app)
+        self.assertIn("Android background cache", app)
+        self.assertIn("refresh-jobs", app)
+
+    def test_service_worker_cache_version_is_bumped_and_bundled(self):
+        sw = (APP / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("exam-pulse-shell-v2", sw)
+        self.assertIn("exam-pulse-data-v2", sw)
+        self.assertIn("./app.bundle.js", sw)
+
+    def test_launcher_icon_is_simple_ep_pulse_mark(self):
+        icon = (APP / "assets/exam-pulse-icon.svg").read_text(encoding="utf-8")
+        self.assertIn(">EP</text>", icon)
+        self.assertIn("23D6B7", icon)
+        self.assertNotIn("M142 88h170", icon)
 
     def test_tamil_nadu_verified_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
