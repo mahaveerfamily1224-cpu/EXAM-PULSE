@@ -184,9 +184,11 @@ def main():
             posts=fallback_posts(); method="public-html-fallback"
         except Exception as fallback_exc:
             posts=[]; method="source-blocked"
-            fetch_error=f"Tamilanguide REST and public-page fallback unavailable: {fallback_exc}. "
-                        "Existing queue preserved; retry next scheduled run. "
-                        "If the host continues returning 403, use an approved feed/API or request allowlisting from the site owner."
+            fetch_error = (
+                f"Tamilanguide REST and public-page fallback unavailable: {fallback_exc}. "
+                "Existing queue preserved; retry next scheduled run. "
+                "If the host continues returning 403, use an approved feed/API or request allowlisting from the site owner."
+            )
             print(fetch_error)
     path=ROOT/"data/discovery-queue.json"
     old=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"leads":[]}
