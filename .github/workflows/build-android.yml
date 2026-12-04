@@ -27,7 +27,9 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Generate Android project
         run: npx cap add android
-      - name: Add native background feed sync
+      - name: Install SVG icon renderer
+        run: python -m pip install --quiet cairosvg pillow
+      - name: Add native background feed sync and branded launcher icons
         run: python scripts/configure_android_native.py
       - name: Configure Firebase Android app (optional)
         env:
