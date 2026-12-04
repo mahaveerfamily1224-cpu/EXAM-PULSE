@@ -33,6 +33,7 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("function safeRender()", app)
         self.assertIn("APP_RENDER_ERROR", app)
         self.assertIn("loadData().finally(safeRender)", app)
+        self.assertIn("checkDueReminders();safeRender();loadData()", app)
 
     def test_tamil_nadu_verified_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
