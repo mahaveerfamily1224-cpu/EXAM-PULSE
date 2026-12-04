@@ -60,19 +60,20 @@ def allowed(url, domains):
 
 
 def parse_openings(html, source, today=None):
+    import html as html_lib
     today = today or date.today()
-    parser = TableParser()
-    parser.feed(html)
     jobs = []
-    for row in parser.rows:
-        links = [x for x in row["links"] if x.get("href") and x.get("text")]
-        if not links:
+    rows = re.findall(r"(?is)<tr\\b[^>]*>(.*?)</tr>", html)
+    for row_html in rows:
+        anchors = re.findall(r"""(?is)<a\\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", row_html)
+        if not anchors:
             continue
-        link = links[0]
-        title = re.sub(r"\\s+", " ", link["text"]).strip()
+        href, raw_title = anchors[0]
+        title = re.sub(r"\\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()
         if not title or EXCLUDED.search(title):
             continue
-        dates = DATE_RE.findall(" ".join(row["cells"]) + " " + title)
+        row_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", row_html))
+        dates = DATE_RE.findall(row_text)
         if len(dates) < 2:
             continue
         try:
@@ -82,7 +83,7 @@ def parse_openings(html, source, today=None):
             continue
         if end < today or end < start:
             continue
-        apply_url = urljoin(IBPS_URL, link["href"])
+        apply_url = urljoin(IBPS_URL, href)
         if not allowed(apply_url, source.get("domain_allowlist", [])):
             continue
         upper = title.upper()
@@ -127,7 +128,6 @@ def parse_openings(html, source, today=None):
             "data_note": "Imported from IBPS's official ongoing-recruitments table. Vacancy count and post-wise eligibility are not inferred; consult the linked official notice."
         })
     return jobs
-
 
 def fetch_page():
     req = Request(IBPS_URL, headers={"User-Agent": "EXAM-PULSE/1.0 (+official recruitment feed)", "Accept": "text/html"})
