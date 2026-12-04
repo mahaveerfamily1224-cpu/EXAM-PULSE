@@ -1,6 +1,6 @@
 """Check official discovery links concurrently; reachability is not factual verification."""
 import json
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -17,7 +17,7 @@ def check_link(item, checked):
               "reachable": False, "http_status": None, "content_type": None, "note": ""}
     try:
         req = Request(url, headers={"User-Agent": UA, "Range": "bytes=0-1023"})
-        with urlopen(req, timeout=8) as response:
+        with urlopen(req, timeout=6) as response:
             final = response.geturl()
             host = (urlparse(final).hostname or "").lower()
             if urlparse(final).scheme != "https" or host != urlparse(url).hostname:
@@ -38,36 +38,57 @@ def main():
     path = ROOT / "data/discovery-queue.json"
     payload = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"leads": []}
     checked = datetime.now(timezone.utc).isoformat()
-    pending = []
+
+    # Verify each unique official URL once, even when several discovery leads point to it.
+    lead_items = {}
+    unique_items = {}
     for lead in payload.get("leads", []):
         if lead.get("status") in {"rejected", "published"}:
             continue
+        lead_id = lead["id"]
+        lead_items[lead_id] = []
         for item in lead.get("detected_official_links", []):
-            pending.append((lead["id"], item))
-    with ThreadPoolExecutor(max_workers=16) as pool:
-        futures = [(lead_id, pool.submit(check_link, item, checked)) for lead_id, item in pending]
-        results_by_lead = {}
-        for lead_id, future in futures:
+            key = (item["source_id"], item["url"])
+            lead_items[lead_id].append(key)
+            unique_items.setdefault(key, item)
+
+    results_by_key = {}
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        futures = {pool.submit(check_link, item, checked): key for key, item in unique_items.items()}
+        for future in as_completed(futures):
+            key = futures[future]
             try:
-                results_by_lead.setdefault(lead_id, []).append(future.result(timeout=10))
+                results_by_key[key] = future.result()
             except Exception as exc:
-                results_by_lead.setdefault(lead_id, []).append({
-                    "url": "", "source_id": "", "checked_at": checked, "reachable": False,
-                    "http_status": None, "content_type": None, "note": "Check failed: " + type(exc).__name__
-                })
+                results_by_key[key] = {
+                    "url": unique_items[key]["url"],
+                    "source_id": key[0],
+                    "checked_at": checked,
+                    "reachable": False,
+                    "http_status": None,
+                    "content_type": None,
+                    "note": "Check failed: " + type(exc).__name__
+                }
+
     for lead in payload.get("leads", []):
         if lead.get("status") in {"rejected", "published"}:
             continue
-        results = results_by_lead.get(lead["id"], [])
+        results = [results_by_key[key] for key in lead_items.get(lead["id"], [])]
         lead["official_link_checks"] = results
         if lead.get("status") not in {"verified", "published", "rejected"}:
             lead["status"] = "needs_review" if not results or not any(x["reachable"] for x in results) else "official_link_reachable_review_required"
+
     payload["last_verification_check_at"] = checked
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    total = sum(len(x.get("official_link_checks", [])) for x in payload.get("leads", []))
-    passed = sum(x.get("reachable", False) for lead in payload.get("leads", []) for x in lead.get("official_link_checks", []))
-    print(f"Checked {total} official links concurrently; {passed} reachable. Source authenticity is not confused with vacancy eligibility.")
-    
+    payload["official_link_verification"] = {
+        "unique_links_checked": len(unique_items),
+        "reachable_links": sum(x.get("reachable", False) for x in results_by_key.values()),
+        "failed_links": sum(not x.get("reachable", False) for x in results_by_key.values())
+    }
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print(f"Checked {len(unique_items)} unique official links concurrently; "
+          f"{payload['official_link_verification']['reachable_links']} reachable. "
+          "Source authenticity is not confused with vacancy eligibility.")
+
 
 if __name__ == "__main__":
     main()
