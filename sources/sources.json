@@ -841,6 +841,20 @@
       "source_type": "official_portal",
       "enabled": false,
       "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tnpsc-press-releases",
+      "name": "Tamil Nadu Public Service Commission — Press Releases",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tnpsc.gov.in/English/press_releases.aspx",
+      "recruitment_url": "https://tnpsc.gov.in/English/press_releases.aspx",
+      "domain_allowlist": [
+        "tnpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "official_notification_review"
     }
   ],
   "discovery_sources": [
