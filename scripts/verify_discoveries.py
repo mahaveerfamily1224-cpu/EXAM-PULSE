@@ -63,7 +63,7 @@ def main():
         if lead.get("status") not in {"verified", "published", "rejected"}:
             lead["status"] = "needs_review" if not results or not any(x["reachable"] for x in results) else "official_link_reachable_review_required"
     payload["last_verification_check_at"] = checked
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     total = sum(len(x.get("official_link_checks", [])) for x in payload.get("leads", []))
     passed = sum(x.get("reachable", False) for lead in payload.get("leads", []) for x in lead.get("official_link_checks", []))
     print(f"Checked {total} official links concurrently; {passed} reachable. Source authenticity is not confused with vacancy eligibility.")
