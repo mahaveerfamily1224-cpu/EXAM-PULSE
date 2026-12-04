@@ -8,7 +8,7 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--input",default="data/jobs.json"); ap.add_argument("--out",default="data/published-jobs.json"); args=ap.parse_args()
     payload=json.loads((ROOT/args.input).read_text(encoding="utf-8"))
     sources=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))["sources"]
-    by_id={s["id"]:s for s in sources if s.get("enabled") and s.get("verification_mode")=="manual_review_required"}
+    by_id={s["id"]:s for s in sources if s.get("enabled") and s.get("source_type")=="official_portal" and s.get("verification_mode") in {"manual_review_required","official_notification_review"}}
     published=[]
     for job in payload.get("jobs",[]):
         if job.get("status")!="verified": continue
