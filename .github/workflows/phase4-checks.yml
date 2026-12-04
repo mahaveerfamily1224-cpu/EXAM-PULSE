@@ -20,7 +20,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check JavaScript syntax
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+      - name: Bundle the complete app entry point
+        run: npm run build:app
+      - name: Check application JavaScript syntax
         run: node --check app/src/app.js
       - name: Run Python data-engine tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
