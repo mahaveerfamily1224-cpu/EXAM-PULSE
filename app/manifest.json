@@ -7,7 +7,7 @@
   "theme_color": "#10243A",
   "description": "Government exam and recruitment discovery app",
   "lang": "en",
-  "version": "0.7.0",
+  "version": "0.8.1",
   "icons": [
     {
       "src": "./assets/exam-pulse-icon.svg",
