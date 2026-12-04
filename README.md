@@ -63,3 +63,17 @@ Before a public release:
 6. Test the signed release on a clean device before Play Store submission.
 
 The current workflow produces a **debug APK for testing**, not a Play Store-ready signed release. Background reminders are not guaranteed; the app does not currently include a server or push-notification service.
+
+
+## Shared feed and Android background refresh
+
+- The daily cloud discovery workflow is scheduled for **13:00 IST**. It updates the single public published-jobs feed for every installation.
+- The Android build includes a native WorkManager task that fetches that same feed in the background. Android enforces a 15-minute minimum periodic interval and may delay execution because of Doze, battery optimization, network availability, or force-stop; it is not an exact 13:00 device timer.
+- When the app is opened or returns to the foreground, it refreshes the live feed and updates the native offline cache. If the network is unavailable, the last cached feed is used.
+- Optional Firebase Cloud Messaging topic alerts use the topic `exam_pulse_all_users`. Users opt in from Profile & settings after Firebase is configured.
+- To enable FCM, add two GitHub Actions repository secrets:
+  1. `FIREBASE_ANDROID_CONFIG_JSON`: the complete Android `google-services.json` file contents for package `in.exampulse.app`.
+  2. `FIREBASE_SERVICE_ACCOUNT_JSON`: a Firebase service-account JSON with permission to send Firebase Cloud Messaging messages for the same project. Keep this secret private; never commit it.
+- Without those secrets, background feed polling still builds, but push alerts remain disabled.
+- Push notifications are sent only when new job IDs enter the published feed. Discovery links in the review queue are not announced as verified vacancies.
+- This is background feed refresh, not background recruitment crawling on user devices. The cloud workflow scans sources once centrally; all users consume the same feed.
