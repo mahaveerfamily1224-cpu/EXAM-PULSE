@@ -65,13 +65,19 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("./app.bundle.js", sw)
         self.assertIn("ignoreSearch:true", sw)
 
-    def test_launcher_icon_is_simple_ep_pulse_mark(self):
+    def test_launcher_icon_uses_the_user_provided_artwork(self):
         icon = (APP / "assets/exam-pulse-icon.svg").read_text(encoding="utf-8")
-        self.assertIn("M132 142H224", icon)
-        self.assertIn("M276 292V142H342", icon)
+        self.assertIn("data:image/png;base64,", icon)
+        self.assertIn("<image", icon)
         self.assertNotIn("<text", icon)
-        self.assertIn("23D6B7", icon)
-        self.assertNotIn("M142 88h170", icon)
+
+    def test_tnrd_village_panchayat_secretary_is_published(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in feed["jobs"] if job.get("id") == "tnrd-village-panchayat-secretary-2026"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["status"], "published")
+        self.assertEqual(matches[0]["application_end"], "2026-12-18")
+        self.assertIn("tnrd.tn.gov.in", matches[0]["official_notification_url"])
 
     def test_expanded_official_sources_and_job_categories_are_synced(self):
         registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
