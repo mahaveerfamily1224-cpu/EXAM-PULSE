@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: exam-pulse-recruitment-pipeline-v2
+  group: exam-pulse-recruitment-pipeline-v3
   cancel-in-progress: true
 
 jobs:
