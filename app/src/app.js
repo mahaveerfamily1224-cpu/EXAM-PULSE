@@ -1,3 +1,6 @@
+/* Detect the installed Capacitor app so Android system-bar spacing is applied only in the native app. */
+if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) document.documentElement.classList.add('native-app');
+
 const STORAGE_KEY='exam-pulse-v1';
 const state={page:'home',lang:'en',theme:'system',jobs:[],events:[],categories:[],sources:[],saved:[],tracker:{},profile:null,selectedJob:null,query:'',filters:{region:'',category:'',qualification:'',status:'open'},dataMeta:{lastCheck:null,source:'not-loaded'}};
 const stages=['Interested','To Apply','Applied','Admit Card','Exam Completed','Result Awaited'];
