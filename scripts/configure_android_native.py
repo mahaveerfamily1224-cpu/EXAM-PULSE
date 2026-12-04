@@ -93,42 +93,40 @@ if "androidx.work:work-runtime" not in text:
   if count != 1: raise SystemExit("Could not find app dependencies block")
   gradle.write_text(text, encoding="utf-8")
 
-# Render the brand artwork as legacy and adaptive Android launcher icons.
+# Render the user-provided PNG as legacy and adaptive Android launcher icons.
 try:
-    import cairosvg
-    from pathlib import Path
-    icon_svg = ROOT / "app/assets/exam-pulse-icon.svg"
-    if icon_svg.exists():
-        svg = icon_svg.read_text(encoding="utf-8")
-        # Keep full-bleed artwork for legacy launchers and render adaptive foregrounds
-        # at Android's 108dp safe-canvas size for each density.
-        legacy_sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
-        adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}
-        foreground_svg = re.sub(r'<rect width="512" height="512" rx="112" fill="[^"]+"\s*/>', '', svg, count=1)
+    from PIL import Image
+    icon_png = ROOT / "app/assets/exam-pulse-icon.png"
+    if not icon_png.exists():
+        raise SystemExit("User-provided app icon PNG is missing: " + str(icon_png))
+    legacy_sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
+    adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}
+    with Image.open(icon_png) as source:
+        artwork = source.convert("RGBA")
         for density, size in legacy_sizes.items():
             res = ROOT / "android/app/src/main/res" / f"mipmap-{density}"
             res.mkdir(parents=True, exist_ok=True)
-            png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=size, output_height=size)
-            (res / "ic_launcher.png").write_bytes(png)
-            (res / "ic_launcher_round.png").write_bytes(png)
+            rendered = artwork.resize((size, size), Image.Resampling.LANCZOS)
+            rendered.save(res / "ic_launcher.png", optimize=True)
+            rendered.save(res / "ic_launcher_round.png", optimize=True)
             adaptive_size = adaptive_sizes[density]
-            foreground = cairosvg.svg2png(bytestring=foreground_svg.encode("utf-8"), output_width=adaptive_size, output_height=adaptive_size)
-            (res / "ic_launcher_foreground.png").write_bytes(foreground)
-        values = ROOT / "android/app/src/main/res/values"
-        values.mkdir(parents=True, exist_ok=True)
-        (values / "ic_launcher_background.xml").write_text(
-            '<resources><color name="ic_launcher_background">#10243A</color></resources>\n',
-            encoding="utf-8")
-        adaptive = ROOT / "android/app/src/main/res/mipmap-anydpi-v26"
-        adaptive.mkdir(parents=True, exist_ok=True)
-        adaptive_xml = '''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            foreground = artwork.resize((adaptive_size, adaptive_size), Image.Resampling.LANCZOS)
+            foreground.save(res / "ic_launcher_foreground.png", optimize=True)
+    values = ROOT / "android/app/src/main/res/values"
+    values.mkdir(parents=True, exist_ok=True)
+    (values / "ic_launcher_background.xml").write_text(
+        '<resources><color name="ic_launcher_background">#061B49</color></resources>\\n',
+        encoding="utf-8")
+    adaptive = ROOT / "android/app/src/main/res/mipmap-anydpi-v26"
+    adaptive.mkdir(parents=True, exist_ok=True)
+    adaptive_xml = '''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
   <background android:drawable="@color/ic_launcher_background"/>
   <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
 </adaptive-icon>
 '''
-        (adaptive / "ic_launcher.xml").write_text(adaptive_xml, encoding="utf-8")
-        (adaptive / "ic_launcher_round.xml").write_text(adaptive_xml, encoding="utf-8")
-        print("Generated EXAM PULSE legacy and adaptive Android launcher icons.")
+    (adaptive / "ic_launcher.xml").write_text(adaptive_xml, encoding="utf-8")
+    (adaptive / "ic_launcher_round.xml").write_text(adaptive_xml, encoding="utf-8")
+    print("Generated Android launcher icons from the user-provided PNG.")
 except Exception as exc:
     raise SystemExit("Could not generate Android launcher icons: " + str(exc))
 
