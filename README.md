@@ -19,7 +19,7 @@ EXAM PULSE is an Android-first government recruitment discovery app for India-wi
 - Phase 2 — responsive app interface, navigation, English/Tamil and themes.
 - Phase 3 — recruitment data schema, official-source registry, discovery, review queue, duplicate checks, validation and publication gate.
 - Phase 4 — verified-only feed integration, search and filters, job details, preliminary eligibility matching, saved jobs, application tracker, exam calendar, local reminders and backup import/export.
-- Android packaging — Capacitor Android project generation and debug APK build through GitHub Actions.
+- Phase 5 — Android-safe layout, reduced tap highlight, offline typography, accessible focus states, app icon metadata and reduced-motion support.\n- Phase 6 — Daily official-portal reachability monitoring with domain allowlists and manual vacancy verification; no automatic vacancy publishing.\n- Phase 7 — Improved preliminary eligibility ranking with conservative review outcomes for uncertain age relaxations and notification-specific rules.\n- Phase 8 — Offline source-health status, local reminder improvements, and Android back navigation. Reminders display while the app is open; guaranteed background delivery is not claimed.\n- Phase 9 — Release checklist, versioned app metadata, debug APK build and release-security guidance.\n- Android packaging — Capacitor Android project generation and debug APK build through GitHub Actions.
 
 ## Build Android APK
 
@@ -44,3 +44,22 @@ The published feed remains intentionally empty until vacancies pass official-sou
 ## Repository independence
 
 EXAM PULSE is a clean, separate project. Do not copy, move, or reuse files, credentials, signing keys, or build artifacts from DAYKIT.
+
+
+## Daily official source checks
+
+The workflow `.github/workflows/official-source-monitor.yml` checks enabled official recruitment portals daily (and can be run manually). It records HTTP reachability, check time and a content hash in `data/source-checks.json` and `app/data/source-checks.json`.
+
+**Important:** a reachable or changed portal does not prove that a vacancy exists. The monitor never extracts or publishes vacancies. A human must inspect the original official notification, confirm dates and eligibility, and pass the existing verification/publication gate before a record appears in the app.
+
+## Release readiness
+
+Before a public release:
+1. Run the Phase 4 checks and Android debug build workflows.
+2. Install the generated APK on a real Android device; verify status-bar spacing, back navigation, English/Tamil, light/dark/system themes, offline browsing, backup restore and reminders.
+3. Verify the official-source monitor report and manually review any changed portals.
+4. Confirm privacy/disclaimer text, app icon, package ID and version.
+5. Create a signed release build only after configuring a privately stored Android signing key and passwords in repository Actions secrets. Never commit keystores or signing secrets.
+6. Test the signed release on a clean device before Play Store submission.
+
+The current workflow produces a **debug APK for testing**, not a Play Store-ready signed release. Background reminders are not guaranteed; the app does not currently include a server or push-notification service.
