@@ -93,11 +93,17 @@ def fallback_posts():
 def main():
     checked=datetime.now(timezone.utc).isoformat()
     sources=official_sources()
+    fetch_error=None
     try:
         posts=rest_posts(); method="wordpress-rest-api"
     except Exception as exc:
         print(f"WordPress API unavailable ({type(exc).__name__}); trying public listing HTML.")
-        posts=fallback_posts(); method="public-html-fallback"
+        try:
+            posts=fallback_posts(); method="public-html-fallback"
+        except Exception as fallback_exc:
+            posts=[]; method="source-blocked"
+            fetch_error=f"Tamilanguide denied REST and public-page access ({type(fallback_exc).__name__}). Existing queue preserved; retry next run."
+            print(fetch_error)
     path=ROOT/"data/discovery-queue.json"
     old=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"leads":[]}
     existing={x["id"]:x for x in old.get("leads",[])}
@@ -116,7 +122,7 @@ def main():
         else: added+=1
         existing[lead["id"]]=lead
     leads=sorted(existing.values(),key=lambda x:(x.get("published_at") or "",x["id"]),reverse=True)
-    payload={"schema_version":"1.0.0","generated_at":checked,"discovery_method":method,"leads":leads}
+    payload={"schema_version":"1.0.0","generated_at":checked,"discovery_method":method,"fetch_error":fetch_error,"leads":leads}
     path.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Tamilanguide discovery via {method}: {len(posts)} posts scanned, {added} new leads, {sum(bool(x['detected_official_links']) for x in leads)} leads have allowlisted official links. No lead auto-published.")
 
