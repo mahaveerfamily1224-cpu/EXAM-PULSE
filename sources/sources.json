@@ -48,10 +48,10 @@
       "name": "State Bank of India Careers",
       "region": "IN",
       "category": "banking",
-      "url": "https://sbi.co.in/web/careers",
-      "recruitment_url": "https://sbi.co.in/web/careers/current-openings",
+      "url": "https://sbi.bank.in/web/careers/current-openings1",
+      "recruitment_url": "https://sbi.bank.in/web/careers/current-openings1",
       "domain_allowlist": [
-        "sbi.co.in"
+        "sbi.bank.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -62,9 +62,10 @@
       "name": "Reserve Bank of India Opportunities",
       "region": "IN",
       "category": "banking",
-      "url": "https://opportunities.rbi.org.in/",
-      "recruitment_url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+      "url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
+      "recruitment_url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
       "domain_allowlist": [
+        "rbi.org.in",
         "opportunities.rbi.org.in"
       ],
       "source_type": "official_portal",
@@ -168,6 +169,34 @@
       "source_type": "government_bulletin",
       "enabled": true,
       "verification_mode": "corroboration_only"
+    },
+    {
+      "id": "sidbi",
+      "name": "Small Industries Development Bank of India",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://www.sidbi.in/en/careers",
+      "recruitment_url": "https://www.sidbi.in/en/careers",
+      "domain_allowlist": [
+        "sidbi.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "manit",
+      "name": "Maulana Azad National Institute of Technology",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.manit.ac.in/node/9870",
+      "recruitment_url": "https://www.manit.ac.in/node/9870",
+      "domain_allowlist": [
+        "manit.ac.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
     }
   ],
   "discovery_sources": [
