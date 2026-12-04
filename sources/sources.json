@@ -2003,6 +2003,20 @@
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "official_notification_review"
+    },
+    {
+      "id": "tnrd",
+      "name": "Tamil Nadu Rural Development and Panchayat Raj Department",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tnrd.tn.gov.in/",
+      "recruitment_url": "https://tnrd.tn.gov.in/project/Recruitment_Report/ps_communal_category_wise_vacancy_details_roaster.php",
+      "domain_allowlist": [
+        "tnrd.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
     }
   ],
   "discovery_sources": [
