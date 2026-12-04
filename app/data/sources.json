@@ -1681,6 +1681,314 @@
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ncs-gov-jobs-directory",
+      "name": "National Career Service — Government Job Vacancies Directory",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.ncs.gov.in/pages/govt-job-vacancies.aspx",
+      "recruitment_url": "https://www.ncs.gov.in/pages/govt-job-vacancies.aspx",
+      "domain_allowlist": [
+        "ncs.gov.in"
+      ],
+      "source_type": "government_directory",
+      "enabled": true,
+      "verification_mode": "corroboration_only"
+    },
+    {
+      "id": "cabinet-secretariat-vacancies",
+      "name": "Cabinet Secretariat Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://cabsec.gov.in/notices/vacancies",
+      "recruitment_url": "https://cabsec.gov.in/notices/vacancies",
+      "domain_allowlist": [
+        "cabsec.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mha-vacancies",
+      "name": "Ministry of Home Affairs Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://mha.gov.in/vacancies",
+      "recruitment_url": "https://mha.gov.in/vacancies",
+      "domain_allowlist": [
+        "mha.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dopt-vacancies",
+      "name": "Department of Personnel and Training",
+      "region": "IN",
+      "category": "central",
+      "url": "https://dopt.gov.in/",
+      "recruitment_url": "https://dopt.gov.in/",
+      "domain_allowlist": [
+        "dopt.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "survey-of-india-vacancies",
+      "name": "Survey of India Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://surveyofindia.gov.in/pages/vacancies",
+      "recruitment_url": "https://surveyofindia.gov.in/pages/vacancies",
+      "domain_allowlist": [
+        "surveyofindia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "census-vacancies",
+      "name": "Office of Registrar General and Census Commissioner",
+      "region": "IN",
+      "category": "central",
+      "url": "https://censusindia.gov.in/census.website/data/VacancyC",
+      "recruitment_url": "https://censusindia.gov.in/census.website/data/VacancyC",
+      "domain_allowlist": [
+        "censusindia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dgma-vacancies",
+      "name": "Directorate General of Maritime Administration Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://dgma.gov.in/personnel-branch/vacancy",
+      "recruitment_url": "https://dgma.gov.in/personnel-branch/vacancy",
+      "domain_allowlist": [
+        "dgma.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mohfw-vacancies",
+      "name": "Ministry of Health and Family Welfare Vacancies",
+      "region": "IN",
+      "category": "health",
+      "url": "https://mohfw.gov.in/vacancy",
+      "recruitment_url": "https://mohfw.gov.in/vacancy",
+      "domain_allowlist": [
+        "mohfw.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "naco-jobs",
+      "name": "National AIDS Control Organisation Job Opportunities",
+      "region": "IN",
+      "category": "health",
+      "url": "https://naco.gov.in/about-us/Job-Opportunities",
+      "recruitment_url": "https://naco.gov.in/about-us/Job-Opportunities",
+      "domain_allowlist": [
+        "naco.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dhr-vacancies",
+      "name": "Department of Health Research Vacancies",
+      "region": "IN",
+      "category": "health",
+      "url": "https://dhr.gov.in/vacancies",
+      "recruitment_url": "https://dhr.gov.in/vacancies",
+      "domain_allowlist": [
+        "dhr.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dst-vacancies",
+      "name": "Department of Science and Technology Vacancies",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://dst.gov.in/whatsnew/vacancies",
+      "recruitment_url": "https://dst.gov.in/whatsnew/vacancies",
+      "domain_allowlist": [
+        "dst.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dot-vacancies",
+      "name": "Department of Telecommunications Vacancies",
+      "region": "IN",
+      "category": "technical",
+      "url": "https://dot.gov.in/all-vacancies",
+      "recruitment_url": "https://dot.gov.in/all-vacancies",
+      "domain_allowlist": [
+        "dot.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dae-vacancies",
+      "name": "Department of Atomic Energy Recruitment",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://dae.gov.in/",
+      "recruitment_url": "https://dae.gov.in/",
+      "domain_allowlist": [
+        "dae.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "icar-careers",
+      "name": "Indian Council of Agricultural Research Careers",
+      "region": "IN",
+      "category": "agriculture",
+      "url": "https://icar.org.in/",
+      "recruitment_url": "https://icar.org.in/",
+      "domain_allowlist": [
+        "icar.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dahd-recruitment",
+      "name": "Department of Animal Husbandry and Dairying Recruitment",
+      "region": "IN",
+      "category": "agriculture",
+      "url": "https://dahd.gov.in/",
+      "recruitment_url": "https://dahd.gov.in/",
+      "domain_allowlist": [
+        "dahd.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "moes-recruitment",
+      "name": "Ministry of Earth Sciences Recruitment Notices",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://moes.gov.in/recruitment-notices",
+      "recruitment_url": "https://moes.gov.in/recruitment-notices",
+      "domain_allowlist": [
+        "moes.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cag-recruitment",
+      "name": "Comptroller and Auditor General of India Recruitment",
+      "region": "IN",
+      "category": "central",
+      "url": "https://cag.gov.in/en/recruitment",
+      "recruitment_url": "https://cag.gov.in/en/recruitment",
+      "domain_allowlist": [
+        "cag.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "niti-careers",
+      "name": "NITI Aayog Recruitment",
+      "region": "IN",
+      "category": "central",
+      "url": "https://niti.gov.in/career/recruitment",
+      "recruitment_url": "https://niti.gov.in/career/recruitment",
+      "domain_allowlist": [
+        "niti.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-employment-training",
+      "name": "Tamil Nadu Department of Employment and Training",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://employmentexchange.tn.gov.in/",
+      "recruitment_url": "https://employmentexchange.tn.gov.in/",
+      "domain_allowlist": [
+        "employmentexchange.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-career-services-live",
+      "name": "Tamil Nadu Career Services — Advertised and Apprenticeship Vacancies",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tamilnaducareerservices.tn.gov.in/",
+      "recruitment_url": "https://tamilnaducareerservices.tn.gov.in/",
+      "domain_allowlist": [
+        "tamilnaducareerservices.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-nhm-careers",
+      "name": "National Health Mission Tamil Nadu Careers",
+      "region": "TN",
+      "category": "health",
+      "url": "https://nhm.tn.gov.in/careers/",
+      "recruitment_url": "https://nhm.tn.gov.in/careers/",
+      "domain_allowlist": [
+        "nhm.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-government-portal",
+      "name": "Tamil Nadu Government — Job Opportunity Directory",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://www.tn.gov.in/",
+      "recruitment_url": "https://www.tn.gov.in/",
+      "domain_allowlist": [
+        "tn.gov.in"
+      ],
+      "source_type": "government_directory",
+      "enabled": true,
+      "verification_mode": "corroboration_only"
     }
   ],
   "discovery_sources": [
