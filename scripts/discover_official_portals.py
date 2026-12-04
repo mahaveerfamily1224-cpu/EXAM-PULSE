@@ -14,10 +14,10 @@ class Parser(HTMLParser):
         if tag=="tr": self.row_depth=1; self.row_text=[]
         if tag=="a": self.current={"href":dict(attrs).get("href"),"text":[]}
     def handle_data(self,data):
-        if self.current:
-            s=" ".join(data.split())
-            if s: self.current["text"].append(s)
-        if self.row_depth and s: self.row_text.append(s)
+        s=" ".join(data.split())
+        if not s: return
+        if self.current: self.current["text"].append(s)
+        if self.row_depth: self.row_text.append(s)
     def handle_endtag(self,tag):
         if tag=="a" and self.current is not None:
             self.items.append({"href":self.current["href"],"text":" ".join(self.current["text"]).strip(),"row_text":" ".join(self.row_text).strip()}); self.current=None
