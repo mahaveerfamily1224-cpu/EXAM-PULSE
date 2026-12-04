@@ -35,10 +35,10 @@ jobs:
         run: |
           if [ -n "$FIREBASE_ANDROID_CONFIG_JSON" ]; then
             printf '%s' "$FIREBASE_ANDROID_CONFIG_JSON" > android/app/google-services.json
-            printf 'window.EXAM_PULSE_FCM_ENABLED = true;\\n' > app/src/firebase-config.js
+            echo 'window.EXAM_PULSE_FCM_ENABLED = true;' > app/src/firebase-config.js
             echo "Firebase config found; push registration enabled."
           else
-            printf 'window.EXAM_PULSE_FCM_ENABLED = false;\\n' > app/src/firebase-config.js
+            echo 'window.EXAM_PULSE_FCM_ENABLED = false;' > app/src/firebase-config.js
             echo "Firebase config not set; push notifications remain disabled."
           fi
       - name: Bundle app
