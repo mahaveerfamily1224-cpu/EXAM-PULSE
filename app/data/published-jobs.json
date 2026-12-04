@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T13:15:00Z",
+  "generated_at": "2026-12-04T13:20:00Z",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -454,7 +454,7 @@
       "qualification_level": "10th pass",
       "location": "Tamil Nadu (district-wise recruitment; check district roster)",
       "selection_process": "Shortlisting and interview/document verification as stated in the district notification.",
-      "status": "verified",
+      "status": "published",
       "last_checked_at": "2026-12-04T18:45:00+05:30",
       "verified_at": "2026-12-04T18:45:00+05:30",
       "reviewed_by": "TNRD official recruitment portal and district-wise vacancy roster",
