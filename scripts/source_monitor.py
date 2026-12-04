@@ -46,8 +46,12 @@ def check_source(source, opener=urlopen):
     return result
 
 def main():
-    sources = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))["sources"]
+    source_config = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
+    sources = source_config["sources"]
     checks = [check_source(s) for s in sources if s.get("enabled")]
+    for source in source_config.get("discovery_sources", []):
+        if source.get("enabled"):
+            checks.append(check_source({**source, "recruitment_url": source["url"], "domain_allowlist": ["tamilanguide.in"]}))
     payload = {"schema_version": "1.0.0", "generated_at": datetime.now(timezone.utc).isoformat(), "checks": checks}
     rendered = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     for path in (ROOT / "data/source-checks.json", ROOT / "app/data/source-checks.json"):
