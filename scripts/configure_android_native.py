@@ -93,20 +93,39 @@ if "androidx.work:work-runtime" not in text:
   if count != 1: raise SystemExit("Could not find app dependencies block")
   gradle.write_text(text, encoding="utf-8")
 
-# Render the branded SVG into native Android launcher icon resources.
+# Render the brand artwork as legacy and adaptive Android launcher icons.
 try:
     import cairosvg
-    import io
-    from PIL import Image
+    from pathlib import Path
     icon_svg = ROOT / "app/assets/exam-pulse-icon.svg"
     if icon_svg.exists():
+        svg = icon_svg.read_text(encoding="utf-8")
+        # Keep the full-bleed artwork for legacy launchers.
         for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
             res = ROOT / "android/app/src/main/res" / f"mipmap-{density}"
             res.mkdir(parents=True, exist_ok=True)
-            png = cairosvg.svg2png(url=str(icon_svg), output_width=size, output_height=size)
+            png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=size, output_height=size)
             (res / "ic_launcher.png").write_bytes(png)
             (res / "ic_launcher_round.png").write_bytes(png)
-        print("Generated branded Android launcher icons from EXAM PULSE SVG.")
+            # Adaptive foreground is transparent; background is a separate Android layer.
+            foreground_svg = svg.replace('<rect width="512" height="512" rx="112" fill="url(#bg)"/>', '')
+            foreground = cairosvg.svg2png(bytestring=foreground_svg.encode("utf-8"), output_width=size, output_height=size)
+            (res / "ic_launcher_foreground.png").write_bytes(foreground)
+        values = ROOT / "android/app/src/main/res/values"
+        values.mkdir(parents=True, exist_ok=True)
+        (values / "ic_launcher_background.xml").write_text(
+            '<resources><color name="ic_launcher_background">#10243A</color></resources>\\n',
+            encoding="utf-8")
+        adaptive = ROOT / "android/app/src/main/res/mipmap-anydpi-v26"
+        adaptive.mkdir(parents=True, exist_ok=True)
+        adaptive_xml = '''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@color/ic_launcher_background"/>
+  <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>
+'''
+        (adaptive / "ic_launcher.xml").write_text(adaptive_xml, encoding="utf-8")
+        (adaptive / "ic_launcher_round.xml").write_text(adaptive_xml, encoding="utf-8")
+        print("Generated EXAM PULSE legacy and adaptive Android launcher icons.")
 except Exception as exc:
     raise SystemExit("Could not generate Android launcher icons: " + str(exc))
 
