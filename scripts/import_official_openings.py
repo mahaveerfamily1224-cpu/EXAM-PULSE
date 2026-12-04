@@ -63,13 +63,13 @@ def parse_openings(html, source, today=None):
     import html as html_lib
     today = today or date.today()
     jobs = []
-    rows = re.findall(r"(?is)<tr\\b[^>]*>(.*?)</tr>", html)
+    rows = re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", html)
     for row_html in rows:
-        anchors = re.findall(r"""(?is)<a\\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", row_html)
+        anchors = re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", row_html)
         if not anchors:
             continue
         href, raw_title = anchors[0]
-        title = re.sub(r"\\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()
+        title = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()
         if not title or EXCLUDED.search(title):
             continue
         row_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", row_html))
