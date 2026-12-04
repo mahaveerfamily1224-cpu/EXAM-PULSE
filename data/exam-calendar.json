@@ -1,5 +1,60 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": null,
-  "events": []
+  "generated_at": "2026-12-04T13:25:00+05:30",
+  "events": [
+    {
+      "id": "upsc-cds-i-2027-open",
+      "date": "2026-12-02",
+      "title": "CDS I 2027 — applications open",
+      "organization": "UPSC",
+      "event_type": "application_open",
+      "job_id": "upsc-cds-i-2027",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    {
+      "id": "upsc-cds-i-2027-close",
+      "date": "2026-12-22",
+      "title": "CDS I 2027 — application deadline (6:00 PM)",
+      "organization": "UPSC",
+      "event_type": "application_deadline",
+      "job_id": "upsc-cds-i-2027",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    {
+      "id": "upsc-cds-i-2027-exam",
+      "date": "2027-04-11",
+      "title": "CDS I 2027 — examination",
+      "organization": "UPSC",
+      "event_type": "exam",
+      "job_id": "upsc-cds-i-2027",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    {
+      "id": "upsc-nda-i-2027-open",
+      "date": "2026-12-02",
+      "title": "NDA/NA I 2027 — applications open",
+      "organization": "UPSC",
+      "event_type": "application_open",
+      "job_id": "upsc-nda-na-i-2027",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    {
+      "id": "upsc-nda-i-2027-close",
+      "date": "2026-12-22",
+      "title": "NDA/NA I 2027 — application deadline (6:00 PM)",
+      "organization": "UPSC",
+      "event_type": "application_deadline",
+      "job_id": "upsc-nda-na-i-2027",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    {
+      "id": "upsc-nda-i-2027-exam",
+      "date": "2027-04-11",
+      "title": "NDA/NA I 2027 — examination",
+      "organization": "UPSC",
+      "event_type": "exam",
+      "job_id": "upsc-nda-na-i-2027",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    }
+  ]
 }
