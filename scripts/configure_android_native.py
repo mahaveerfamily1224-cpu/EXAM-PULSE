@@ -100,16 +100,19 @@ try:
     icon_svg = ROOT / "app/assets/exam-pulse-icon.svg"
     if icon_svg.exists():
         svg = icon_svg.read_text(encoding="utf-8")
-        # Keep the full-bleed artwork for legacy launchers.
-        for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
+        # Keep full-bleed artwork for legacy launchers and render adaptive foregrounds
+        # at Android's 108dp safe-canvas size for each density.
+        legacy_sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
+        adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}
+        foreground_svg = re.sub(r'<rect width="512" height="512" rx="112" fill="[^"]+"\\s*/>', '', svg, count=1)
+        for density, size in legacy_sizes.items():
             res = ROOT / "android/app/src/main/res" / f"mipmap-{density}"
             res.mkdir(parents=True, exist_ok=True)
             png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=size, output_height=size)
             (res / "ic_launcher.png").write_bytes(png)
             (res / "ic_launcher_round.png").write_bytes(png)
-            # Adaptive foreground is transparent; background is a separate Android layer.
-            foreground_svg = svg.replace('<rect width="512" height="512" rx="112" fill="url(#bg)"/>', '')
-            foreground = cairosvg.svg2png(bytestring=foreground_svg.encode("utf-8"), output_width=size, output_height=size)
+            adaptive_size = adaptive_sizes[density]
+            foreground = cairosvg.svg2png(bytestring=foreground_svg.encode("utf-8"), output_width=adaptive_size, output_height=adaptive_size)
             (res / "ic_launcher_foreground.png").write_bytes(foreground)
         values = ROOT / "android/app/src/main/res/values"
         values.mkdir(parents=True, exist_ok=True)
