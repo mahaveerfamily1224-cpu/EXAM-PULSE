@@ -1,8 +1,1608 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T08:27:24.308818+00:00",
+  "generated_at": "2026-12-04T08:35:59.012557+00:00",
   "discovery_method": "source-blocked",
   "fetch_error": "Tamilanguide denied REST and public-page access (HTTPError). Existing queue preserved; retry next run.",
-  "leads": [],
-  "last_verification_check_at": "2026-12-04T08:27:24.490851+00:00"
+  "leads": [
+    {
+      "id": "official-f8cdeb67e4217d93d3a8",
+      "title": "Scrutiny",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/scrutiny/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/scrutiny/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-f6ee3e97385472dc5334",
+      "title": "View All",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.ibps.in/index.php/recruitment",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.ibps.in/index.php/recruitment",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "URLError: <urlopen error [SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)>"
+        }
+      ]
+    },
+    {
+      "id": "official-f0e2dec9e00148c59588",
+      "title": "COMBINED CIVIL SERVICES EXAMINATION - II (GROUP II AND IIA SERVICES) (Counselling)",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/Counselling.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/Counselling.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-ed2a9807a7c69dbec0bb",
+      "title": "Interview Schedules",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/interview-schedules/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/interview-schedules/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-eafe3106619af3a5b713",
+      "title": "Link for Selecting Examination Centre for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis in IBPS",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/ibpsafeb26/dcm_nove26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/ibpsafeb26/dcm_nove26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": 500,
+          "content_type": null,
+          "note": "Official endpoint returned an HTTP error."
+        }
+      ]
+    },
+    {
+      "id": "official-e92e578d4675e0cd8886",
+      "title": "vacancies.aspx",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "rbi-opportunities",
+      "discovery_url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+      "detected_official_links": [
+        {
+          "url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+          "source_id": "rbi-opportunities",
+          "source_name": "Reserve Bank of India Opportunities"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+          "source_id": "rbi-opportunities",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-e49c3372e3265c754cc9",
+      "title": "COMBINED TECHNICAL SERVICES EXAMINATION (INTERVIEW POSTS) (Notification)",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/notification.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/notification.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-e3a3da7dac3fdba1a0cc",
+      "title": "Notification",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/static_pdf/halfyearly/PROFI_NOTN_OCT_2025.pdf",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/static_pdf/halfyearly/PROFI_NOTN_OCT_2025.pdf",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 206,
+          "content_type": "application/pdf",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-e0fc0babb04ab862565e",
+      "title": "Exam Dashboard",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://tnpsc.gov.in/examdashboard/web/index.aspx?key=ksojs2efre3WFDsw5",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://tnpsc.gov.in/examdashboard/web/index.aspx?key=ksojs2efre3WFDsw5",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-d5f628bb43d92eba5f47",
+      "title": "Notifications",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/Notification.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/Notification.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-d503344c79f4b5a434a4",
+      "title": "Answer Keys",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/answer-keys/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/answer-keys/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-c45ba5c0341dea5bdfb8",
+      "title": "Provisional Answer Key",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/provisional-answer-key/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/provisional-answer-key/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-c05404aadc3f090a446a",
+      "title": "Recruitment Requisition",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/Hod/RecruitmentRequisition.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/Hod/RecruitmentRequisition.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-bfedd82c5e614f3f2aed",
+      "title": "DEPARTMENTAL EXAMINATIONS - DECEMBER 2026 (Notification)",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/DNotification.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/DNotification.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-b69e84c5ff3d9416632e",
+      "title": "Notice",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/notice/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/notice/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-ae3f5e9290396dc6e228",
+      "title": "LIMITED TENDER FOR PROVISION OF SUPPLYING OF UNINTERRUPTED SOFTWARE SUPPORT AND SECURE THE MONITORING OF CONFIDENTIAL MATERIALS CARRYING IN THE CHARTED VEHICLES THROUGH GPS-E-LOCKS (4G/5G) FOR THE EXAMINATIONS CONDUCTED BY THE COMMISSION ON",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/tender.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/tender.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-a80badeed3da8409cbe8",
+      "title": "Recruitment Representation on Question Papers",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-representation-on-question-papers/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-representation-on-question-papers/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-a54b8ee5ed2b708a5215",
+      "title": "Corrigendum",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/corrigendum/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/corrigendum/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-a0542b18fb11383bc6b8",
+      "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I)) Registration From 30-Nov-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-9de48daf97761815c647",
+      "title": "Personnel Selection Services for Recruitment, Promotion and Placement",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.ibps.in/index.php/services",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.ibps.in/index.php/services",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-9d0df668177c38c0ef97",
+      "title": "Advertisements",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/advertisements/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/advertisements/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-9b8280afecdb16796849",
+      "title": "Active Examinations",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/active-examinations/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/active-examinations/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-9776a9b046180a0b3408",
+      "title": "Schedule for Recruitment Tests and Interviews",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/schedule-for-recruitment-tests-and-interviews/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/schedule-for-recruitment-tests-and-interviews/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-9375b05428cf1d4f31d9",
+      "title": "SIDBI Recruitment of Officers Registration From 21-Nov-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/sidbimay26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/sidbimay26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": 500,
+          "content_type": null,
+          "note": "Official endpoint returned an HTTP error."
+        }
+      ]
+    },
+    {
+      "id": "official-9323ca812dc507998770",
+      "title": "Corrigendum",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/corrigendum/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/corrigendum/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-92c7b4378df8fa01e1e8",
+      "title": "IEB Direct Recruitment Drive for Management Trainees and Managers Registration From 27-Nov-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/iebmtmnov26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/iebmtmnov26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-892ba52d66511ea11668",
+      "title": "Selection Schedule",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/DynamicPortals/SelectionSchedule/SelectionSchedule.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/DynamicPortals/SelectionSchedule/SelectionSchedule.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-877be19f4106c748eb74",
+      "title": "Interview Schedules",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/interview-schedules/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/interview-schedules/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-83af5f9f967f07e11dea",
+      "title": "CAREERS",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.ibps.in/index.php/careers",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.ibps.in/index.php/careers",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "URLError: <urlopen error [SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)>"
+        }
+      ]
+    },
+    {
+      "id": "official-831a7fe493c2aba2f692",
+      "title": "SBI Recruitment of Specialist Cadre Officers (Manager (Security) / Deputy Manager (Security)) Registration From 04-Nov-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/sbirscooct26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/sbirscooct26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-816380eea8b1a5f73914",
+      "title": "Examination Calendar",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/examination-calendar/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/examination-calendar/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-8140cee7e823d433a9b8",
+      "title": "Results",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/results/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/results/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-7ab47f8f9fd0cb71d083",
+      "title": "PSB Lateral Recruitment of Specialist Officers Registration From 01-Dec-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/psbltoct26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/psbltoct26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-738d882a8a371918de61",
+      "title": "Notices",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/notices/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/notices/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-718e60a7f975df70bb64",
+      "title": "Cut-off Marks",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/cut-off-marks/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/cut-off-marks/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-70c6cf55660d17d2c228",
+      "title": "Results",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/results/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/results/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-671b57e31163e84d5b58",
+      "title": "Result Details",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/result-details/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/result-details/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-664042d432e3b3279393",
+      "title": "COMBINED CIVIL SERVICES EXAMINATION IV (GROUP IV SERVICES) – NOTIFICATION NO. 01/2024 – ONSCREEN CERTIFICATE VERIFICATION FOR THE POST OF FOREST WATCHER – LIST OF CANDIDATES ADMITTED FOR ONSCREEN CERTIFICATE VERIFICATION – HOSTED ON THE COM",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/press_releases.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/press_releases.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-5c5b28c29963aebf1cd8",
+      "title": "Recruitment Cases kept on hold on account of Pending Litigations",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/recruitment-cases-kept-on-hold-on-account-of-pending-litigations/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/recruitment-cases-kept-on-hold-on-account-of-pending-litigations/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-59924f904b305fea74ed",
+      "title": "Notification",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/DNotification.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/DNotification.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-4ce19110b4dd96159492",
+      "title": "RECRUITMENT EXAMS",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.ibps.in/index.php/recruitment/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.ibps.in/index.php/recruitment/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "URLError: <urlopen error [SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)>"
+        }
+      ]
+    },
+    {
+      "id": "official-4b9b989f1020b1f42fc5",
+      "title": "SBI Recruitment Of Specialist Cadre Officers on Regular Basis Registration From 20-Nov-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/sbifteoct26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/sbifteoct26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-45937382631613362fa4",
+      "title": "Results",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/results/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/results/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-3d85c08a61c7b4c5cd7e",
+      "title": "Notification",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/AISONotification.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/AISONotification.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-3afbab9898b41c2af7f4",
+      "title": "Scrutiny",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/scrutiny/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/scrutiny/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-35e26b46c8bc71838676",
+      "title": "Scheme of Examination",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/scheme.html",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/English/scheme.html",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 206,
+          "content_type": "text/html",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-30ca5d015f4acaad069c",
+      "title": "Previous Exam Details",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/previous-exam-details/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/previous-exam-details/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-26d940d8db6ff24a3911",
+      "title": "COMBINED CIVIL SERVICES EXAMINATION-IV (GROUP-IV SERVICES) (Certificate Verification)",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/latest_results.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/latest_results.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-23d7a26a8c13c5a155aa",
+      "title": "Applicants' List",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/applicants-list/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/applicants-list/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-2042db906d483cb294de",
+      "title": "Applicants' List",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/applicants-list/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/applicants-list/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-1fbc8da5dd25044cee12",
+      "title": "MANIT Recruitment of various Group ‘B’ & ‘C’ Non-Teaching Positions Registration From 13-Nov-2026",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://ibpsreg.ibps.in/manitboct26/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://ibpsreg.ibps.in/manitboct26/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-1f0775233fe514b193b0",
+      "title": "Recruitment Tests",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-175508f3dd60d5b8d38a",
+      "title": "Careers",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "ibps",
+      "discovery_url": "https://www.ibps.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.ibps.in/index.php/careers/",
+          "source_id": "ibps",
+          "source_name": "Institute of Banking Personnel Selection"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.ibps.in/index.php/careers/",
+          "source_id": "ibps",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-12085db3d43f46e882ca",
+      "title": "DEPARTMENTAL EXAMINATIONS - MAY 2026 (Result)",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "tnpsc",
+      "discovery_url": "https://www.tnpsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/DResultView.aspx",
+          "source_id": "tnpsc",
+          "source_name": "Tamil Nadu Public Service Commission"
+        }
+      ],
+      "status": "official_link_reachable_review_required",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://www.tnpsc.gov.in/english/DResultView.aspx",
+          "source_id": "tnpsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "note": "Reachable official-domain link. PDF/content and vacancy facts must be reviewed manually."
+        }
+      ]
+    },
+    {
+      "id": "official-0b5674cb80c47b97d69f",
+      "title": "Notices",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/notices/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/status-of-recruitment-cases-advertisement-wise/notices/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    },
+    {
+      "id": "official-07d0943e99a6f47e2846",
+      "title": "Question Papers",
+      "discovery_source": "official_portal_monitor",
+      "source_id": "upsc",
+      "discovery_url": "https://upsc.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/question-papers/",
+          "source_id": "upsc",
+          "source_name": "Union Public Service Commission"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+      "last_seen_at": "2026-12-04T08:35:59.012557+00:00",
+      "official_link_checks": [
+        {
+          "url": "https://upsc.gov.in/recruitment-tests/question-papers/",
+          "source_id": "upsc",
+          "checked_at": "2026-12-04T08:37:41.796495+00:00",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "note": "ValueError: Redirect changed scheme or host; manual review required"
+        }
+      ]
+    }
+  ],
+  "official_portal_scan": {
+    "sources_scanned": 5,
+    "sources_configured": 11,
+    "new_leads": 56,
+    "errors": [
+      {
+        "source_id": "sbi-careers",
+        "error": "ValueError: Redirect outside allowlist"
+      },
+      {
+        "source_id": "rrb-central",
+        "error": "URLError: <urlopen error timed out>"
+      },
+      {
+        "source_id": "rrb-chennai",
+        "error": "URLError: <urlopen error timed out>"
+      },
+      {
+        "source_id": "tnusrb",
+        "error": "URLError: <urlopen error timed out>"
+      },
+      {
+        "source_id": "trb",
+        "error": "URLError: <urlopen error timed out>"
+      },
+      {
+        "source_id": "mrb",
+        "error": "URLError: <urlopen error timed out>"
+      }
+    ]
+  },
+  "last_verification_check_at": "2026-12-04T08:37:41.796495+00:00"
 }
