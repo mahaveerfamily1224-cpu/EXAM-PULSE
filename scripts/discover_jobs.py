@@ -3,6 +3,7 @@ import hashlib
 import html
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -61,10 +62,17 @@ def parse_post(post, sources, checked_at):
     slug=post.get("slug") or hashlib.sha256(link.encode()).hexdigest()[:16]
     lead_id="tg-"+re.sub(r"[^a-z0-9-]+","-",slug.lower()).strip("-")[:72]
     text=" ".join(parser.text)
+    vacancy_match=re.search(r"(?i)(?:vacanc(?:y|ies)|posts?|காலிப்பணியிடங்கள்)\\D{0,20}(\\d[\\d,]*)",text)
+    date_match=re.search(r"(?i)(?:last date|closing date|இறுதி நாள்)\\D{0,20}(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})",text)
+    qualification_match=re.search(r"(?i)(?:qualification|educational qualification|கல்வி தகுதி)\\s*[:：-]\\s*([^|.]{3,220})",text)
     return {"id":lead_id,"title":title,"discovery_source":"tamilanguide","discovery_url":link,
             "published_at":post.get("date"),"detected_official_links":official,
-            "extracted_text":text[:2500],"status":"needs_review",
-            "verification_note":"Aggregator lead only. Confirm the official notice PDF, post names, vacancy count, eligibility, dates and application URL before creating a verified job record.",
+            "extracted_text":text[:3500],
+            "vacancies_hint":int(vacancy_match.group(1).replace(",","")) if vacancy_match else None,
+            "last_date_hint":date_match.group(1) if date_match else None,
+            "qualification_hint":qualification_match.group(1).strip() if qualification_match else None,
+            "status":"needs_review",
+            "verification_note":"Tamilanguide is a discovery source only. Extracted hints are not official facts; use the linked recruiting authority's notice for the published listing.",
             "last_seen_at":checked_at}
 
 def rest_posts():
@@ -72,7 +80,65 @@ def rest_posts():
     if not isinstance(payload,list): raise ValueError("WordPress API response was not a post list")
     return payload
 
+def rss_posts():
+    posts=[]
+    for feed_url in (urljoin(SITE,"feed/"),urljoin(SITE,"category/tn-govt-jobs/feed/"),urljoin(SITE,"category/central-govt-jobs/feed/")):
+        try:
+            root=ET.fromstring(get(feed_url))
+            for item in root.findall(".//item"):
+                title=item.findtext("title") or ""
+                link=item.findtext("link") or ""
+                pub=item.findtext("pubDate")
+                desc=item.findtext("description") or ""
+                encoded=item.find("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
+                content=encoded or desc
+                if link and "tamilanguide.in" in (urlparse(link).hostname or ""):
+                    posts.append({"slug":urlparse(link).path.strip("/"),"link":link,"title":{"rendered":title},"content":{"rendered":content},"date":pub})
+        except Exception as exc:
+            print(f"RSS unavailable at {feed_url}: {type(exc).__name__}")
+    return posts
+
+def sitemap_posts():
+    posts=[]
+    candidates=(urljoin(SITE,"wp-sitemap-posts-post-1.xml"),urljoin(SITE,"post-sitemap.xml"),urljoin(SITE,"sitemap_index.xml"),urljoin(SITE,"sitemap.xml"))
+    for sitemap in candidates:
+        try:
+            root=ET.fromstring(get(sitemap))
+            locs=[(node.text or "").strip() for node in root.iter() if node.tag.endswith("loc")]
+            nested=[u for u in locs if "sitemap" in u.lower() and u.endswith(".xml")]
+            if nested:
+                for child in nested[:8]:
+                    try:
+                        cr=ET.fromstring(get(child))
+                        locs.extend((n.text or "").strip() for n in cr.iter() if n.tag.endswith("loc"))
+                    except Exception: pass
+            for url in locs:
+                host=(urlparse(url).hostname or "").lower()
+                path=urlparse(url).path.lower()
+                if host not in {"tamilanguide.in","www.tamilanguide.in"} or not path.strip("/") or any(x in path for x in ("/category/","/tag/","/author/","/page/")): continue
+                slug=path.strip("/").split("/")[-1]
+                posts.append({"slug":slug,"link":url,"title":{"rendered":slug.replace("-"," ").title()},"content":{"rendered":""},"date":None})
+            if posts: break
+        except Exception as exc:
+            print(f"Sitemap unavailable at {sitemap}: {type(exc).__name__}")
+    # Fetch a bounded set of individual pages; each becomes a lead, never a published vacancy.
+    enriched=[]
+    for post in posts[:80]:
+        try:
+            page=get(post["link"]); parser=LinksAndText(); parser.feed(page)
+            post["content"]={"rendered":page}
+            if parser.text: post["title"]={"rendered":parser.text[0]}
+            enriched.append(post)
+        except Exception as exc:
+            print(f"Skipping sitemap page {post['link']}: {type(exc).__name__}")
+    return enriched
+
 def fallback_posts():
+    posts=rss_posts()
+    if posts: return posts
+    posts=sitemap_posts()
+    if posts: return posts
+    # Last fallback: public homepage links.
     parser=LinksAndText(); parser.feed(get(SITE))
     urls=[]
     for href in parser.links:
@@ -80,15 +146,15 @@ def fallback_posts():
         host=(urlparse(absolute).hostname or "").lower()
         if host in {"tamilanguide.in","www.tamilanguide.in"} and absolute.rstrip("/") != SITE.rstrip("/") and absolute not in urls:
             urls.append(absolute)
-    posts=[]
+    result=[]
     for url in urls[:60]:
         try:
             page=get(url); p=LinksAndText(); p.feed(page)
             title=p.text[0] if p.text else urlparse(url).path.strip("/")
-            posts.append({"slug":urlparse(url).path.strip("/"),"link":url,"title":{"rendered":title},"content":{"rendered":page},"date":None})
+            result.append({"slug":urlparse(url).path.strip("/"),"link":url,"title":{"rendered":title},"content":{"rendered":page},"date":None})
         except Exception as exc:
             print(f"Skipping Tamilanguide page {url}: {type(exc).__name__}")
-    return posts
+    return result
 
 def main():
     checked=datetime.now(timezone.utc).isoformat()
