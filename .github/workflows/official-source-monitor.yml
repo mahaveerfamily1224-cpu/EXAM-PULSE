@@ -1,4 +1,4 @@
-name: Official recruitment portal reachability check
+name: EXAM PULSE daily discovery and publishing pipeline
 
 on:
   schedule:
@@ -9,13 +9,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: exam-pulse-source-monitor
+  group: exam-pulse-recruitment-pipeline
   cancel-in-progress: false
 
 jobs:
-  check-official-portals:
+  discover-verify-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,16 +23,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check official portal reachability
+      - name: Discover recruitment leads from Tamilanguide
+        run: python scripts/discover_jobs.py
+      - name: Verify official-domain links
+        run: python scripts/verify_discoveries.py
+      - name: Validate all job records
+        run: python scripts/validator.py
+      - name: Publish only manually verified records
+        run: python scripts/publisher.py
+      - name: Refresh source reachability report
         run: python scripts/source_monitor.py
-      - name: Commit source health report
+      - name: Run data-engine tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Commit discovery queue and feeds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/source-checks.json app/data/source-checks.json
+          git add data/discovery-queue.json data/source-checks.json app/data/source-checks.json data/published-jobs.json app/data/published-jobs.json
           if git diff --cached --quiet; then
-            echo "No source health report changes."
+            echo "No discovery or feed changes."
           else
-            git commit -m "Update official portal reachability report"
+            git commit -m "Daily recruitment discovery and verified feed refresh"
             git push
           fi
