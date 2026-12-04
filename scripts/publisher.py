@@ -17,6 +17,8 @@ def main():
             print(f"Blocked publication for {job.get('id','<unknown>')}: "+", ".join(issues)); sys.exit(1)
         published.append({**job,"status":"published"})
     out={"schema_version":"1.0.0","generated_at":datetime.now(timezone.utc).isoformat(),"jobs":published}
-    dest=ROOT/args.out; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(json.dumps(out,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(f"Published {len(published)} verified record(s).")
+    rendered=json.dumps(out,indent=2,ensure_ascii=False)+"\n"
+    dest=ROOT/args.out; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(rendered,encoding="utf-8")
+    app_dest=ROOT/"app/data/published-jobs.json"; app_dest.parent.mkdir(parents=True,exist_ok=True); app_dest.write_text(rendered,encoding="utf-8")
+    print(f"Published {len(published)} verified record(s) to {dest} and {app_dest}.")
 if __name__=="__main__": main()
