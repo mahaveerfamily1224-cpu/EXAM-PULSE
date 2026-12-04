@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 IBPS_URL = "https://www.ibps.in/index.php/recruitment/"
-DATE_RE = re.compile(r"\\b(\\d{1,2}-[A-Za-z]{3}-\\d{4})\\b")
+DATE_RE = re.compile(r"\b(\d{1,2}-[A-Za-z]{3}-\d{4})\b")
 EXCLUDED = re.compile(r"promotion|departmental|internal|result|interview|admit card|answer key|counselling", re.I)
 
 
@@ -165,7 +165,7 @@ def main():
             added += 1
     payload["generated_at"] = datetime.now(timezone.utc).isoformat()
     payload["last_source_check_at"] = payload["generated_at"]
-    jobs_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    jobs_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"IBPS official openings: {len(imported)} current; {added} added, {updated} refreshed. No vacancy/eligibility guesses made.")
 
 
