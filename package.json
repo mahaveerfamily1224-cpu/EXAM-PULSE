@@ -1,0 +1,16 @@
+{
+  "name": "exam-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Government exam and recruitment discovery app",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "government-jobs",
+    "exam-calendar",
+    "india",
+    "tamil-nadu"
+  ],
+  "license": "UNLICENSED"
+}
