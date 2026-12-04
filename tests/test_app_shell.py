@@ -14,7 +14,10 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(manifest["version"], "0.8.2")
         icon = APP / manifest["icons"][0]["src"].removeprefix("./")
         self.assertTrue(icon.is_file(), "Manifest icon path must exist")
-        ET.parse(icon)
+        if icon.suffix == ".svg":
+            ET.parse(icon)
+        else:
+            self.assertEqual(icon.read_bytes()[:8], bytes([137, 80, 78, 71, 13, 10, 26, 10]))
 
     def test_html_references_existing_bundle_styles_and_manifest(self):
         html = (APP / "index.html").read_text(encoding="utf-8")
@@ -68,7 +71,7 @@ class AppShellQualityTests(unittest.TestCase):
     def test_launcher_icon_uses_the_user_provided_artwork(self):
         icon = APP / "assets/exam-pulse-icon.png"
         self.assertTrue(icon.is_file())
-        self.assertEqual(icon.read_bytes()[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+        self.assertEqual(icon.read_bytes()[:8], bytes([137, 80, 78, 71, 13, 10, 26, 10]))
 
     def test_tnrd_village_panchayat_secretary_is_published(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
