@@ -2,7 +2,7 @@ name: Official recruitment portal reachability check
 
 on:
   schedule:
-    - cron: "15 2 * * *"
+    - cron: "30 7 * * *"
   workflow_dispatch:
 
 permissions:
