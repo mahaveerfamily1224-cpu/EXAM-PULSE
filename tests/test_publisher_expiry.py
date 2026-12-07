@@ -1,7 +1,15 @@
+import importlib.util
+import sys
 import unittest
 from datetime import date
+from pathlib import Path
 
-from publisher import split_current_jobs
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+spec = importlib.util.spec_from_file_location("publisher", ROOT / "scripts/publisher.py")
+publisher = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(publisher)
+split_current_jobs = publisher.split_current_jobs
 
 
 class PublisherExpiryTests(unittest.TestCase):
