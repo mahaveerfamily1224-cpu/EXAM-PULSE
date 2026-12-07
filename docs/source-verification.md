@@ -27,3 +27,10 @@ The initial registry covers UPSC, SSC, IBPS, SBI Careers, RBI Opportunities, cen
 - Last checked timestamp and reviewer.
 
 Automated extraction is only a discovery/review aid. It must never set `verified` or `published`. Conflicts and ambiguous rules require human review.
+
+
+## National and district source coverage
+The source registry includes central recruitment bodies, state public service commissions, major PSUs, banks, defence, education, health and research institutions. It also tracks each of Tamil Nadu's 38 district recruitment pages individually. The Government of Tamil Nadu / Lok Bhavan district directory is the canonical directory reference. A source entry means a portal is configured for discovery; it does not guarantee the portal is reachable on every run or that every notice has been extracted. Every vacancy still passes the notification-level verification gate.
+
+## Deadline enforcement
+The publisher uses India Standard Time. A verified record whose application_end is earlier than today's IST date is changed to expired and excluded from the Active Vacancies feed. Records with missing or invalid closing dates fail closed rather than being published.

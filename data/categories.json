@@ -1,13 +1,130 @@
 {
   "schema_version": "1.0.0",
   "categories": [
-    {"id":"central","name_en":"Central Government","name_ta":"மத்திய அரசு"},
-    {"id":"tamil-nadu","name_en":"Tamil Nadu Government","name_ta":"தமிழ்நாடு அரசு"},
-    {"id":"banking","name_en":"Banking and Financial Institutions","name_ta":"வங்கி மற்றும் நிதி நிறுவனங்கள்"},
-    {"id":"railways","name_en":"Railways","name_ta":"ரயில்வே"},
-    {"id":"police-uniformed","name_en":"Police and Uniformed Services","name_ta":"காவல் மற்றும் சீருடைப் பணிகள்"},
-    {"id":"teaching","name_en":"Teaching and Education","name_ta":"கற்பித்தல் மற்றும் கல்வி"},
-    {"id":"health","name_en":"Health and Medical","name_ta":"சுகாதாரம் மற்றும் மருத்துவம்"},
-    {"id":"psu","name_en":"Public Sector Undertakings","name_ta":"பொதுத்துறை நிறுவனங்கள்"}
+    {
+      "id": "agriculture",
+      "name_en": "Agriculture",
+      "name_ta": "வேளாண்மை"
+    },
+    {
+      "id": "aviation",
+      "name_en": "Aviation and Airports",
+      "name_ta": "விமானப் போக்குவரத்து"
+    },
+    {
+      "id": "banking",
+      "name_en": "Banking and Financial Institutions",
+      "name_ta": "வங்கி மற்றும் நிதி நிறுவனங்கள்"
+    },
+    {
+      "id": "central",
+      "name_en": "Central Government",
+      "name_ta": "மத்திய அரசு"
+    },
+    {
+      "id": "central-ministry",
+      "name_en": "Central Government Ministries",
+      "name_ta": "மத்திய அரசு அமைச்சகங்கள்"
+    },
+    {
+      "id": "central-psu",
+      "name_en": "Central Public Sector Enterprises",
+      "name_ta": "மத்திய பொதுத்துறை நிறுவனங்கள்"
+    },
+    {
+      "id": "defence",
+      "name_en": "Defence Services",
+      "name_ta": "பாதுகாப்புப் படைகள்"
+    },
+    {
+      "id": "defence-science",
+      "name_en": "Defence Research",
+      "name_ta": "பாதுகாப்பு ஆராய்ச்சி"
+    },
+    {
+      "id": "education",
+      "name_en": "Education and Entrance Agencies",
+      "name_ta": "கல்வி மற்றும் தேர்வு முகமைகள்"
+    },
+    {
+      "id": "health",
+      "name_en": "Health and Medical",
+      "name_ta": "சுகாதாரம் மற்றும் மருத்துவம்"
+    },
+    {
+      "id": "insurance",
+      "name_en": "Insurance and Regulatory Institutions",
+      "name_ta": "காப்பீடு மற்றும் ஒழுங்குமுறை நிறுவனங்கள்"
+    },
+    {
+      "id": "judiciary",
+      "name_en": "Courts and Judiciary",
+      "name_ta": "நீதித்துறை"
+    },
+    {
+      "id": "police-uniformed",
+      "name_en": "Police and Uniformed Services",
+      "name_ta": "காவல் மற்றும் சீருடைப் பணிகள்"
+    },
+    {
+      "id": "postal",
+      "name_en": "Postal Services",
+      "name_ta": "அஞ்சல் துறை"
+    },
+    {
+      "id": "psu",
+      "name_en": "Public Sector Undertakings",
+      "name_ta": "பொதுத்துறை நிறுவனங்கள்"
+    },
+    {
+      "id": "railways",
+      "name_en": "Railways",
+      "name_ta": "ரயில்வே"
+    },
+    {
+      "id": "research",
+      "name_en": "Research Institutions",
+      "name_ta": "ஆராய்ச்சி நிறுவனங்கள்"
+    },
+    {
+      "id": "science-technology",
+      "name_en": "Science and Technology",
+      "name_ta": "அறிவியல் மற்றும் தொழில்நுட்பம்"
+    },
+    {
+      "id": "state-psc",
+      "name_en": "State Public Service Commissions",
+      "name_ta": "மாநில அரசுப் பணியாளர் தேர்வாணையங்கள்"
+    },
+    {
+      "id": "state-staff-selection",
+      "name_en": "State Staff Selection Boards",
+      "name_ta": "மாநில பணியாளர் தேர்வு வாரியங்கள்"
+    },
+    {
+      "id": "tamil-nadu",
+      "name_en": "Tamil Nadu Government",
+      "name_ta": "தமிழ்நாடு அரசு"
+    },
+    {
+      "id": "tamil-nadu-district",
+      "name_en": "Tamil Nadu District Recruitment",
+      "name_ta": "தமிழ்நாடு மாவட்ட வேலைவாய்ப்புகள்"
+    },
+    {
+      "id": "teaching",
+      "name_en": "Teaching and Education",
+      "name_ta": "கற்பித்தல் மற்றும் கல்வி"
+    },
+    {
+      "id": "technical",
+      "name_en": "Technical and IT Government Jobs",
+      "name_ta": "தொழில்நுட்ப மற்றும் ஐ.டி. அரசு வேலைகள்"
+    },
+    {
+      "id": "union-territory",
+      "name_en": "Union Territory Government Jobs",
+      "name_ta": "யூனியன் பிரதேச அரசு வேலைகள்"
+    }
   ]
 }

@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T08:25:00+00:00",
+  "leads": [
+    {
+      "id": "manual-upsc-advt-14-2026",
+      "title": "UPSC Advertisement No. 14/2026 – Direct Recruitment to Government of India posts",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "upsc-advertisements",
+      "discovery_url": "https://www.upsc.gov.in/advertisements/",
+      "detected_official_links": [
+        {
+          "url": "https://www.upsc.gov.in/advertisements/",
+          "source_id": "upsc-advertisements",
+          "source_name": "UPSC – Direct Recruitment Advertisements"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-meity-video-editor-2026",
+      "title": "MyGov Video Editor – MeitY",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 16 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "16 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-meity-scientist-b-2026",
+      "title": "Scientist B – Direct Recruitment – MeitY",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 31 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "31 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-itpo-group-c-2026",
+      "title": "ITPO Direct Recruitment – Senior Assistant, Assistant, Junior Assistant and related Group C posts",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "itpo-careers",
+      "discovery_url": "https://www.itpo.gov.in/career-at-itpo",
+      "detected_official_links": [
+        {
+          "url": "https://www.itpo.gov.in/career-at-itpo",
+          "source_id": "itpo-careers",
+          "source_name": "India Trade Promotion Organisation"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 16 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "16 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-tiruvarur-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – Tiruvarur District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-tiruvarur-district-recruitment",
+      "discovery_url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+          "source_id": "tn-tiruvarur-district-recruitment",
+          "source_name": "Tiruvarur District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-tiruvarur-dcpu-support-person-2026",
+      "title": "Support Person – District Child Protection Unit, Tiruvarur",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-tiruvarur-district-recruitment",
+      "discovery_url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+          "source_id": "tn-tiruvarur-district-recruitment",
+          "source_name": "Tiruvarur District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 17 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "17 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-tiruvarur-financial-literacy-specialist-2026",
+      "title": "Specialist in Financial Literacy – District Social Welfare Office, Tiruvarur",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-tiruvarur-district-recruitment",
+      "discovery_url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+          "source_id": "tn-tiruvarur-district-recruitment",
+          "source_name": "Tiruvarur District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 9 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "9 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-karur-climate-technical-assistant-2026",
+      "title": "Technical Assistant – District Climate Change Mission, Karur",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-karur-district-recruitment",
+      "discovery_url": "https://karur.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://karur.nic.in/notice_category/recruitment/",
+          "source_id": "tn-karur-district-recruitment",
+          "source_name": "Karur District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 16 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "16 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-dindigul-dhs-ayush-2026",
+      "title": "District Health Society – DGMCH and AYUSH Department recruitment, Dindigul",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-dindigul-district-recruitment",
+      "discovery_url": "https://dindigul.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://dindigul.nic.in/notice_category/recruitment/",
+          "source_id": "tn-dindigul-district-recruitment",
+          "source_name": "Dindigul District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 14 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "14 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-dindigul-dcpu-social-worker-2026",
+      "title": "Social Worker – Special Juvenile Police Unit / DCPU, Dindigul",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-dindigul-district-recruitment",
+      "discovery_url": "https://dindigul.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://dindigul.nic.in/notice_category/recruitment/",
+          "source_id": "tn-dindigul-district-recruitment",
+          "source_name": "Dindigul District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-krishnagiri-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – 62 vacancies, Krishnagiri District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-krishnagiri-district-recruitment",
+      "discovery_url": "https://krishnagiri.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://krishnagiri.nic.in/notice_category/recruitment/",
+          "source_id": "tn-krishnagiri-district-recruitment",
+          "source_name": "Krishnagiri District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-vellore-dcpu-support-person-2026",
+      "title": "Support Person – District Child Protection Unit, 20 posts, Vellore",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-vellore-district-recruitment",
+      "discovery_url": "https://vellore.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://vellore.nic.in/notice_category/recruitment/",
+          "source_id": "tn-vellore-district-recruitment",
+          "source_name": "Vellore District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 16 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "16 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-tirunelveli-dcpu-support-person-2026",
+      "title": "Support Person – District Child Protection Unit, Tirunelveli",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-tirunelveli-district-recruitment",
+      "discovery_url": "https://tirunelveli.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://tirunelveli.nic.in/notice_category/recruitment/",
+          "source_id": "tn-tirunelveli-district-recruitment",
+          "source_name": "Tirunelveli District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 10 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "10 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-kanniyakumari-dcpu-support-person-2026",
+      "title": "Support Persons – District Child Protection Unit, Kanniyakumari",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-kanniyakumari-district-recruitment",
+      "discovery_url": "https://kanniyakumari.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://kanniyakumari.nic.in/notice_category/recruitment/",
+          "source_id": "tn-kanniyakumari-district-recruitment",
+          "source_name": "Kanniyakumari District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-coimbatore-senior-advocates-2026",
+      "title": "Eminent Senior Advocates – Coimbatore District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-coimbatore-district-recruitment",
+      "discovery_url": "https://coimbatore.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://coimbatore.nic.in/notice_category/recruitment/",
+          "source_id": "tn-coimbatore-district-recruitment",
+          "source_name": "Coimbatore District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 11 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "11 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-madurai-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – Madurai District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-madurai-district-recruitment",
+      "discovery_url": "https://madurai.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://madurai.nic.in/notice_category/recruitment/",
+          "source_id": "tn-madurai-district-recruitment",
+          "source_name": "Madurai District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-pudukkottai-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – Pudukkottai District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-pudukkottai-district-recruitment",
+      "discovery_url": "https://pudukkottai.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://pudukkottai.nic.in/notice_category/recruitment/",
+          "source_id": "tn-pudukkottai-district-recruitment",
+          "source_name": "Pudukkottai District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-ariyalur-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – Ariyalur District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-ariyalur-district-recruitment",
+      "discovery_url": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://ariyalur.nic.in/notice_category/recruitment/",
+          "source_id": "tn-ariyalur-district-recruitment",
+          "source_name": "Ariyalur District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-tenkasi-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – Tenkasi District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-tenkasi-district-recruitment",
+      "discovery_url": "https://tenkasi.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://tenkasi.nic.in/notice_category/recruitment/",
+          "source_id": "tn-tenkasi-district-recruitment",
+          "source_name": "Tenkasi District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-sivaganga-panchayat-secretary-2026",
+      "title": "Village Panchayat Secretary – Sivaganga District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "tn-sivaganga-district-recruitment",
+      "discovery_url": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "detected_official_links": [
+        {
+          "url": "https://sivaganga.nic.in/notice_category/recruitment/",
+          "source_id": "tn-sivaganga-district-recruitment",
+          "source_name": "Sivaganga District Government"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
+      "observed_application_end": "18 Dec 2026",
+      "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-andaman-mazdoor-2026",
+      "title": "Group C (Industrial) Mazdoor – Nicobar Forest Division",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "andaman-nicobar-erecruitment",
+      "discovery_url": "https://erecruitment.andamannicobar.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://erecruitment.andamannicobar.gov.in/",
+          "source_id": "andaman-nicobar-erecruitment",
+          "source_name": "Andaman and Nicobar Administration eRecruitment"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item. Closing date shown by source: 26 Dec 2026. Inspect the signed notification and any corrigendum; verify eligibility, post count and exact application deadline before publication.",
+      "observed_application_end": "26 Dec 2026",
+      "last_seen_at": "2026-12-07T08:30:00+00:00"
+    },
+    {
+      "id": "manual-puducherry-consultant-ponshe-2026",
+      "title": "Consultant – Pondicherry Society for Higher Education (PONSHE)",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "puducherry-recruitment",
+      "discovery_url": "https://www.py.gov.in/recruitment",
+      "detected_official_links": [
+        {
+          "url": "https://www.py.gov.in/recruitment",
+          "source_id": "puducherry-recruitment",
+          "source_name": "Government of Puducherry Recruitment"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item. Closing date shown by source: 9 Dec 2026. Inspect the signed notification and any corrigendum; verify eligibility, post count and exact application deadline before publication.",
+      "observed_application_end": "9 Dec 2026",
+      "last_seen_at": "2026-12-07T08:30:00+00:00"
+    },
+    {
+      "id": "manual-chandigarh-clerk-steno-2026",
+      "title": "Clerk and Stenographer recruitment – Chandigarh Administration",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "chandigarh-public-notices-vacancies",
+      "discovery_url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+      "detected_official_links": [
+        {
+          "url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+          "source_id": "chandigarh-public-notices-vacancies",
+          "source_name": "Chandigarh Administration Public Notices"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item. Closing date shown by source: Not shown in listing; verify notification. Inspect the signed notification and any corrigendum; verify eligibility, post count and exact application deadline before publication.",
+      "observed_application_end": "Not shown in listing; verify notification",
+      "last_seen_at": "2026-12-07T08:30:00+00:00"
+    },
+    {
+      "id": "manual-dnh-grs-2026",
+      "title": "Gram Rojgar Sahayak (GRS) – Dadra and Nagar Haveli",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "dnh-district-vacancies",
+      "discovery_url": "https://dnh.gov.in/notice_category/job/",
+      "detected_official_links": [
+        {
+          "url": "https://dnh.gov.in/notice_category/job/",
+          "source_id": "dnh-district-vacancies",
+          "source_name": "dnh-district-vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official UT recruitment listing shows this item with reported closing date 11 Dec 2026. Inspect its signed notice and corrigenda; verify post count, eligibility and application route before publication.",
+      "observed_application_end": "11 Dec 2026",
+      "last_seen_at": "2026-12-07T08:35:00+00:00"
+    },
+    {
+      "id": "manual-dnh-health-posts-2026",
+      "title": "Various Health & Family Welfare Department posts – Dadra and Nagar Haveli",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "dnh-district-vacancies",
+      "discovery_url": "https://dnh.gov.in/notice_category/job/",
+      "detected_official_links": [
+        {
+          "url": "https://dnh.gov.in/notice_category/job/",
+          "source_id": "dnh-district-vacancies",
+          "source_name": "dnh-district-vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official UT recruitment listing shows this item with reported closing date 12 Dec 2026. Inspect its signed notice and corrigenda; verify post count, eligibility and application route before publication.",
+      "observed_application_end": "12 Dec 2026",
+      "last_seen_at": "2026-12-07T08:35:00+00:00"
+    },
+    {
+      "id": "manual-daman-nhm-contract-2026",
+      "title": "National Health Mission – Short-term contractual positions, Daman District",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "dnh-ddd-recruitments",
+      "discovery_url": "https://ddd.gov.in/notice-category/Recruitments/",
+      "detected_official_links": [
+        {
+          "url": "https://ddd.gov.in/notice-category/Recruitments/",
+          "source_id": "dnh-ddd-recruitments",
+          "source_name": "dnh-ddd-recruitments"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official UT recruitment listing shows this item with reported closing date 19 Dec 2026. Inspect its signed notice and corrigenda; verify post count, eligibility and application route before publication.",
+      "observed_application_end": "19 Dec 2026",
+      "last_seen_at": "2026-12-07T08:35:00+00:00"
+    },
+    {
+      "id": "manual-dnh-tourism-manager-2026",
+      "title": "Manager on contract – Society for Promotion of Tourism, Art and Culture, DNH & DD",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "dnh-ddd-recruitments",
+      "discovery_url": "https://ddd.gov.in/notice-category/Recruitments/",
+      "detected_official_links": [
+        {
+          "url": "https://ddd.gov.in/notice-category/Recruitments/",
+          "source_id": "dnh-ddd-recruitments",
+          "source_name": "dnh-ddd-recruitments"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official UT recruitment listing shows this item with reported closing date 21 Dec 2026. Inspect its signed notice and corrigenda; verify post count, eligibility and application route before publication.",
+      "observed_application_end": "21 Dec 2026",
+      "last_seen_at": "2026-12-07T08:35:00+00:00"
+    }
+  ]
+}

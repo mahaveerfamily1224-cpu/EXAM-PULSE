@@ -7,6 +7,9 @@ on:
       - "scripts/**"
       - "data/jobs.json"
       - "sources/sources.json"
+      - "app/data/sources.json"
+      - "data/manual-review-seeds.json"
+      - "tests/**"
       - ".github/workflows/official-source-monitor.yml"
   schedule:
     # 07:30 UTC = 13:00 India Standard Time (daily)
@@ -48,6 +51,8 @@ jobs:
         run: echo "::warning::Tamilanguide discovery failed; its existing queue is preserved. Official portal discovery will continue."
       - name: Discover notice links from official recruitment portals
         run: python scripts/discover_official_portals.py
+      - name: Merge researched official notices into the review queue
+        run: python scripts/seed_official_review_leads.py
       - name: Verify official-domain links
         run: python scripts/verify_discoveries.py
       - name: Import current openings from the official IBPS recruitment table
@@ -73,7 +78,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/discovery-queue.json data/source-checks.json app/data/source-checks.json data/published-jobs.json app/data/published-jobs.json
+          git add data/jobs.json data/manual-review-seeds.json data/discovery-queue.json data/source-checks.json app/data/source-checks.json data/published-jobs.json app/data/published-jobs.json
           if git diff --cached --quiet; then
             echo "No discovery or feed changes."
           else
