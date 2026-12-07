@@ -361,6 +361,60 @@
       "verification_note": "Official portal currently lists this recruitment item; reported closing date 18 Dec 2026. Extract and inspect the signed notification and any corrigendum, then verify post-wise vacancy count, qualification, age, application URL and exact deadline before publication.",
       "observed_application_end": "18 Dec 2026",
       "last_seen_at": "2026-12-07T08:25:00+00:00"
+    },
+    {
+      "id": "manual-andaman-mazdoor-2026",
+      "title": "Group C (Industrial) Mazdoor – Nicobar Forest Division",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "andaman-nicobar-erecruitment",
+      "discovery_url": "https://erecruitment.andamannicobar.gov.in/",
+      "detected_official_links": [
+        {
+          "url": "https://erecruitment.andamannicobar.gov.in/",
+          "source_id": "andaman-nicobar-erecruitment",
+          "source_name": "Andaman and Nicobar Administration eRecruitment"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item. Closing date shown by source: 26 Dec 2026. Inspect the signed notification and any corrigendum; verify eligibility, post count and exact application deadline before publication.",
+      "observed_application_end": "26 Dec 2026",
+      "last_seen_at": "2026-12-07T08:30:00+00:00"
+    },
+    {
+      "id": "manual-puducherry-consultant-ponshe-2026",
+      "title": "Consultant – Pondicherry Society for Higher Education (PONSHE)",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "puducherry-recruitment",
+      "discovery_url": "https://www.py.gov.in/recruitment",
+      "detected_official_links": [
+        {
+          "url": "https://www.py.gov.in/recruitment",
+          "source_id": "puducherry-recruitment",
+          "source_name": "Government of Puducherry Recruitment"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item. Closing date shown by source: 9 Dec 2026. Inspect the signed notification and any corrigendum; verify eligibility, post count and exact application deadline before publication.",
+      "observed_application_end": "9 Dec 2026",
+      "last_seen_at": "2026-12-07T08:30:00+00:00"
+    },
+    {
+      "id": "manual-chandigarh-clerk-steno-2026",
+      "title": "Clerk and Stenographer recruitment – Chandigarh Administration",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "chandigarh-public-notices-vacancies",
+      "discovery_url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+      "detected_official_links": [
+        {
+          "url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+          "source_id": "chandigarh-public-notices-vacancies",
+          "source_name": "Chandigarh Administration Public Notices"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal currently lists this recruitment item. Closing date shown by source: Not shown in listing; verify notification. Inspect the signed notification and any corrigendum; verify eligibility, post count and exact application deadline before publication.",
+      "observed_application_end": "Not shown in listing; verify notification",
+      "last_seen_at": "2026-12-07T08:30:00+00:00"
     }
   ]
 }
