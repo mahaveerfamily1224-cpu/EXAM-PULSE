@@ -96,7 +96,7 @@ class AppShellQualityTests(unittest.TestCase):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
         for name in ("profile", "assess", "runMatch", "go", "checkDueReminders"):
             with self.subTest(name=name):
-                self.assertEqual(len(re.findall(r"^function " + name + r"\\(", app, re.MULTILINE)), 1)
+                self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
 
     def test_tamil_nadu_verified_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
