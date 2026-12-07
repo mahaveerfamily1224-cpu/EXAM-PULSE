@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-07T08:43:00+00:00",
+  "generated_at": "2026-12-07T08:45:00+00:00",
   "leads": [
     {
       "id": "manual-upsc-advt-14-2026",
@@ -577,6 +577,78 @@
       "verification_note": "Official MeitY vacancies page lists this item with reported closing date 15 Dec 2026. Inspect the official PDF and any corrigendum; verify post count, eligibility, contract status, application link and exact deadline before publication.",
       "observed_application_end": "15 Dec 2026",
       "last_seen_at": "2026-12-07T08:43:00+00:00"
+    },
+    {
+      "id": "manual-upsc-nda-1-2027",
+      "title": "UPSC National Defence Academy and Naval Academy Examination (I), 2027",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "upsc-active-examinations",
+      "discovery_url": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+      "detected_official_links": [
+        {
+          "url": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "source_id": "upsc-active-examinations",
+          "source_name": "upsc-active-examinations"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal lists this active notification. Reported deadline: 22 Dec 2026. Inspect the full official PDF and confirm vacancy count, eligibility, age rules and application link. For the SSC notice, confirm departmental-service eligibility; it is not a general open recruitment.",
+      "observed_application_end": "22 Dec 2026",
+      "last_seen_at": "2026-12-07T08:45:00+00:00"
+    },
+    {
+      "id": "manual-upsc-cds-1-2027",
+      "title": "UPSC Combined Defence Services Examination (I), 2027",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "upsc-active-examinations",
+      "discovery_url": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+      "detected_official_links": [
+        {
+          "url": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "source_id": "upsc-active-examinations",
+          "source_name": "upsc-active-examinations"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal lists this active notification. Reported deadline: 22 Dec 2026. Inspect the full official PDF and confirm vacancy count, eligibility, age rules and application link. For the SSC notice, confirm departmental-service eligibility; it is not a general open recruitment.",
+      "observed_application_end": "22 Dec 2026",
+      "last_seen_at": "2026-12-07T08:45:00+00:00"
+    },
+    {
+      "id": "manual-iaf-afcat-01-2027",
+      "title": "Indian Air Force AFCAT 01/2027 – Flying and Ground Duty branches",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "airforce-careers",
+      "discovery_url": "https://careerairforce.gov.in/notification",
+      "detected_official_links": [
+        {
+          "url": "https://careerairforce.gov.in/notification",
+          "source_id": "airforce-careers",
+          "source_name": "airforce-careers"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal lists this active notification. Reported deadline: 11 Dec 2026. Inspect the full official PDF and confirm vacancy count, eligibility, age rules and application link. For the SSC notice, confirm departmental-service eligibility; it is not a general open recruitment.",
+      "observed_application_end": "11 Dec 2026",
+      "last_seen_at": "2026-12-07T08:45:00+00:00"
+    },
+    {
+      "id": "manual-ssc-grade-c-steno-ldce-2026",
+      "title": "SSC Grade C Stenographers Limited Departmental Competitive Examination, 2026",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "ssc-notice-board",
+      "discovery_url": "https://ssc.gov.in/home/notice-board",
+      "detected_official_links": [
+        {
+          "url": "https://ssc.gov.in/home/notice-board",
+          "source_id": "ssc-notice-board",
+          "source_name": "ssc-notice-board"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official portal lists this active notification. Reported deadline: 22 Dec 2026. Inspect the full official PDF and confirm vacancy count, eligibility, age rules and application link. For the SSC notice, confirm departmental-service eligibility; it is not a general open recruitment.",
+      "observed_application_end": "22 Dec 2026",
+      "last_seen_at": "2026-12-07T08:45:00+00:00"
     }
   ]
 }
