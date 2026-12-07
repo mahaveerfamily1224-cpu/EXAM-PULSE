@@ -26,5 +26,7 @@ jobs:
         run: npm run build:app
       - name: Check application JavaScript syntax
         run: node --check app/src/app.js
+      - name: Run JavaScript unit tests
+        run: node --test tests/*.test.mjs
       - name: Run Python data-engine tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
