@@ -72,6 +72,34 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "andaman-nicobar-erecruitment",
+      "name": "Andaman and Nicobar Administration – Common eRecruitment",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://erecruitment.andamannicobar.gov.in/",
+      "recruitment_url": "https://erecruitment.andamannicobar.gov.in/",
+      "domain_allowlist": [
+        "erecruitment.andamannicobar.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "andaman-nicobar-vacancies",
+      "name": "Andaman and Nicobar Administration – Vacancy Notices",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://andamannicobar.gov.in/vacancy_all",
+      "recruitment_url": "https://andamannicobar.gov.in/vacancy_all",
+      "domain_allowlist": [
+        "andamannicobar.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "ap-psc",
       "name": "Andhra Pradesh Public Service Commission",
       "region": "IN",
@@ -318,6 +346,34 @@
       "recruitment_url": "https://psc.cg.gov.in/",
       "domain_allowlist": [
         "psc.cg.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "chandigarh-public-notices-vacancies",
+      "name": "Chandigarh Administration – Public Notices / Vacancies",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+      "recruitment_url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+      "domain_allowlist": [
+        "chandigarh.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "chandigarh-recruitment",
+      "name": "Chandigarh Administration – Recruitment",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://www.chandigarh.gov.in/recruitment",
+      "recruitment_url": "https://www.chandigarh.gov.in/recruitment",
+      "domain_allowlist": [
+        "chandigarh.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1564,6 +1620,20 @@
       "recruitment_url": "https://www.ppsc.gov.in/",
       "domain_allowlist": [
         "ppsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "puducherry-recruitment",
+      "name": "Government of Puducherry – Recruitment Notices",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://www.py.gov.in/recruitment",
+      "recruitment_url": "https://www.py.gov.in/recruitment",
+      "domain_allowlist": [
+        "py.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
