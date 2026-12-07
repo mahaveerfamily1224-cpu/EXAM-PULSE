@@ -1,6 +1,6 @@
 name: Build EXAM PULSE Android APK
 on:
-  # Manual builds remain available. A deliberate workflow-file update also builds one candidate APK.
+  # Manual builds remain available. This one-time launch candidate build is triggered by this workflow update; later builds are manual.
   workflow_dispatch:
   push:
     branches: [main]

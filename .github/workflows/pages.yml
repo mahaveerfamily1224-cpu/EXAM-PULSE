@@ -1,10 +1,6 @@
 name: Deploy EXAM PULSE web app and privacy page
 on:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - ".github/workflows/pages.yml"
+  # Run manually after enabling GitHub Pages in repository settings.
   workflow_dispatch:
 permissions:
   contents: read

@@ -89,4 +89,4 @@ The current workflow produces a **debug APK for testing**, not a Play Store-read
 
 ## Public web app and privacy policy
 
-The static app and privacy policy can be published from the app directory with the GitHub Pages workflow. In repository Settings → Pages, set the build/deployment source to GitHub Actions. The expected privacy URL is https://mahaveerfamily1224-cpu.github.io/EXAM-PULSE/privacy.html after the first successful deployment. Add that exact public HTTPS URL to the Play Console privacy-policy field.
+The static app and privacy policy can be published from the app directory with the GitHub Pages workflow. In repository Settings → Pages, set the build/deployment source to GitHub Actions, then run the “Deploy EXAM PULSE web app and privacy page” workflow manually. The expected privacy URL is https://mahaveerfamily1224-cpu.github.io/EXAM-PULSE/privacy.html after the first successful deployment. Add that exact public HTTPS URL to the Play Console privacy-policy field.
