@@ -32,3 +32,8 @@ monthly revenue ≈ (monthly impressions ÷ 1,000) × realized eCPM.
 
 ## Account and payment
 The AdMob account owner must complete the requested identity, address, tax and bank/payment verification. Google currently documents a USD 10 (or local equivalent) earning/verification step and a USD 100 payment threshold for USD reporting accounts; the exact payment threshold depends on the account's reporting currency.
+
+
+## Release gate and owner credentials
+
+The current repository does not have an AdMob SDK, production App ID, banner unit ID, or publisher app-ads.txt details configured. Keep ads disabled until the owner supplies the real AdMob App ID and banner ad-unit ID, a public developer contact email, and the public privacy-policy URL. AdMob app readiness normally requires a publicly listed app in a supported store and a review; do not expect instant ad revenue from a debug APK or private testing track. Never click your own ads.

@@ -100,6 +100,8 @@ print("Configured compileSdkVersion and targetSdkVersion to API 36.")
 
 gradle = ROOT / "android/app/build.gradle"
 text = gradle.read_text(encoding="utf-8")
+text = re.sub(r"versionCode\s+\d+", "versionCode 3", text, count=1)
+text = re.sub(r"versionName\s+[^\n]+", 'versionName "0.8.3"', text, count=1)
 if "androidx.work:work-runtime" not in text:
   text, count = re.subn(r"dependencies\s*\{", lambda m: m.group(0) + '\n    implementation "androidx.work:work-runtime:2.9.1"', text, count=1)
   if count != 1: raise SystemExit("Could not find app dependencies block")

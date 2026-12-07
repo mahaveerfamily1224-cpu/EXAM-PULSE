@@ -35,11 +35,11 @@ To build:
 5. Under **Artifacts**, download `EXAM-PULSE-Android-debug`.
 6. Extract the ZIP and install `app-debug.apk` on an Android device. Allow installation from that source if Android asks.
 
-The debug APK is for testing and direct installation. It is not a signed Google Play release. A production release requires a protected signing key and release configuration; never commit signing credentials to this public repository.
+The debug APK is for testing and direct installation. It is not a signed Google Play release. The current candidate version is 0.8.3 (Android versionCode 3). A production release requires a protected signing key and release configuration; never commit signing credentials to this public repository.
 
 ## Recruitment data status
 
-The published feed remains intentionally empty until vacancies pass official-source verification and the publication process. No fake or unverified vacancies are displayed. Eligibility matching is preliminary; the recruiting authority makes the final decision.
+The published feed contains only records that pass the manual official-notification verification gate. The feed is refreshed centrally; reachability or a discovered link alone never proves a vacancy. Eligibility matching is preliminary; the recruiting authority makes the final decision.
 
 ## Repository independence
 
@@ -85,3 +85,8 @@ The current workflow produces a **debug APK for testing**, not a Play Store-read
 - Without those secrets, background feed polling still builds, but push alerts remain disabled.
 - Push notifications are sent only when new job IDs enter the published feed. Discovery links in the review queue are not announced as verified vacancies.
 - This is background feed refresh, not background recruitment crawling on user devices. The cloud workflow scans sources once centrally; all users consume the same feed.
+
+
+## Public web app and privacy policy
+
+The static app and privacy policy can be published from the app directory with the GitHub Pages workflow. In repository Settings → Pages, set the build/deployment source to GitHub Actions. The expected privacy URL is https://mahaveerfamily1224-cpu.github.io/EXAM-PULSE/privacy.html after the first successful deployment. Add that exact public HTTPS URL to the Play Console privacy-policy field.

@@ -1,7 +1,11 @@
 name: Build EXAM PULSE Android APK
 on:
-  # APK builds are manual only; ordinary commits run checks without rebuilding the APK.
+  # Manual builds remain available. A deliberate workflow-file update also builds one candidate APK.
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-android.yml"
 permissions:
   contents: read
 concurrency:
