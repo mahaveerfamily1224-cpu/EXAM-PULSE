@@ -1,4 +1,3 @@
-import { applicationState } from './recruitment-dates.mjs';
 /* Detect the installed Capacitor app so Android system-bar spacing is applied only in the native app. */
 if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) document.documentElement.classList.add('native-app');
 
@@ -79,7 +78,7 @@ function notice(text){return '<div class="notice"><strong>ⓘ '+t('officialNote'
 function getJob(id){return state.jobs.find(j=>j.id===id)}
 function jobTitle(j){return j.post_title||j.title||t('unknown')}
 function deadline(j){return j.application_end||j.last_date||''}
-function applicationStatus(j){return applicationState(j)}
+function applicationStatus(j){return window.ExamPulseApplicationState(j)}
 function isOpen(j){return applicationStatus(j)==='open'}
 function isUpcoming(j){return applicationStatus(j)==='upcoming'}
 function isClosed(j){return applicationStatus(j)==='closed'}

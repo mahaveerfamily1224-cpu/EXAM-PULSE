@@ -2,9 +2,11 @@ import { registerPlugin, Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { FCM } from '@capacitor-community/fcm';
 import './firebase-config.js';
+import { applicationState } from './recruitment-dates.mjs';
 
 const ExamPulseSync = registerPlugin('ExamPulseSync');
 window.ExamPulseSync = ExamPulseSync;
+window.ExamPulseApplicationState = applicationState;
 
 if (Capacitor.isNativePlatform()) {
   ExamPulseSync.scheduleBackgroundSync().catch(error => console.warn('Background sync scheduling failed', error));
