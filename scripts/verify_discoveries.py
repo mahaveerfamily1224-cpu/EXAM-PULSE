@@ -1,14 +1,15 @@
 """Check official discovery links concurrently; reachability is not factual verification."""
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-UA = "EXAM-PULSE-official-link-check/1.1"
+UA = "EXAM-PULSE-official-link-check/1.2"
+CACHE_MAX_AGE = timedelta(hours=24)
 
 
 def check_link(item, checked):
@@ -29,30 +30,59 @@ def check_link(item, checked):
     except HTTPError as exc:
         result["http_status"] = exc.code
         result["note"] = "Official endpoint returned an HTTP error."
-    except (URLError, TimeoutError, OSError, ValueError) as exc:
+    except Exception as exc:
         result["note"] = type(exc).__name__ + ": " + str(exc)[:180]
     return result
+
+
+def is_recent_check(check, now=None, max_age=CACHE_MAX_AGE):
+    """Reuse a reachability result for 24h; this is not a vacancy-content verification."""
+    try:
+        checked_at = datetime.fromisoformat(check["checked_at"])
+        now = now or datetime.now(timezone.utc)
+        if checked_at.tzinfo is None:
+            checked_at = checked_at.replace(tzinfo=timezone.utc)
+        return timedelta(0) <= now - checked_at < max_age
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def collect_link_checks(leads, now=None):
+    """Return per-lead link keys, fresh cached results and URLs that need checking."""
+    now = now or datetime.now(timezone.utc)
+    lead_items = {}
+    unique_items = {}
+    cached_results = {}
+    for lead in leads:
+        if lead.get("status") in {"rejected", "published"}:
+            continue
+        lead_id = lead["id"]
+        lead_items[lead_id] = []
+        old_checks = {
+            (item.get("source_id"), item.get("url")): item
+            for item in lead.get("official_link_checks", [])
+        }
+        for item in lead.get("detected_official_links", []):
+            key = (item["source_id"], item["url"])
+            lead_items[lead_id].append(key)
+            old = old_checks.get(key)
+            if old and is_recent_check(old, now):
+                cached_results.setdefault(key, old)
+            else:
+                unique_items.setdefault(key, item)
+    # A recent result from any lead is sufficient for the same unique URL.
+    for key in cached_results:
+        unique_items.pop(key, None)
+    return lead_items, unique_items, cached_results
 
 
 def main():
     path = ROOT / "data/discovery-queue.json"
     payload = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"leads": []}
     checked = datetime.now(timezone.utc).isoformat()
+    now = datetime.fromisoformat(checked)
 
-    # Verify each unique official URL once, even when several discovery leads point to it.
-    lead_items = {}
-    unique_items = {}
-    for lead in payload.get("leads", []):
-        if lead.get("status") in {"rejected", "published"}:
-            continue
-        lead_id = lead["id"]
-        lead_items[lead_id] = []
-        for item in lead.get("detected_official_links", []):
-            key = (item["source_id"], item["url"])
-            lead_items[lead_id].append(key)
-            unique_items.setdefault(key, item)
-
-    results_by_key = {}
+    lead_items, unique_items, results_by_key = collect_link_checks(payload.get("leads", []), now)
     with ThreadPoolExecutor(max_workers=32) as pool:
         futures = {pool.submit(check_link, item, checked): key for key, item in unique_items.items()}
         for future in as_completed(futures):
@@ -73,7 +103,7 @@ def main():
     for lead in payload.get("leads", []):
         if lead.get("status") in {"rejected", "published"}:
             continue
-        results = [results_by_key[key] for key in lead_items.get(lead["id"], [])]
+        results = [results_by_key[key] for key in lead_items.get(lead["id"], []) if key in results_by_key]
         lead["official_link_checks"] = results
         if lead.get("status") not in {"verified", "published", "rejected"}:
             lead["status"] = "needs_review" if not results or not any(x["reachable"] for x in results) else "official_link_reachable_review_required"
@@ -81,13 +111,13 @@ def main():
     payload["last_verification_check_at"] = checked
     payload["official_link_verification"] = {
         "unique_links_checked": len(unique_items),
+        "cached_links_reused": len(cached_results),
         "reachable_links": sum(x.get("reachable", False) for x in results_by_key.values()),
         "failed_links": sum(not x.get("reachable", False) for x in results_by_key.values())
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Checked {len(unique_items)} unique official links concurrently; "
-          f"{payload['official_link_verification']['reachable_links']} reachable. "
-          "Source authenticity is not confused with vacancy eligibility.")
+    print(f"Checked {len(unique_items)} new or stale official links; reused {len(cached_results)} fresh checks. "
+          "Reachability is not vacancy-content verification.")
 
 
 if __name__ == "__main__":
