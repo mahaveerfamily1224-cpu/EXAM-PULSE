@@ -53,6 +53,7 @@ class SourceRegistryCoverageTests(unittest.TestCase):
             "tn-tiruppur-district-recruitment",
             "tn-viluppuram-district-recruitment",
             "tn-virudhunagar-district-recruitment",
+            "tn-vellore-district-recruitment",
             "mayiladuthurai-district-recruitment",
             "ranipet-district-recruitment",
             "nilgiris-district-recruitment",
