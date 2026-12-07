@@ -72,6 +72,8 @@ class SourceRegistryCoverageTests(unittest.TestCase):
             "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
             "chandigarh-recruitment", "chandigarh-public-notices-vacancies",
             "puducherry-recruitment",
+            "dnh-ddd-recruitments", "dnh-district-vacancies",
+            "lakshadweep-recruitment", "ladakh-administration",
         }
         self.assertTrue(expected.issubset(self.sources))
 
@@ -84,6 +86,7 @@ class SourceRegistryCoverageTests(unittest.TestCase):
             "meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements",
             "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
             "chandigarh-recruitment", "chandigarh-public-notices-vacancies", "puducherry-recruitment",
+            "dnh-ddd-recruitments", "dnh-district-vacancies", "lakshadweep-recruitment", "ladakh-administration",
             "tn-ariyalur-district-recruitment",
             "tn-chengalpattu-district-recruitment",
             "tn-chennai-district-recruitment",
