@@ -2,469 +2,6 @@
   "schema_version": "1.0.0",
   "sources": [
     {
-      "id": "upsc",
-      "name": "Union Public Service Commission",
-      "region": "IN",
-      "category": "central",
-      "url": "https://upsc.gov.in/",
-      "recruitment_url": "https://upsc.gov.in/",
-      "domain_allowlist": [
-        "upsc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ssc",
-      "name": "Staff Selection Commission",
-      "region": "IN",
-      "category": "central",
-      "url": "https://ssc.gov.in/",
-      "recruitment_url": "https://ssc.gov.in/",
-      "domain_allowlist": [
-        "ssc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ibps",
-      "name": "Institute of Banking Personnel Selection",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://www.ibps.in/",
-      "recruitment_url": "https://www.ibps.in/",
-      "domain_allowlist": [
-        "ibps.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "sbi-careers",
-      "name": "State Bank of India Careers",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://sbi.bank.in/web/careers/current-openings1",
-      "recruitment_url": "https://sbi.bank.in/web/careers/current-openings1",
-      "domain_allowlist": [
-        "sbi.bank.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "rbi-opportunities",
-      "name": "Reserve Bank of India Opportunities",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
-      "recruitment_url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
-      "domain_allowlist": [
-        "rbi.org.in",
-        "opportunities.rbi.org.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "rrb-central",
-      "name": "Railway Recruitment Boards",
-      "region": "IN",
-      "category": "railways",
-      "url": "https://www.rrbcdg.gov.in/",
-      "recruitment_url": "https://www.rrbcdg.gov.in/",
-      "domain_allowlist": [
-        "rrbcdg.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "rrb-chennai",
-      "name": "Railway Recruitment Board Chennai",
-      "region": "TN",
-      "category": "railways",
-      "url": "https://www.rrbchennai.gov.in/",
-      "recruitment_url": "https://www.rrbchennai.gov.in/",
-      "domain_allowlist": [
-        "rrbchennai.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tnpsc",
-      "name": "Tamil Nadu Public Service Commission",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
-      "recruitment_url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
-      "domain_allowlist": [
-        "tnpsc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tnusrb",
-      "name": "Tamil Nadu Uniformed Services Recruitment Board",
-      "region": "TN",
-      "category": "police-uniformed",
-      "url": "https://www.tnusrb.tn.gov.in/",
-      "recruitment_url": "https://www.tnusrb.tn.gov.in/",
-      "domain_allowlist": [
-        "tnusrb.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "trb",
-      "name": "Teachers Recruitment Board Tamil Nadu",
-      "region": "TN",
-      "category": "teaching",
-      "url": "https://trb.tn.gov.in/",
-      "recruitment_url": "https://trb.tn.gov.in/",
-      "domain_allowlist": [
-        "trb.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "mrb",
-      "name": "Medical Services Recruitment Board Tamil Nadu",
-      "region": "TN",
-      "category": "health",
-      "url": "https://mrb.tn.gov.in/",
-      "recruitment_url": "https://mrb.tn.gov.in/",
-      "domain_allowlist": [
-        "mrb.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "employment-news",
-      "name": "Employment News / Rozgar Samachar",
-      "region": "IN",
-      "category": "central",
-      "url": "https://employmentnews.gov.in/",
-      "recruitment_url": "https://employmentnews.gov.in/",
-      "domain_allowlist": [
-        "employmentnews.gov.in"
-      ],
-      "source_type": "government_bulletin",
-      "enabled": true,
-      "verification_mode": "corroboration_only"
-    },
-    {
-      "id": "sidbi",
-      "name": "Small Industries Development Bank of India",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://www.sidbi.in/en/careers",
-      "recruitment_url": "https://www.sidbi.in/en/careers",
-      "domain_allowlist": [
-        "sidbi.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "manit",
-      "name": "Maulana Azad National Institute of Technology",
-      "region": "IN",
-      "category": "central",
-      "url": "https://www.manit.ac.in/node/9870",
-      "recruitment_url": "https://www.manit.ac.in/node/9870",
-      "domain_allowlist": [
-        "manit.ac.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ncs",
-      "name": "National Career Service",
-      "region": "IN",
-      "category": "central",
-      "url": "https://www.ncs.gov.in/",
-      "recruitment_url": "https://www.ncs.gov.in/",
-      "domain_allowlist": [
-        "ncs.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "nta",
-      "name": "National Testing Agency",
-      "region": "IN",
-      "category": "education",
-      "url": "https://nta.ac.in/",
-      "recruitment_url": "https://nta.ac.in/",
-      "domain_allowlist": [
-        "nta.ac.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "nielit",
-      "name": "National Institute of Electronics and Information Technology",
-      "region": "IN",
-      "category": "technical",
-      "url": "https://www.nielit.gov.in/recruitments",
-      "recruitment_url": "https://www.nielit.gov.in/recruitments",
-      "domain_allowlist": [
-        "nielit.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "sebi",
-      "name": "Securities and Exchange Board of India",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
-      "recruitment_url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
-      "domain_allowlist": [
-        "sebi.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "nabard",
-      "name": "National Bank for Agriculture and Rural Development",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
-      "recruitment_url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
-      "domain_allowlist": [
-        "nabard.org"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "lic",
-      "name": "Life Insurance Corporation of India",
-      "region": "IN",
-      "category": "insurance",
-      "url": "https://licindia.in/careers",
-      "recruitment_url": "https://licindia.in/careers",
-      "domain_allowlist": [
-        "licindia.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "niacl",
-      "name": "New India Assurance Company",
-      "region": "IN",
-      "category": "insurance",
-      "url": "https://www.newindia.co.in/recruitment/list",
-      "recruitment_url": "https://www.newindia.co.in/recruitment/list",
-      "domain_allowlist": [
-        "newindia.co.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "uiic",
-      "name": "United India Insurance Company",
-      "region": "IN",
-      "category": "insurance",
-      "url": "https://uiic.co.in/recruitment",
-      "recruitment_url": "https://uiic.co.in/recruitment",
-      "domain_allowlist": [
-        "uiic.co.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "irdai",
-      "name": "Insurance Regulatory and Development Authority of India",
-      "region": "IN",
-      "category": "insurance",
-      "url": "https://irdai.gov.in/recruitments",
-      "recruitment_url": "https://irdai.gov.in/recruitments",
-      "domain_allowlist": [
-        "irdai.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "pfrda",
-      "name": "Pension Fund Regulatory and Development Authority",
-      "region": "IN",
-      "category": "banking",
-      "url": "https://www.pfrda.org.in/",
-      "recruitment_url": "https://www.pfrda.org.in/",
-      "domain_allowlist": [
-        "pfrda.org.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "isro",
-      "name": "Indian Space Research Organisation",
-      "region": "IN",
-      "category": "science-technology",
-      "url": "https://www.isro.gov.in/Careers.html",
-      "recruitment_url": "https://www.isro.gov.in/Careers.html",
-      "domain_allowlist": [
-        "isro.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "drdo",
-      "name": "Defence Research and Development Organisation",
-      "region": "IN",
-      "category": "defence-science",
-      "url": "https://www.drdo.gov.in/drdo/careers",
-      "recruitment_url": "https://www.drdo.gov.in/drdo/careers",
-      "domain_allowlist": [
-        "drdo.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "barc",
-      "name": "Bhabha Atomic Research Centre",
-      "region": "IN",
-      "category": "science-technology",
-      "url": "https://recruit.barc.gov.in/",
-      "recruitment_url": "https://recruit.barc.gov.in/",
-      "domain_allowlist": [
-        "barc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "csir",
-      "name": "Council of Scientific and Industrial Research",
-      "region": "IN",
-      "category": "research",
-      "url": "https://www.csir.res.in/career-opportunities",
-      "recruitment_url": "https://www.csir.res.in/career-opportunities",
-      "domain_allowlist": [
-        "csir.res.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "asrb",
-      "name": "Agricultural Scientists Recruitment Board",
-      "region": "IN",
-      "category": "agriculture",
-      "url": "https://asrb.org.in/",
-      "recruitment_url": "https://asrb.org.in/",
-      "domain_allowlist": [
-        "asrb.org.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "fci",
-      "name": "Food Corporation of India",
-      "region": "IN",
-      "category": "central",
-      "url": "https://fci.gov.in/",
-      "recruitment_url": "https://fci.gov.in/",
-      "domain_allowlist": [
-        "fci.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "epfo",
-      "name": "Employees Provident Fund Organisation",
-      "region": "IN",
-      "category": "central",
-      "url": "https://www.epfindia.gov.in/site_en/Recruitments.php",
-      "recruitment_url": "https://www.epfindia.gov.in/site_en/Recruitments.php",
-      "domain_allowlist": [
-        "epfindia.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "esic",
-      "name": "Employees State Insurance Corporation",
-      "region": "IN",
-      "category": "health",
-      "url": "https://www.esic.gov.in/recruitments",
-      "recruitment_url": "https://www.esic.gov.in/recruitments",
-      "domain_allowlist": [
-        "esic.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "indiapost",
-      "name": "India Post GDS Online Engagement",
-      "region": "IN",
-      "category": "postal",
-      "url": "https://indiapostgdsonline.gov.in/",
-      "recruitment_url": "https://indiapostgdsonline.gov.in/",
-      "domain_allowlist": [
-        "indiapostgdsonline.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
       "id": "aai",
       "name": "Airports Authority of India",
       "region": "IN",
@@ -479,42 +16,14 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "fssai",
-      "name": "Food Safety and Standards Authority of India",
-      "region": "IN",
-      "category": "central",
-      "url": "https://www.fssai.gov.in/",
-      "recruitment_url": "https://www.fssai.gov.in/",
+      "id": "aavin",
+      "name": "Tamil Nadu Cooperative Milk Producers Federation (Aavin)",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://aavin.tn.gov.in/",
+      "recruitment_url": "https://aavin.tn.gov.in/",
       "domain_allowlist": [
-        "fssai.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "kvs",
-      "name": "Kendriya Vidyalaya Sangathan",
-      "region": "IN",
-      "category": "teaching",
-      "url": "https://kvsangathan.nic.in/",
-      "recruitment_url": "https://kvsangathan.nic.in/",
-      "domain_allowlist": [
-        "kvsangathan.nic.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "nvs",
-      "name": "Navodaya Vidyalaya Samiti",
-      "region": "IN",
-      "category": "teaching",
-      "url": "https://navodaya.gov.in/",
-      "recruitment_url": "https://navodaya.gov.in/",
-      "domain_allowlist": [
-        "navodaya.gov.in"
+        "aavin.tn.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -535,14 +44,70 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "jipmer",
-      "name": "Jawaharlal Institute of Postgraduate Medical Education and Research",
-      "region": "IN",
+      "id": "aiims-madurai",
+      "name": "AIIMS Madurai Recruitment",
+      "region": "TN",
       "category": "health",
-      "url": "https://jipmer.edu.in/",
-      "recruitment_url": "https://jipmer.edu.in/",
+      "url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
+      "recruitment_url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
       "domain_allowlist": [
-        "jipmer.edu.in"
+        "aiimsmadurai.edu.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "airforce-careers",
+      "name": "Indian Air Force Recruitment",
+      "region": "IN",
+      "category": "defence",
+      "url": "https://careerairforce.gov.in/",
+      "recruitment_url": "https://careerairforce.gov.in/",
+      "domain_allowlist": [
+        "careerairforce.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ap-psc",
+      "name": "Andhra Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.ap.gov.in/",
+      "recruitment_url": "https://psc.ap.gov.in/",
+      "domain_allowlist": [
+        "psc.ap.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "appsc",
+      "name": "Arunachal Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://appsc.gov.in/",
+      "recruitment_url": "https://appsc.gov.in/",
+      "domain_allowlist": [
+        "appsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "apsc",
+      "name": "Assam Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://apsc.nic.in/",
+      "recruitment_url": "https://apsc.nic.in/",
+      "domain_allowlist": [
+        "apsc.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -563,14 +128,210 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "navy",
-      "name": "Indian Navy Recruitment",
+      "id": "asrb",
+      "name": "Agricultural Scientists Recruitment Board",
+      "region": "IN",
+      "category": "agriculture",
+      "url": "https://asrb.org.in/",
+      "recruitment_url": "https://asrb.org.in/",
+      "domain_allowlist": [
+        "asrb.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "assam-rifles",
+      "name": "Assam Rifles Recruitment",
       "region": "IN",
       "category": "defence",
-      "url": "https://www.joinindiannavy.gov.in/",
-      "recruitment_url": "https://www.joinindiannavy.gov.in/",
+      "url": "https://www.assamrifles.gov.in/",
+      "recruitment_url": "https://www.assamrifles.gov.in/",
       "domain_allowlist": [
-        "joinindiannavy.gov.in"
+        "assamrifles.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "barc",
+      "name": "Bhabha Atomic Research Centre",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://recruit.barc.gov.in/",
+      "recruitment_url": "https://recruit.barc.gov.in/",
+      "domain_allowlist": [
+        "barc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bel",
+      "name": "Bharat Electronics Limited",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://bel-india.in/job-notifications/",
+      "recruitment_url": "https://bel-india.in/job-notifications/",
+      "domain_allowlist": [
+        "bel-india.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bhel",
+      "name": "Bharat Heavy Electricals Limited",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://careers.bhel.in/",
+      "recruitment_url": "https://careers.bhel.in/",
+      "domain_allowlist": [
+        "bhel.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bihar-police",
+      "name": "Central Selection Board of Constable Bihar",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://csbc.bihar.gov.in/",
+      "recruitment_url": "https://csbc.bihar.gov.in/",
+      "domain_allowlist": [
+        "csbc.bihar.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bpsc",
+      "name": "Bihar Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://bpsc.bihar.gov.in/",
+      "recruitment_url": "https://bpsc.bihar.gov.in/",
+      "domain_allowlist": [
+        "bpsc.bihar.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "bsf",
+      "name": "Border Security Force Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://rectt.bsf.gov.in/",
+      "recruitment_url": "https://rectt.bsf.gov.in/",
+      "domain_allowlist": [
+        "rectt.bsf.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cabinet-secretariat-vacancies",
+      "name": "Cabinet Secretariat Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://cabsec.gov.in/notices/vacancies",
+      "recruitment_url": "https://cabsec.gov.in/notices/vacancies",
+      "domain_allowlist": [
+        "cabsec.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cag-recruitment",
+      "name": "Comptroller and Auditor General of India Recruitment",
+      "region": "IN",
+      "category": "central",
+      "url": "https://cag.gov.in/en/recruitment",
+      "recruitment_url": "https://cag.gov.in/en/recruitment",
+      "domain_allowlist": [
+        "cag.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cdfd-recruitment",
+      "name": "Centre for DNA Fingerprinting and Diagnostics – Recruitment",
+      "region": "IN",
+      "category": "research",
+      "url": "https://recruitment.cdfd.org.in/",
+      "recruitment_url": "https://recruitment.cdfd.org.in/",
+      "domain_allowlist": [
+        "cdfd.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "census-vacancies",
+      "name": "Office of Registrar General and Census Commissioner",
+      "region": "IN",
+      "category": "central",
+      "url": "https://censusindia.gov.in/census.website/data/VacancyC",
+      "recruitment_url": "https://censusindia.gov.in/census.website/data/VacancyC",
+      "domain_allowlist": [
+        "censusindia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cg-vyapam",
+      "name": "Chhattisgarh Professional Examination Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://vyapam.cgstate.gov.in/",
+      "recruitment_url": "https://vyapam.cgstate.gov.in/",
+      "domain_allowlist": [
+        "vyapam.cgstate.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cgpsc",
+      "name": "Chhattisgarh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.cg.gov.in/",
+      "recruitment_url": "https://psc.cg.gov.in/",
+      "domain_allowlist": [
+        "psc.cg.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "cisf",
+      "name": "Central Industrial Security Force Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://cisfrectt.cisf.gov.in/",
+      "recruitment_url": "https://cisfrectt.cisf.gov.in/",
+      "domain_allowlist": [
+        "cisfrectt.cisf.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -605,326 +366,312 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "bsf",
-      "name": "Border Security Force Recruitment",
+      "id": "csir",
+      "name": "Council of Scientific and Industrial Research",
       "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://rectt.bsf.gov.in/",
-      "recruitment_url": "https://rectt.bsf.gov.in/",
+      "category": "research",
+      "url": "https://www.csir.res.in/career-opportunities",
+      "recruitment_url": "https://www.csir.res.in/career-opportunities",
       "domain_allowlist": [
-        "rectt.bsf.gov.in"
+        "csir.res.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "cisf",
-      "name": "Central Industrial Security Force Recruitment",
+      "id": "csir-igib-permanent",
+      "name": "CSIR Institute of Genomics and Integrative Biology – Permanent Recruitment",
       "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://cisfrectt.cisf.gov.in/",
-      "recruitment_url": "https://cisfrectt.cisf.gov.in/",
+      "category": "research",
+      "url": "https://igib.res.in/PermanentPositions",
+      "recruitment_url": "https://igib.res.in/PermanentPositions",
       "domain_allowlist": [
-        "cisfrectt.cisf.gov.in"
+        "igib.res.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "itbp",
-      "name": "Indo-Tibetan Border Police Recruitment",
+      "id": "csir-nml-permanent",
+      "name": "CSIR National Metallurgical Laboratory – Permanent Recruitment",
       "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://recruitment.itbpolice.nic.in/",
-      "recruitment_url": "https://recruitment.itbpolice.nic.in/",
+      "category": "research",
+      "url": "https://nml.res.in/permanent-career-lists",
+      "recruitment_url": "https://nml.res.in/permanent-career-lists",
       "domain_allowlist": [
-        "itbpolice.nic.in"
+        "nml.res.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "ntpc",
-      "name": "NTPC Careers",
+      "id": "csir-nml-project",
+      "name": "CSIR National Metallurgical Laboratory – Project Recruitment",
       "region": "IN",
-      "category": "psu",
-      "url": "https://careers.ntpc.co.in/",
-      "recruitment_url": "https://careers.ntpc.co.in/",
+      "category": "research",
+      "url": "https://nml.res.in/temporary-career-lists",
+      "recruitment_url": "https://nml.res.in/temporary-career-lists",
       "domain_allowlist": [
-        "ntpc.co.in"
+        "nml.res.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "ongc",
-      "name": "Oil and Natural Gas Corporation",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://ongcindia.com/",
-      "recruitment_url": "https://ongcindia.com/",
-      "domain_allowlist": [
-        "ongcindia.com"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "iocl",
-      "name": "Indian Oil Corporation Limited",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://iocl.com/latest-job-opening",
-      "recruitment_url": "https://iocl.com/latest-job-opening",
-      "domain_allowlist": [
-        "iocl.com"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "bhel",
-      "name": "Bharat Heavy Electricals Limited",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://careers.bhel.in/",
-      "recruitment_url": "https://careers.bhel.in/",
-      "domain_allowlist": [
-        "bhel.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "powergrid",
-      "name": "Power Grid Corporation of India",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://www.powergrid.in/en/job-opportunities",
-      "recruitment_url": "https://www.powergrid.in/en/job-opportunities",
-      "domain_allowlist": [
-        "powergrid.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "bel",
-      "name": "Bharat Electronics Limited",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://bel-india.in/job-notifications/",
-      "recruitment_url": "https://bel-india.in/job-notifications/",
-      "domain_allowlist": [
-        "bel-india.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "hal",
-      "name": "Hindustan Aeronautics Limited",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://hal-india.co.in/careers",
-      "recruitment_url": "https://hal-india.co.in/careers",
-      "domain_allowlist": [
-        "hal-india.co.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "npcil",
-      "name": "Nuclear Power Corporation of India Limited",
-      "region": "IN",
-      "category": "psu",
-      "url": "https://www.npcilcareers.co.in/",
-      "recruitment_url": "https://www.npcilcareers.co.in/",
-      "domain_allowlist": [
-        "npcilcareers.co.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tn-forest",
-      "name": "Tamil Nadu Forest Department",
+      "id": "cutn-careers",
+      "name": "Central University of Tamil Nadu – Careers",
       "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://www.forests.tn.gov.in/",
-      "recruitment_url": "https://www.forests.tn.gov.in/",
+      "category": "education",
+      "url": "https://cutn.ac.in/careers/",
+      "recruitment_url": "https://cutn.ac.in/careers/",
       "domain_allowlist": [
-        "forests.tn.gov.in"
+        "cutn.ac.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tn-coop",
-      "name": "Tamil Nadu Cooperative Societies Recruitment Bureau",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://tncoopsrb.in/",
-      "recruitment_url": "https://tncoopsrb.in/",
+      "id": "dae-vacancies",
+      "name": "Department of Atomic Energy Recruitment",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://dae.gov.in/",
+      "recruitment_url": "https://dae.gov.in/",
       "domain_allowlist": [
-        "tncoopsrb.in"
+        "dae.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "aavin",
-      "name": "Tamil Nadu Cooperative Milk Producers Federation (Aavin)",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://aavin.tn.gov.in/",
-      "recruitment_url": "https://aavin.tn.gov.in/",
+      "id": "dahd-recruitment",
+      "name": "Department of Animal Husbandry and Dairying Recruitment",
+      "region": "IN",
+      "category": "agriculture",
+      "url": "https://dahd.gov.in/",
+      "recruitment_url": "https://dahd.gov.in/",
       "domain_allowlist": [
-        "aavin.tn.gov.in"
+        "dahd.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tangedco",
-      "name": "Tamil Nadu Power Distribution Corporation",
-      "region": "TN",
-      "category": "psu",
-      "url": "https://www.tangedco.org/",
-      "recruitment_url": "https://www.tangedco.org/",
+      "id": "dghs",
+      "name": "Directorate General of Health Services",
+      "region": "IN",
+      "category": "health",
+      "url": "https://dghs.gov.in/",
+      "recruitment_url": "https://dghs.gov.in/",
       "domain_allowlist": [
-        "tangedco.org"
+        "dghs.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tn-careers",
-      "name": "Tamil Nadu Career Services — Government Vacancies",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://tamilnaducareerservices.tn.gov.in/",
-      "recruitment_url": "https://tamilnaducareerservices.tn.gov.in/",
+      "id": "dgma-vacancies",
+      "name": "Directorate General of Maritime Administration Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://dgma.gov.in/personnel-branch/vacancy",
+      "recruitment_url": "https://dgma.gov.in/personnel-branch/vacancy",
       "domain_allowlist": [
-        "tamilnaducareerservices.tn.gov.in"
+        "dgma.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tn-district-recruitment",
-      "name": "Tamil Nadu District Recruitment Notices",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://www.tn.gov.in/",
-      "recruitment_url": "https://www.tn.gov.in/",
+      "id": "dhr-vacancies",
+      "name": "Department of Health Research Vacancies",
+      "region": "IN",
+      "category": "health",
+      "url": "https://dhr.gov.in/vacancies",
+      "recruitment_url": "https://dhr.gov.in/vacancies",
       "domain_allowlist": [
-        "tn.gov.in"
+        "dhr.gov.in"
       ],
       "source_type": "official_portal",
-      "enabled": false,
+      "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tnpsc-press-releases",
-      "name": "Tamil Nadu Public Service Commission — Press Releases",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://tnpsc.gov.in/English/press_releases.aspx",
-      "recruitment_url": "https://tnpsc.gov.in/English/press_releases.aspx",
+      "id": "dopt-vacancies",
+      "name": "Department of Personnel and Training",
+      "region": "IN",
+      "category": "central",
+      "url": "https://dopt.gov.in/",
+      "recruitment_url": "https://dopt.gov.in/",
       "domain_allowlist": [
-        "tnpsc.gov.in"
+        "dopt.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dot-vacancies",
+      "name": "Department of Telecommunications Vacancies",
+      "region": "IN",
+      "category": "technical",
+      "url": "https://dot.gov.in/all-vacancies",
+      "recruitment_url": "https://dot.gov.in/all-vacancies",
+      "domain_allowlist": [
+        "dot.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "drdo",
+      "name": "Defence Research and Development Organisation",
+      "region": "IN",
+      "category": "defence-science",
+      "url": "https://www.drdo.gov.in/drdo/careers",
+      "recruitment_url": "https://www.drdo.gov.in/drdo/careers",
+      "domain_allowlist": [
+        "drdo.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dsssb",
+      "name": "Delhi Subordinate Services Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://dsssb.delhi.gov.in/",
+      "recruitment_url": "https://dsssb.delhi.gov.in/",
+      "domain_allowlist": [
+        "dsssb.delhi.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dst-vacancies",
+      "name": "Department of Science and Technology Vacancies",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://dst.gov.in/whatsnew/vacancies",
+      "recruitment_url": "https://dst.gov.in/whatsnew/vacancies",
+      "domain_allowlist": [
+        "dst.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "employment-news",
+      "name": "Employment News / Rozgar Samachar",
+      "region": "IN",
+      "category": "central",
+      "url": "https://employmentnews.gov.in/",
+      "recruitment_url": "https://employmentnews.gov.in/",
+      "domain_allowlist": [
+        "employmentnews.gov.in"
+      ],
+      "source_type": "government_bulletin",
+      "enabled": true,
+      "verification_mode": "corroboration_only"
+    },
+    {
+      "id": "emrs",
+      "name": "Eklavya Model Residential Schools / NESTS",
+      "region": "IN",
+      "category": "teaching",
+      "url": "https://nests.tribal.gov.in/",
+      "recruitment_url": "https://nests.tribal.gov.in/",
+      "domain_allowlist": [
+        "nests.tribal.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "epfo",
+      "name": "Employees Provident Fund Organisation",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.epfindia.gov.in/site_en/Recruitments.php",
+      "recruitment_url": "https://www.epfindia.gov.in/site_en/Recruitments.php",
+      "domain_allowlist": [
+        "epfindia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "esic",
+      "name": "Employees State Insurance Corporation",
+      "region": "IN",
+      "category": "health",
+      "url": "https://www.esic.gov.in/recruitments",
+      "recruitment_url": "https://www.esic.gov.in/recruitments",
+      "domain_allowlist": [
+        "esic.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "fci",
+      "name": "Food Corporation of India",
+      "region": "IN",
+      "category": "central",
+      "url": "https://fci.gov.in/",
+      "recruitment_url": "https://fci.gov.in/",
+      "domain_allowlist": [
+        "fci.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "fssai",
+      "name": "Food Safety and Standards Authority of India",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.fssai.gov.in/",
+      "recruitment_url": "https://www.fssai.gov.in/",
+      "domain_allowlist": [
+        "fssai.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "gcc-recruitment",
+      "name": "Greater Chennai Corporation – Chennai City Urban Health Mission",
+      "region": "TN",
+      "category": "health",
+      "url": "https://chennaicorporation.gov.in/gcc/",
+      "recruitment_url": "https://chennaicorporation.gov.in/gcc/CCUHM1/",
+      "domain_allowlist": [
+        "chennaicorporation.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "official_notification_review"
-    },
-    {
-      "id": "appsc",
-      "name": "Arunachal Pradesh Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://appsc.gov.in/",
-      "recruitment_url": "https://appsc.gov.in/",
-      "domain_allowlist": [
-        "appsc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ap-psc",
-      "name": "Andhra Pradesh Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://psc.ap.gov.in/",
-      "recruitment_url": "https://psc.ap.gov.in/",
-      "domain_allowlist": [
-        "psc.ap.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "apsc",
-      "name": "Assam Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://apsc.nic.in/",
-      "recruitment_url": "https://apsc.nic.in/",
-      "domain_allowlist": [
-        "apsc.nic.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "bpsc",
-      "name": "Bihar Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://bpsc.bihar.gov.in/",
-      "recruitment_url": "https://bpsc.bihar.gov.in/",
-      "domain_allowlist": [
-        "bpsc.bihar.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "cgpsc",
-      "name": "Chhattisgarh Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://psc.cg.gov.in/",
-      "recruitment_url": "https://psc.cg.gov.in/",
-      "domain_allowlist": [
-        "psc.cg.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
     },
     {
       "id": "gpsc-goa",
@@ -955,14 +702,28 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "hpsc",
-      "name": "Haryana Public Service Commission",
+      "id": "gsssb",
+      "name": "Gujarat Subordinate Service Selection Board",
       "region": "IN",
-      "category": "state-psc",
-      "url": "https://hpsc.gov.in/",
-      "recruitment_url": "https://hpsc.gov.in/",
+      "category": "state-staff-selection",
+      "url": "https://gsssb.gujarat.gov.in/",
+      "recruitment_url": "https://gsssb.gujarat.gov.in/",
       "domain_allowlist": [
-        "hpsc.gov.in"
+        "gsssb.gujarat.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "hal",
+      "name": "Hindustan Aeronautics Limited",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://hal-india.co.in/careers",
+      "recruitment_url": "https://hal-india.co.in/careers",
+      "domain_allowlist": [
+        "hal-india.co.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -983,6 +744,174 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "hpsc",
+      "name": "Haryana Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://hpsc.gov.in/",
+      "recruitment_url": "https://hpsc.gov.in/",
+      "domain_allowlist": [
+        "hpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "hssc",
+      "name": "Haryana Staff Selection Commission",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://www.hssc.gov.in/",
+      "recruitment_url": "https://www.hssc.gov.in/",
+      "domain_allowlist": [
+        "hssc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ibps",
+      "name": "Institute of Banking Personnel Selection",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://www.ibps.in/",
+      "recruitment_url": "https://www.ibps.in/",
+      "domain_allowlist": [
+        "ibps.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "icar-careers",
+      "name": "Indian Council of Agricultural Research Careers",
+      "region": "IN",
+      "category": "agriculture",
+      "url": "https://icar.org.in/",
+      "recruitment_url": "https://icar.org.in/",
+      "domain_allowlist": [
+        "icar.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "iit-madras-icsr",
+      "name": "IIT Madras – IC&SR Project Staff Openings",
+      "region": "TN",
+      "category": "research",
+      "url": "https://icandsr.iitm.ac.in/careers/current-openings",
+      "recruitment_url": "https://icandsr.iitm.ac.in/careers/current-openings",
+      "domain_allowlist": [
+        "iitm.ac.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "iit-madras-staff",
+      "name": "IIT Madras – Staff Recruitment",
+      "region": "TN",
+      "category": "education",
+      "url": "https://recruit.iitm.ac.in/",
+      "recruitment_url": "https://recruit.iitm.ac.in/",
+      "domain_allowlist": [
+        "iitm.ac.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "indiapost",
+      "name": "India Post GDS Online Engagement",
+      "region": "IN",
+      "category": "postal",
+      "url": "https://indiapostgdsonline.gov.in/",
+      "recruitment_url": "https://indiapostgdsonline.gov.in/",
+      "domain_allowlist": [
+        "indiapostgdsonline.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "iocl",
+      "name": "Indian Oil Corporation Limited",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://iocl.com/latest-job-opening",
+      "recruitment_url": "https://iocl.com/latest-job-opening",
+      "domain_allowlist": [
+        "iocl.com"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "irdai",
+      "name": "Insurance Regulatory and Development Authority of India",
+      "region": "IN",
+      "category": "insurance",
+      "url": "https://irdai.gov.in/recruitments",
+      "recruitment_url": "https://irdai.gov.in/recruitments",
+      "domain_allowlist": [
+        "irdai.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "isro",
+      "name": "Indian Space Research Organisation",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://www.isro.gov.in/Careers.html",
+      "recruitment_url": "https://www.isro.gov.in/Careers.html",
+      "domain_allowlist": [
+        "isro.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "itbp",
+      "name": "Indo-Tibetan Border Police Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://recruitment.itbpolice.nic.in/",
+      "recruitment_url": "https://recruitment.itbpolice.nic.in/",
+      "domain_allowlist": [
+        "itbpolice.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "jipmer",
+      "name": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+      "region": "IN",
+      "category": "health",
+      "url": "https://jipmer.edu.in/",
+      "recruitment_url": "https://jipmer.edu.in/",
+      "domain_allowlist": [
+        "jipmer.edu.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "jkpsc",
       "name": "Jammu and Kashmir Public Service Commission",
       "region": "IN",
@@ -991,6 +920,20 @@
       "recruitment_url": "https://jkpsc.nic.in/",
       "domain_allowlist": [
         "jkpsc.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "jkssb",
+      "name": "Jammu and Kashmir Services Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://jkssb.nic.in/",
+      "recruitment_url": "https://jkssb.nic.in/",
+      "domain_allowlist": [
+        "jkssb.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1011,14 +954,14 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "kpsc",
-      "name": "Karnataka Public Service Commission",
+      "id": "jssc",
+      "name": "Jharkhand Staff Selection Commission",
       "region": "IN",
-      "category": "state-psc",
-      "url": "https://kpsc.kar.nic.in/",
-      "recruitment_url": "https://kpsc.kar.nic.in/",
+      "category": "state-staff-selection",
+      "url": "https://jssc.nic.in/",
+      "recruitment_url": "https://jssc.nic.in/",
       "domain_allowlist": [
-        "kpsc.kar.nic.in"
+        "jssc.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1033,6 +976,160 @@
       "recruitment_url": "https://www.keralapsc.gov.in/",
       "domain_allowlist": [
         "keralapsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "kpsc",
+      "name": "Karnataka Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://kpsc.kar.nic.in/",
+      "recruitment_url": "https://kpsc.kar.nic.in/",
+      "domain_allowlist": [
+        "kpsc.kar.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ksp-recruitment",
+      "name": "Karnataka State Police Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://ksp-recruitment.in/",
+      "recruitment_url": "https://ksp-recruitment.in/",
+      "domain_allowlist": [
+        "ksp-recruitment.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "kvs",
+      "name": "Kendriya Vidyalaya Sangathan",
+      "region": "IN",
+      "category": "teaching",
+      "url": "https://kvsangathan.nic.in/",
+      "recruitment_url": "https://kvsangathan.nic.in/",
+      "domain_allowlist": [
+        "kvsangathan.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "lic",
+      "name": "Life Insurance Corporation of India",
+      "region": "IN",
+      "category": "insurance",
+      "url": "https://licindia.in/careers",
+      "recruitment_url": "https://licindia.in/careers",
+      "domain_allowlist": [
+        "licindia.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "madras-hc",
+      "name": "Madras High Court Recruitment",
+      "region": "TN",
+      "category": "judiciary",
+      "url": "https://www.mhc.tn.gov.in/recruitment/",
+      "recruitment_url": "https://www.mhc.tn.gov.in/recruitment/",
+      "domain_allowlist": [
+        "mhc.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "manit",
+      "name": "Maulana Azad National Institute of Technology",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.manit.ac.in/node/9870",
+      "recruitment_url": "https://www.manit.ac.in/node/9870",
+      "domain_allowlist": [
+        "manit.ac.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mayiladuthurai-district-recruitment",
+      "name": "Mayiladuthurai District – Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://mayiladuthurai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://mayiladuthurai.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "mayiladuthurai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mha-vacancies",
+      "name": "Ministry of Home Affairs Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://mha.gov.in/vacancies",
+      "recruitment_url": "https://mha.gov.in/vacancies",
+      "domain_allowlist": [
+        "mha.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "moes-recruitment",
+      "name": "Ministry of Earth Sciences Recruitment Notices",
+      "region": "IN",
+      "category": "science-technology",
+      "url": "https://moes.gov.in/recruitment-notices",
+      "recruitment_url": "https://moes.gov.in/recruitment-notices",
+      "domain_allowlist": [
+        "moes.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mohfw-vacancies",
+      "name": "Ministry of Health and Family Welfare Vacancies",
+      "region": "IN",
+      "category": "health",
+      "url": "https://mohfw.gov.in/vacancy",
+      "recruitment_url": "https://mohfw.gov.in/vacancy",
+      "domain_allowlist": [
+        "mohfw.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "mpesb",
+      "name": "Madhya Pradesh Employees Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://esb.mp.gov.in/",
+      "recruitment_url": "https://esb.mp.gov.in/",
+      "domain_allowlist": [
+        "esb.mp.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1109,686 +1206,28 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "npsc",
-      "name": "Nagaland Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://npsc.nagaland.gov.in/",
-      "recruitment_url": "https://npsc.nagaland.gov.in/",
-      "domain_allowlist": [
-        "npsc.nagaland.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "opsc",
-      "name": "Odisha Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://www.opsc.gov.in/",
-      "recruitment_url": "https://www.opsc.gov.in/",
-      "domain_allowlist": [
-        "opsc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ppsc",
-      "name": "Punjab Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://www.ppsc.gov.in/",
-      "recruitment_url": "https://www.ppsc.gov.in/",
-      "domain_allowlist": [
-        "ppsc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "rpsc",
-      "name": "Rajasthan Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://rpsc.rajasthan.gov.in/",
-      "recruitment_url": "https://rpsc.rajasthan.gov.in/",
-      "domain_allowlist": [
-        "rpsc.rajasthan.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "spsc",
-      "name": "Sikkim Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://spsc.sikkim.gov.in/",
-      "recruitment_url": "https://spsc.sikkim.gov.in/",
-      "domain_allowlist": [
-        "spsc.sikkim.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tgpsc",
-      "name": "Telangana Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://www.tgpsc.gov.in/",
-      "recruitment_url": "https://www.tgpsc.gov.in/",
-      "domain_allowlist": [
-        "tgpsc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tpsc",
-      "name": "Tripura Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://tpsc.tripura.gov.in/",
-      "recruitment_url": "https://tpsc.tripura.gov.in/",
-      "domain_allowlist": [
-        "tpsc.tripura.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "uppsc",
-      "name": "Uttar Pradesh Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://uppsc.up.nic.in/",
-      "recruitment_url": "https://uppsc.up.nic.in/",
-      "domain_allowlist": [
-        "uppsc.up.nic.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ukpsc",
-      "name": "Uttarakhand Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://psc.uk.gov.in/",
-      "recruitment_url": "https://psc.uk.gov.in/",
-      "domain_allowlist": [
-        "psc.uk.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "wbpsc",
-      "name": "West Bengal Public Service Commission",
-      "region": "IN",
-      "category": "state-psc",
-      "url": "https://psc.wb.gov.in/",
-      "recruitment_url": "https://psc.wb.gov.in/",
-      "domain_allowlist": [
-        "psc.wb.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "hssc",
-      "name": "Haryana Staff Selection Commission",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://www.hssc.gov.in/",
-      "recruitment_url": "https://www.hssc.gov.in/",
-      "domain_allowlist": [
-        "hssc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dsssb",
-      "name": "Delhi Subordinate Services Selection Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://dsssb.delhi.gov.in/",
-      "recruitment_url": "https://dsssb.delhi.gov.in/",
-      "domain_allowlist": [
-        "dsssb.delhi.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "rsmssb",
-      "name": "Rajasthan Staff Selection Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://rssb.rajasthan.gov.in/",
-      "recruitment_url": "https://rssb.rajasthan.gov.in/",
-      "domain_allowlist": [
-        "rssb.rajasthan.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "jssc",
-      "name": "Jharkhand Staff Selection Commission",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://jssc.nic.in/",
-      "recruitment_url": "https://jssc.nic.in/",
-      "domain_allowlist": [
-        "jssc.nic.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "gsssb",
-      "name": "Gujarat Subordinate Service Selection Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://gsssb.gujarat.gov.in/",
-      "recruitment_url": "https://gsssb.gujarat.gov.in/",
-      "domain_allowlist": [
-        "gsssb.gujarat.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "sssb-punjab",
-      "name": "Punjab Subordinate Services Selection Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://sssb.punjab.gov.in/",
-      "recruitment_url": "https://sssb.punjab.gov.in/",
-      "domain_allowlist": [
-        "sssb.punjab.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "jkssb",
-      "name": "Jammu and Kashmir Services Selection Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://jkssb.nic.in/",
-      "recruitment_url": "https://jkssb.nic.in/",
-      "domain_allowlist": [
-        "jkssb.nic.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "mpesb",
-      "name": "Madhya Pradesh Employees Selection Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://esb.mp.gov.in/",
-      "recruitment_url": "https://esb.mp.gov.in/",
-      "domain_allowlist": [
-        "esb.mp.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "cg-vyapam",
-      "name": "Chhattisgarh Professional Examination Board",
-      "region": "IN",
-      "category": "state-staff-selection",
-      "url": "https://vyapam.cgstate.gov.in/",
-      "recruitment_url": "https://vyapam.cgstate.gov.in/",
-      "domain_allowlist": [
-        "vyapam.cgstate.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "slprb-assam",
-      "name": "State Level Police Recruitment Board Assam",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://slprbassam.in/",
-      "recruitment_url": "https://slprbassam.in/",
-      "domain_allowlist": [
-        "slprbassam.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tgprb",
-      "name": "Telangana State Level Police Recruitment Board",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://www.tgprb.in/",
-      "recruitment_url": "https://www.tgprb.in/",
-      "domain_allowlist": [
-        "tgprb.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ksp-recruitment",
-      "name": "Karnataka State Police Recruitment",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://ksp-recruitment.in/",
-      "recruitment_url": "https://ksp-recruitment.in/",
-      "domain_allowlist": [
-        "ksp-recruitment.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "wb-police",
-      "name": "West Bengal Police Recruitment Board",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://prb.wb.gov.in/",
-      "recruitment_url": "https://prb.wb.gov.in/",
-      "domain_allowlist": [
-        "prb.wb.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "up-police",
-      "name": "Uttar Pradesh Police Recruitment and Promotion Board",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://uppbpb.gov.in/",
-      "recruitment_url": "https://uppbpb.gov.in/",
-      "domain_allowlist": [
-        "uppbpb.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "bihar-police",
-      "name": "Central Selection Board of Constable Bihar",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://csbc.bihar.gov.in/",
-      "recruitment_url": "https://csbc.bihar.gov.in/",
-      "domain_allowlist": [
-        "csbc.bihar.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "odisha-police",
-      "name": "Odisha Police Recruitment",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://odishapolice.gov.in/",
-      "recruitment_url": "https://odishapolice.gov.in/",
-      "domain_allowlist": [
-        "odishapolice.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "aiims-madurai",
-      "name": "AIIMS Madurai Recruitment",
+      "id": "mrb",
+      "name": "Medical Services Recruitment Board Tamil Nadu",
       "region": "TN",
       "category": "health",
-      "url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
-      "recruitment_url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
+      "url": "https://mrb.tn.gov.in/",
+      "recruitment_url": "https://mrb.tn.gov.in/",
       "domain_allowlist": [
-        "aiimsmadurai.edu.in"
+        "mrb.tn.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tn-nhm",
-      "name": "Tamil Nadu National Health Mission",
-      "region": "TN",
-      "category": "health",
-      "url": "https://nhm.tn.gov.in/",
-      "recruitment_url": "https://nhm.tn.gov.in/",
-      "domain_allowlist": [
-        "nhm.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tn-health",
-      "name": "Tamil Nadu Health and Family Welfare Department",
-      "region": "TN",
-      "category": "health",
-      "url": "https://www.tnhealth.tn.gov.in/",
-      "recruitment_url": "https://www.tnhealth.tn.gov.in/",
-      "domain_allowlist": [
-        "tnhealth.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tn-district-jobs",
-      "name": "Tiruvannamalai District Recruitment Notices",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
-      "recruitment_url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
-      "domain_allowlist": [
-        "tiruvannamalai.nic.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "emrs",
-      "name": "Eklavya Model Residential Schools / NESTS",
+      "id": "nabard",
+      "name": "National Bank for Agriculture and Rural Development",
       "region": "IN",
-      "category": "teaching",
-      "url": "https://nests.tribal.gov.in/",
-      "recruitment_url": "https://nests.tribal.gov.in/",
+      "category": "banking",
+      "url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
+      "recruitment_url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
       "domain_allowlist": [
-        "nests.tribal.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ugc",
-      "name": "University Grants Commission",
-      "region": "IN",
-      "category": "education",
-      "url": "https://www.ugc.gov.in/",
-      "recruitment_url": "https://www.ugc.gov.in/",
-      "domain_allowlist": [
-        "ugc.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "airforce-careers",
-      "name": "Indian Air Force Recruitment",
-      "region": "IN",
-      "category": "defence",
-      "url": "https://careerairforce.gov.in/",
-      "recruitment_url": "https://careerairforce.gov.in/",
-      "domain_allowlist": [
-        "careerairforce.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "assam-rifles",
-      "name": "Assam Rifles Recruitment",
-      "region": "IN",
-      "category": "defence",
-      "url": "https://www.assamrifles.gov.in/",
-      "recruitment_url": "https://www.assamrifles.gov.in/",
-      "domain_allowlist": [
-        "assamrifles.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ssb-recruitment",
-      "name": "Sashastra Seema Bal Recruitment",
-      "region": "IN",
-      "category": "police-uniformed",
-      "url": "https://ssb.gov.in/",
-      "recruitment_url": "https://ssb.gov.in/",
-      "domain_allowlist": [
-        "ssb.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "nia",
-      "name": "National Investigation Agency Recruitment",
-      "region": "IN",
-      "category": "central",
-      "url": "https://nia.gov.in/",
-      "recruitment_url": "https://nia.gov.in/",
-      "domain_allowlist": [
-        "nia.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dghs",
-      "name": "Directorate General of Health Services",
-      "region": "IN",
-      "category": "health",
-      "url": "https://dghs.gov.in/",
-      "recruitment_url": "https://dghs.gov.in/",
-      "domain_allowlist": [
-        "dghs.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "nhm-india",
-      "name": "National Health Mission India",
-      "region": "IN",
-      "category": "health",
-      "url": "https://nhm.gov.in/",
-      "recruitment_url": "https://nhm.gov.in/",
-      "domain_allowlist": [
-        "nhm.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "sci",
-      "name": "Supreme Court of India Recruitment",
-      "region": "IN",
-      "category": "judiciary",
-      "url": "https://www.sci.gov.in/recruitments/",
-      "recruitment_url": "https://www.sci.gov.in/recruitments/",
-      "domain_allowlist": [
-        "sci.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "madras-hc",
-      "name": "Madras High Court Recruitment",
-      "region": "TN",
-      "category": "judiciary",
-      "url": "https://www.mhc.tn.gov.in/recruitment/",
-      "recruitment_url": "https://www.mhc.tn.gov.in/recruitment/",
-      "domain_allowlist": [
-        "mhc.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "tn-hrce",
-      "name": "Tamil Nadu Hindu Religious and Charitable Endowments Department",
-      "region": "TN",
-      "category": "tamil-nadu",
-      "url": "https://hrce.tn.gov.in/",
-      "recruitment_url": "https://hrce.tn.gov.in/",
-      "domain_allowlist": [
-        "hrce.tn.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "ncs-gov-jobs-directory",
-      "name": "National Career Service — Government Job Vacancies Directory",
-      "region": "IN",
-      "category": "central",
-      "url": "https://www.ncs.gov.in/pages/govt-job-vacancies.aspx",
-      "recruitment_url": "https://www.ncs.gov.in/pages/govt-job-vacancies.aspx",
-      "domain_allowlist": [
-        "ncs.gov.in"
-      ],
-      "source_type": "government_directory",
-      "enabled": true,
-      "verification_mode": "corroboration_only"
-    },
-    {
-      "id": "cabinet-secretariat-vacancies",
-      "name": "Cabinet Secretariat Vacancies",
-      "region": "IN",
-      "category": "central",
-      "url": "https://cabsec.gov.in/notices/vacancies",
-      "recruitment_url": "https://cabsec.gov.in/notices/vacancies",
-      "domain_allowlist": [
-        "cabsec.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "mha-vacancies",
-      "name": "Ministry of Home Affairs Vacancies",
-      "region": "IN",
-      "category": "central",
-      "url": "https://mha.gov.in/vacancies",
-      "recruitment_url": "https://mha.gov.in/vacancies",
-      "domain_allowlist": [
-        "mha.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dopt-vacancies",
-      "name": "Department of Personnel and Training",
-      "region": "IN",
-      "category": "central",
-      "url": "https://dopt.gov.in/",
-      "recruitment_url": "https://dopt.gov.in/",
-      "domain_allowlist": [
-        "dopt.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "survey-of-india-vacancies",
-      "name": "Survey of India Vacancies",
-      "region": "IN",
-      "category": "central",
-      "url": "https://surveyofindia.gov.in/pages/vacancies",
-      "recruitment_url": "https://surveyofindia.gov.in/pages/vacancies",
-      "domain_allowlist": [
-        "surveyofindia.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "census-vacancies",
-      "name": "Office of Registrar General and Census Commissioner",
-      "region": "IN",
-      "category": "central",
-      "url": "https://censusindia.gov.in/census.website/data/VacancyC",
-      "recruitment_url": "https://censusindia.gov.in/census.website/data/VacancyC",
-      "domain_allowlist": [
-        "censusindia.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dgma-vacancies",
-      "name": "Directorate General of Maritime Administration Vacancies",
-      "region": "IN",
-      "category": "central",
-      "url": "https://dgma.gov.in/personnel-branch/vacancy",
-      "recruitment_url": "https://dgma.gov.in/personnel-branch/vacancy",
-      "domain_allowlist": [
-        "dgma.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "mohfw-vacancies",
-      "name": "Ministry of Health and Family Welfare Vacancies",
-      "region": "IN",
-      "category": "health",
-      "url": "https://mohfw.gov.in/vacancy",
-      "recruitment_url": "https://mohfw.gov.in/vacancy",
-      "domain_allowlist": [
-        "mohfw.gov.in"
+        "nabard.org"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1809,112 +1248,112 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "dhr-vacancies",
-      "name": "Department of Health Research Vacancies",
+      "id": "navy",
+      "name": "Indian Navy Recruitment",
       "region": "IN",
-      "category": "health",
-      "url": "https://dhr.gov.in/vacancies",
-      "recruitment_url": "https://dhr.gov.in/vacancies",
+      "category": "defence",
+      "url": "https://www.joinindiannavy.gov.in/",
+      "recruitment_url": "https://www.joinindiannavy.gov.in/",
       "domain_allowlist": [
-        "dhr.gov.in"
+        "joinindiannavy.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "dst-vacancies",
-      "name": "Department of Science and Technology Vacancies",
-      "region": "IN",
-      "category": "science-technology",
-      "url": "https://dst.gov.in/whatsnew/vacancies",
-      "recruitment_url": "https://dst.gov.in/whatsnew/vacancies",
-      "domain_allowlist": [
-        "dst.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dot-vacancies",
-      "name": "Department of Telecommunications Vacancies",
-      "region": "IN",
-      "category": "technical",
-      "url": "https://dot.gov.in/all-vacancies",
-      "recruitment_url": "https://dot.gov.in/all-vacancies",
-      "domain_allowlist": [
-        "dot.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dae-vacancies",
-      "name": "Department of Atomic Energy Recruitment",
-      "region": "IN",
-      "category": "science-technology",
-      "url": "https://dae.gov.in/",
-      "recruitment_url": "https://dae.gov.in/",
-      "domain_allowlist": [
-        "dae.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "icar-careers",
-      "name": "Indian Council of Agricultural Research Careers",
-      "region": "IN",
-      "category": "agriculture",
-      "url": "https://icar.org.in/",
-      "recruitment_url": "https://icar.org.in/",
-      "domain_allowlist": [
-        "icar.org.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "dahd-recruitment",
-      "name": "Department of Animal Husbandry and Dairying Recruitment",
-      "region": "IN",
-      "category": "agriculture",
-      "url": "https://dahd.gov.in/",
-      "recruitment_url": "https://dahd.gov.in/",
-      "domain_allowlist": [
-        "dahd.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "moes-recruitment",
-      "name": "Ministry of Earth Sciences Recruitment Notices",
-      "region": "IN",
-      "category": "science-technology",
-      "url": "https://moes.gov.in/recruitment-notices",
-      "recruitment_url": "https://moes.gov.in/recruitment-notices",
-      "domain_allowlist": [
-        "moes.gov.in"
-      ],
-      "source_type": "official_portal",
-      "enabled": true,
-      "verification_mode": "manual_review_required"
-    },
-    {
-      "id": "cag-recruitment",
-      "name": "Comptroller and Auditor General of India Recruitment",
+      "id": "ncs",
+      "name": "National Career Service",
       "region": "IN",
       "category": "central",
-      "url": "https://cag.gov.in/en/recruitment",
-      "recruitment_url": "https://cag.gov.in/en/recruitment",
+      "url": "https://www.ncs.gov.in/",
+      "recruitment_url": "https://www.ncs.gov.in/",
       "domain_allowlist": [
-        "cag.gov.in"
+        "ncs.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ncs-gov-jobs-directory",
+      "name": "National Career Service — Government Job Vacancies Directory",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.ncs.gov.in/pages/govt-job-vacancies.aspx",
+      "recruitment_url": "https://www.ncs.gov.in/pages/govt-job-vacancies.aspx",
+      "domain_allowlist": [
+        "ncs.gov.in"
+      ],
+      "source_type": "government_directory",
+      "enabled": true,
+      "verification_mode": "corroboration_only"
+    },
+    {
+      "id": "nhm-india",
+      "name": "National Health Mission India",
+      "region": "IN",
+      "category": "health",
+      "url": "https://nhm.gov.in/",
+      "recruitment_url": "https://nhm.gov.in/",
+      "domain_allowlist": [
+        "nhm.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nia",
+      "name": "National Investigation Agency Recruitment",
+      "region": "IN",
+      "category": "central",
+      "url": "https://nia.gov.in/",
+      "recruitment_url": "https://nia.gov.in/",
+      "domain_allowlist": [
+        "nia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "niacl",
+      "name": "New India Assurance Company",
+      "region": "IN",
+      "category": "insurance",
+      "url": "https://www.newindia.co.in/recruitment/list",
+      "recruitment_url": "https://www.newindia.co.in/recruitment/list",
+      "domain_allowlist": [
+        "newindia.co.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nielit",
+      "name": "National Institute of Electronics and Information Technology",
+      "region": "IN",
+      "category": "technical",
+      "url": "https://www.nielit.gov.in/recruitments",
+      "recruitment_url": "https://www.nielit.gov.in/recruitments",
+      "domain_allowlist": [
+        "nielit.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nilgiris-district-recruitment",
+      "name": "The Nilgiris District – Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://nilgiris.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://nilgiris.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "nilgiris.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1935,14 +1374,449 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tn-employment-training",
-      "name": "Tamil Nadu Department of Employment and Training",
+      "id": "nlc-india",
+      "name": "NLC India Limited",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://www.nlcindia.in/",
+      "recruitment_url": "https://www.nlcindia.in/",
+      "domain_allowlist": [
+        "nlcindia.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "npcil",
+      "name": "Nuclear Power Corporation of India Limited",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://www.npcilcareers.co.in/",
+      "recruitment_url": "https://www.npcilcareers.co.in/",
+      "domain_allowlist": [
+        "npcilcareers.co.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "npsc",
+      "name": "Nagaland Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://npsc.nagaland.gov.in/",
+      "recruitment_url": "https://npsc.nagaland.gov.in/",
+      "domain_allowlist": [
+        "npsc.nagaland.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nta",
+      "name": "National Testing Agency",
+      "region": "IN",
+      "category": "education",
+      "url": "https://nta.ac.in/",
+      "recruitment_url": "https://nta.ac.in/",
+      "domain_allowlist": [
+        "nta.ac.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ntpc",
+      "name": "NTPC Careers",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://careers.ntpc.co.in/",
+      "recruitment_url": "https://careers.ntpc.co.in/",
+      "domain_allowlist": [
+        "ntpc.co.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "nvs",
+      "name": "Navodaya Vidyalaya Samiti",
+      "region": "IN",
+      "category": "teaching",
+      "url": "https://navodaya.gov.in/",
+      "recruitment_url": "https://navodaya.gov.in/",
+      "domain_allowlist": [
+        "navodaya.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "odisha-police",
+      "name": "Odisha Police Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://odishapolice.gov.in/",
+      "recruitment_url": "https://odishapolice.gov.in/",
+      "domain_allowlist": [
+        "odishapolice.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ongc",
+      "name": "Oil and Natural Gas Corporation",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://ongcindia.com/",
+      "recruitment_url": "https://ongcindia.com/",
+      "domain_allowlist": [
+        "ongcindia.com"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "opsc",
+      "name": "Odisha Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.opsc.gov.in/",
+      "recruitment_url": "https://www.opsc.gov.in/",
+      "domain_allowlist": [
+        "opsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "pfrda",
+      "name": "Pension Fund Regulatory and Development Authority",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://www.pfrda.org.in/",
+      "recruitment_url": "https://www.pfrda.org.in/",
+      "domain_allowlist": [
+        "pfrda.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "powergrid",
+      "name": "Power Grid Corporation of India",
+      "region": "IN",
+      "category": "psu",
+      "url": "https://www.powergrid.in/en/job-opportunities",
+      "recruitment_url": "https://www.powergrid.in/en/job-opportunities",
+      "domain_allowlist": [
+        "powergrid.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ppsc",
+      "name": "Punjab Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.ppsc.gov.in/",
+      "recruitment_url": "https://www.ppsc.gov.in/",
+      "domain_allowlist": [
+        "ppsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ranipet-district-recruitment",
+      "name": "Ranipet District – Recruitment Notices",
       "region": "TN",
       "category": "tamil-nadu",
-      "url": "https://employmentexchange.tn.gov.in/",
-      "recruitment_url": "https://employmentexchange.tn.gov.in/",
+      "url": "https://ranipet.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://ranipet.nic.in/notice_category/recruitment/",
       "domain_allowlist": [
-        "employmentexchange.tn.gov.in"
+        "ranipet.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rbi-opportunities",
+      "name": "Reserve Bank of India Opportunities",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
+      "recruitment_url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
+      "domain_allowlist": [
+        "rbi.org.in",
+        "opportunities.rbi.org.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rpsc",
+      "name": "Rajasthan Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://rpsc.rajasthan.gov.in/",
+      "recruitment_url": "https://rpsc.rajasthan.gov.in/",
+      "domain_allowlist": [
+        "rpsc.rajasthan.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rrb-central",
+      "name": "Railway Recruitment Boards",
+      "region": "IN",
+      "category": "railways",
+      "url": "https://www.rrbcdg.gov.in/",
+      "recruitment_url": "https://www.rrbcdg.gov.in/",
+      "domain_allowlist": [
+        "rrbcdg.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rrb-chennai",
+      "name": "Railway Recruitment Board Chennai",
+      "region": "TN",
+      "category": "railways",
+      "url": "https://www.rrbchennai.gov.in/",
+      "recruitment_url": "https://www.rrbchennai.gov.in/",
+      "domain_allowlist": [
+        "rrbchennai.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "rsmssb",
+      "name": "Rajasthan Staff Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://rssb.rajasthan.gov.in/",
+      "recruitment_url": "https://rssb.rajasthan.gov.in/",
+      "domain_allowlist": [
+        "rssb.rajasthan.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "salem-district-recruitment",
+      "name": "Salem District – Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://salem.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://salem.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "salem.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sbi-careers",
+      "name": "State Bank of India Careers",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://sbi.bank.in/web/careers/current-openings1",
+      "recruitment_url": "https://sbi.bank.in/web/careers/current-openings1",
+      "domain_allowlist": [
+        "sbi.bank.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sci",
+      "name": "Supreme Court of India Recruitment",
+      "region": "IN",
+      "category": "judiciary",
+      "url": "https://www.sci.gov.in/recruitments/",
+      "recruitment_url": "https://www.sci.gov.in/recruitments/",
+      "domain_allowlist": [
+        "sci.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sebi",
+      "name": "Securities and Exchange Board of India",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
+      "recruitment_url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
+      "domain_allowlist": [
+        "sebi.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sidbi",
+      "name": "Small Industries Development Bank of India",
+      "region": "IN",
+      "category": "banking",
+      "url": "https://www.sidbi.in/en/careers",
+      "recruitment_url": "https://www.sidbi.in/en/careers",
+      "domain_allowlist": [
+        "sidbi.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "slprb-assam",
+      "name": "State Level Police Recruitment Board Assam",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://slprbassam.in/",
+      "recruitment_url": "https://slprbassam.in/",
+      "domain_allowlist": [
+        "slprbassam.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "spsc",
+      "name": "Sikkim Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://spsc.sikkim.gov.in/",
+      "recruitment_url": "https://spsc.sikkim.gov.in/",
+      "domain_allowlist": [
+        "spsc.sikkim.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ssb-recruitment",
+      "name": "Sashastra Seema Bal Recruitment",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://ssb.gov.in/",
+      "recruitment_url": "https://ssb.gov.in/",
+      "domain_allowlist": [
+        "ssb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ssc",
+      "name": "Staff Selection Commission",
+      "region": "IN",
+      "category": "central",
+      "url": "https://ssc.gov.in/",
+      "recruitment_url": "https://ssc.gov.in/",
+      "domain_allowlist": [
+        "ssc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "sssb-punjab",
+      "name": "Punjab Subordinate Services Selection Board",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "url": "https://sssb.punjab.gov.in/",
+      "recruitment_url": "https://sssb.punjab.gov.in/",
+      "domain_allowlist": [
+        "sssb.punjab.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "survey-of-india-vacancies",
+      "name": "Survey of India Vacancies",
+      "region": "IN",
+      "category": "central",
+      "url": "https://surveyofindia.gov.in/pages/vacancies",
+      "recruitment_url": "https://surveyofindia.gov.in/pages/vacancies",
+      "domain_allowlist": [
+        "surveyofindia.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tangedco",
+      "name": "Tamil Nadu Power Distribution Corporation",
+      "region": "TN",
+      "category": "psu",
+      "url": "https://www.tangedco.org/",
+      "recruitment_url": "https://www.tangedco.org/",
+      "domain_allowlist": [
+        "tangedco.org"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tgprb",
+      "name": "Telangana State Level Police Recruitment Board",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://www.tgprb.in/",
+      "recruitment_url": "https://www.tgprb.in/",
+      "domain_allowlist": [
+        "tgprb.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tgpsc",
+      "name": "Telangana Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://www.tgpsc.gov.in/",
+      "recruitment_url": "https://www.tgpsc.gov.in/",
+      "domain_allowlist": [
+        "tgpsc.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1963,14 +1837,84 @@
       "verification_mode": "manual_review_required"
     },
     {
-      "id": "tn-nhm-careers",
-      "name": "National Health Mission Tamil Nadu Careers",
+      "id": "tn-careers",
+      "name": "Tamil Nadu Career Services — Government Vacancies",
       "region": "TN",
-      "category": "health",
-      "url": "https://nhm.tn.gov.in/careers/",
-      "recruitment_url": "https://nhm.tn.gov.in/careers/",
+      "category": "tamil-nadu",
+      "url": "https://tamilnaducareerservices.tn.gov.in/",
+      "recruitment_url": "https://tamilnaducareerservices.tn.gov.in/",
       "domain_allowlist": [
-        "nhm.tn.gov.in"
+        "tamilnaducareerservices.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-coop",
+      "name": "Tamil Nadu Cooperative Societies Recruitment Bureau",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tncoopsrb.in/",
+      "recruitment_url": "https://tncoopsrb.in/",
+      "domain_allowlist": [
+        "tncoopsrb.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-district-jobs",
+      "name": "Tiruvannamalai District Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tiruvannamalai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-district-recruitment",
+      "name": "Tamil Nadu District Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://www.tn.gov.in/",
+      "recruitment_url": "https://www.tn.gov.in/",
+      "domain_allowlist": [
+        "tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": false,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-employment-training",
+      "name": "Tamil Nadu Department of Employment and Training",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://employmentexchange.tn.gov.in/",
+      "recruitment_url": "https://employmentexchange.tn.gov.in/",
+      "domain_allowlist": [
+        "employmentexchange.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-forest",
+      "name": "Tamil Nadu Forest Department",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://www.forests.tn.gov.in/",
+      "recruitment_url": "https://www.forests.tn.gov.in/",
+      "domain_allowlist": [
+        "forests.tn.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1991,14 +1935,84 @@
       "verification_mode": "corroboration_only"
     },
     {
-      "id": "gcc-recruitment",
-      "name": "Greater Chennai Corporation – Chennai City Urban Health Mission",
+      "id": "tn-health",
+      "name": "Tamil Nadu Health and Family Welfare Department",
       "region": "TN",
       "category": "health",
-      "url": "https://chennaicorporation.gov.in/gcc/",
-      "recruitment_url": "https://chennaicorporation.gov.in/gcc/CCUHM1/",
+      "url": "https://www.tnhealth.tn.gov.in/",
+      "recruitment_url": "https://www.tnhealth.tn.gov.in/",
       "domain_allowlist": [
-        "chennaicorporation.gov.in"
+        "tnhealth.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-hrce",
+      "name": "Tamil Nadu Hindu Religious and Charitable Endowments Department",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://hrce.tn.gov.in/",
+      "recruitment_url": "https://hrce.tn.gov.in/",
+      "domain_allowlist": [
+        "hrce.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-nhm",
+      "name": "Tamil Nadu National Health Mission",
+      "region": "TN",
+      "category": "health",
+      "url": "https://nhm.tn.gov.in/",
+      "recruitment_url": "https://nhm.tn.gov.in/",
+      "domain_allowlist": [
+        "nhm.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-nhm-careers",
+      "name": "National Health Mission Tamil Nadu Careers",
+      "region": "TN",
+      "category": "health",
+      "url": "https://nhm.tn.gov.in/careers/",
+      "recruitment_url": "https://nhm.tn.gov.in/careers/",
+      "domain_allowlist": [
+        "nhm.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tnpsc",
+      "name": "Tamil Nadu Public Service Commission",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "recruitment_url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "domain_allowlist": [
+        "tnpsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tnpsc-press-releases",
+      "name": "Tamil Nadu Public Service Commission — Press Releases",
+      "region": "TN",
+      "category": "tamil-nadu",
+      "url": "https://tnpsc.gov.in/English/press_releases.aspx",
+      "recruitment_url": "https://tnpsc.gov.in/English/press_releases.aspx",
+      "domain_allowlist": [
+        "tnpsc.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -2013,6 +2027,160 @@
       "recruitment_url": "https://tnrd.tn.gov.in/project/Recruitment_Report/ps_communal_category_wise_vacancy_details_roaster.php",
       "domain_allowlist": [
         "tnrd.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tnusrb",
+      "name": "Tamil Nadu Uniformed Services Recruitment Board",
+      "region": "TN",
+      "category": "police-uniformed",
+      "url": "https://www.tnusrb.tn.gov.in/",
+      "recruitment_url": "https://www.tnusrb.tn.gov.in/",
+      "domain_allowlist": [
+        "tnusrb.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tpsc",
+      "name": "Tripura Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://tpsc.tripura.gov.in/",
+      "recruitment_url": "https://tpsc.tripura.gov.in/",
+      "domain_allowlist": [
+        "tpsc.tripura.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "trb",
+      "name": "Teachers Recruitment Board Tamil Nadu",
+      "region": "TN",
+      "category": "teaching",
+      "url": "https://trb.tn.gov.in/",
+      "recruitment_url": "https://trb.tn.gov.in/",
+      "domain_allowlist": [
+        "trb.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ugc",
+      "name": "University Grants Commission",
+      "region": "IN",
+      "category": "education",
+      "url": "https://www.ugc.gov.in/",
+      "recruitment_url": "https://www.ugc.gov.in/",
+      "domain_allowlist": [
+        "ugc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "uiic",
+      "name": "United India Insurance Company",
+      "region": "IN",
+      "category": "insurance",
+      "url": "https://uiic.co.in/recruitment",
+      "recruitment_url": "https://uiic.co.in/recruitment",
+      "domain_allowlist": [
+        "uiic.co.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ukpsc",
+      "name": "Uttarakhand Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.uk.gov.in/",
+      "recruitment_url": "https://psc.uk.gov.in/",
+      "domain_allowlist": [
+        "psc.uk.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "up-police",
+      "name": "Uttar Pradesh Police Recruitment and Promotion Board",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://uppbpb.gov.in/",
+      "recruitment_url": "https://uppbpb.gov.in/",
+      "domain_allowlist": [
+        "uppbpb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "uppsc",
+      "name": "Uttar Pradesh Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://uppsc.up.nic.in/",
+      "recruitment_url": "https://uppsc.up.nic.in/",
+      "domain_allowlist": [
+        "uppsc.up.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "upsc",
+      "name": "Union Public Service Commission",
+      "region": "IN",
+      "category": "central",
+      "url": "https://upsc.gov.in/",
+      "recruitment_url": "https://upsc.gov.in/",
+      "domain_allowlist": [
+        "upsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "wb-police",
+      "name": "West Bengal Police Recruitment Board",
+      "region": "IN",
+      "category": "police-uniformed",
+      "url": "https://prb.wb.gov.in/",
+      "recruitment_url": "https://prb.wb.gov.in/",
+      "domain_allowlist": [
+        "prb.wb.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "wbpsc",
+      "name": "West Bengal Public Service Commission",
+      "region": "IN",
+      "category": "state-psc",
+      "url": "https://psc.wb.gov.in/",
+      "recruitment_url": "https://psc.wb.gov.in/",
+      "domain_allowlist": [
+        "psc.wb.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
