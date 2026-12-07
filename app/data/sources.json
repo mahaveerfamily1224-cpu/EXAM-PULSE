@@ -898,6 +898,20 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "itpo-careers",
+      "name": "India Trade Promotion Organisation – Careers",
+      "region": "IN",
+      "category": "central-psu",
+      "url": "https://www.itpo.gov.in/career-at-itpo",
+      "recruitment_url": "https://www.itpo.gov.in/career-at-itpo",
+      "domain_allowlist": [
+        "itpo.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "jipmer",
       "name": "Jawaharlal Institute of Postgraduate Medical Education and Research",
       "region": "IN",
@@ -1074,6 +1088,20 @@
       "recruitment_url": "https://mayiladuthurai.nic.in/notice_category/recruitment/",
       "domain_allowlist": [
         "mayiladuthurai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "meity-vacancies",
+      "name": "Ministry of Electronics and Information Technology – Vacancies",
+      "region": "IN",
+      "category": "central-ministry",
+      "url": "https://www.meity.gov.in/offerings/vacancies",
+      "recruitment_url": "https://www.meity.gov.in/offerings/vacancies",
+      "domain_allowlist": [
+        "meity.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1823,6 +1851,20 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "tn-ariyalur-district-recruitment",
+      "name": "Ariyalur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "ariyalur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "tn-career-services-live",
       "name": "Tamil Nadu Career Services — Advertised and Apprenticeship Vacancies",
       "region": "TN",
@@ -1851,6 +1893,48 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "tn-chengalpattu-district-recruitment",
+      "name": "Chengalpattu District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://chengalpattu.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://chengalpattu.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "chengalpattu.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-chennai-district-recruitment",
+      "name": "Chennai District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://chennai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://chennai.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "chennai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-coimbatore-district-recruitment",
+      "name": "Coimbatore District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://coimbatore.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://coimbatore.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "coimbatore.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "tn-coop",
       "name": "Tamil Nadu Cooperative Societies Recruitment Bureau",
       "region": "TN",
@@ -1859,6 +1943,48 @@
       "recruitment_url": "https://tncoopsrb.in/",
       "domain_allowlist": [
         "tncoopsrb.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-cuddalore-district-recruitment",
+      "name": "Cuddalore District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://cuddalore.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://cuddalore.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "cuddalore.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-dharmapuri-district-recruitment",
+      "name": "Dharmapuri District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://dharmapuri.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://dharmapuri.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "dharmapuri.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-dindigul-district-recruitment",
+      "name": "Dindigul District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://dindigul.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://dindigul.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "dindigul.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1901,6 +2027,20 @@
       "recruitment_url": "https://employmentexchange.tn.gov.in/",
       "domain_allowlist": [
         "employmentexchange.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-erode-district-recruitment",
+      "name": "Erode District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://erode.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://erode.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "erode.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -1963,6 +2103,118 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "tn-kallakurichi-district-recruitment",
+      "name": "Kallakurichi District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://kallakurichi.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://kallakurichi.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "kallakurichi.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-kancheepuram-district-recruitment",
+      "name": "Kancheepuram District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://kancheepuram.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://kancheepuram.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "kancheepuram.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-kanniyakumari-district-recruitment",
+      "name": "Kanniyakumari District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://kanniyakumari.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://kanniyakumari.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "kanniyakumari.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-karur-district-recruitment",
+      "name": "Karur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://karur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://karur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "karur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-krishnagiri-district-recruitment",
+      "name": "Krishnagiri District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://krishnagiri.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://krishnagiri.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "krishnagiri.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-madurai-district-recruitment",
+      "name": "Madurai District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://madurai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://madurai.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "madurai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-nagapattinam-district-recruitment",
+      "name": "Nagapattinam District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://nagapattinam.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://nagapattinam.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "nagapattinam.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-namakkal-district-recruitment",
+      "name": "Namakkal District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://namakkal.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://namakkal.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "namakkal.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "tn-nhm",
       "name": "Tamil Nadu National Health Mission",
       "region": "TN",
@@ -1985,6 +2237,230 @@
       "recruitment_url": "https://nhm.tn.gov.in/careers/",
       "domain_allowlist": [
         "nhm.tn.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-perambalur-district-recruitment",
+      "name": "Perambalur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://perambalur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://perambalur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "perambalur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-pudukkottai-district-recruitment",
+      "name": "Pudukkottai District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://pudukkottai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://pudukkottai.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "pudukkottai.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-ramanathapuram-district-recruitment",
+      "name": "Ramanathapuram District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://ramanathapuram.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://ramanathapuram.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "ramanathapuram.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-sivaganga-district-recruitment",
+      "name": "Sivaganga District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "sivaganga.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tenkasi-district-recruitment",
+      "name": "Tenkasi District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tenkasi.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tenkasi.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tenkasi.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-thanjavur-district-recruitment",
+      "name": "Thanjavur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://thanjavur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://thanjavur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "thanjavur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-theni-district-recruitment",
+      "name": "Theni District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://theni.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://theni.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "theni.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-thoothukudi-district-recruitment",
+      "name": "Thoothukudi District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://thoothukudi.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://thoothukudi.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "thoothukudi.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tiruchirappalli-district-recruitment",
+      "name": "Tiruchirappalli District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tiruchirappalli.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruchirappalli.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tiruchirappalli.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tirunelveli-district-recruitment",
+      "name": "Tirunelveli District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tirunelveli.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tirunelveli.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tirunelveli.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tirupathur-district-recruitment",
+      "name": "Tirupathur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tirupathur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tirupathur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tirupathur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tiruppur-district-recruitment",
+      "name": "Tiruppur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tiruppur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruppur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tiruppur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tiruvallur-district-recruitment",
+      "name": "Tiruvallur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tiruvallur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruvallur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tiruvallur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-tiruvarur-district-recruitment",
+      "name": "Tiruvarur District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "tiruvarur.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-viluppuram-district-recruitment",
+      "name": "Viluppuram District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://viluppuram.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://viluppuram.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "viluppuram.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "tn-virudhunagar-district-recruitment",
+      "name": "Virudhunagar District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "virudhunagar.nic.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
@@ -2151,6 +2627,20 @@
       "category": "central",
       "url": "https://upsc.gov.in/",
       "recruitment_url": "https://upsc.gov.in/",
+      "domain_allowlist": [
+        "upsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "upsc-advertisements",
+      "name": "UPSC – Direct Recruitment Advertisements",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.upsc.gov.in/advertisements/",
+      "recruitment_url": "https://www.upsc.gov.in/advertisements/",
       "domain_allowlist": [
         "upsc.gov.in"
       ],
