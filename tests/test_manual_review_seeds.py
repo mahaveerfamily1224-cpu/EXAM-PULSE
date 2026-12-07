@@ -1,6 +1,12 @@
+import importlib.util
 import unittest
+from pathlib import Path
 
-from seed_official_review_leads import merge_seed_leads
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("seed_official_review_leads", ROOT / "scripts/seed_official_review_leads.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+merge_seed_leads = module.merge_seed_leads
 
 
 class ManualReviewSeedTests(unittest.TestCase):
