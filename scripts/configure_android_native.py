@@ -86,6 +86,18 @@ public class MainActivity extends BridgeActivity {
   }
 }
 """.replace("__PACKAGE__", PACKAGE), encoding="utf-8")
+# Google Play submissions from 31 August 2026 require Android 16 / API 36.
+variables = ROOT / "android/variables.gradle"
+if not variables.exists():
+    raise SystemExit("Generated Android variables.gradle not found")
+variables_text = variables.read_text(encoding="utf-8")
+variables_text, compile_count = re.subn(r"compileSdkVersion\s*=\s*\d+", "compileSdkVersion = 36", variables_text, count=1)
+variables_text, target_count = re.subn(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 36", variables_text, count=1)
+if compile_count != 1 or target_count != 1:
+    raise SystemExit("Could not safely set Android compile/target SDK to API 36")
+variables.write_text(variables_text, encoding="utf-8")
+print("Configured compileSdkVersion and targetSdkVersion to API 36.")
+
 gradle = ROOT / "android/app/build.gradle"
 text = gradle.read_text(encoding="utf-8")
 if "androidx.work:work-runtime" not in text:
