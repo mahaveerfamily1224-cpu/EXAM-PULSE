@@ -21,6 +21,10 @@ class SourceRegistryCoverageTests(unittest.TestCase):
 
     def test_all_38_tamil_nadu_district_recruitment_pages_are_configured(self):
         expected = {
+            "dnh-ddd-recruitments", "dnh-district-vacancies", "lakshadweep-recruitment", "ladakh-administration",
+            "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
+            "chandigarh-recruitment", "chandigarh-public-notices-vacancies", "puducherry-recruitment",
+            "dopt-vacancies",
             "tn-ariyalur-district-recruitment",
             "tn-chengalpattu-district-recruitment",
             "tn-chennai-district-recruitment",
@@ -76,6 +80,11 @@ class SourceRegistryCoverageTests(unittest.TestCase):
             "lakshadweep-recruitment", "ladakh-administration",
         }
         self.assertTrue(expected.issubset(self.sources))
+
+    def test_app_source_registry_matches_backend_registry(self):
+        backend = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
+        app = json.loads((ROOT / "app/data/sources.json").read_text(encoding="utf-8"))
+        self.assertEqual(backend, app)
 
     def test_national_ministry_and_public_enterprise_sources_are_present(self):
         expected = {"meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements"}
