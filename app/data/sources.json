@@ -2439,6 +2439,20 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "tn-vellore-district-recruitment",
+      "name": "Vellore District – Official Recruitment Notices",
+      "region": "TN",
+      "category": "tamil-nadu-district",
+      "url": "https://vellore.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://vellore.nic.in/notice_category/recruitment/",
+      "domain_allowlist": [
+        "vellore.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "tn-viluppuram-district-recruitment",
       "name": "Viluppuram District – Official Recruitment Notices",
       "region": "TN",
