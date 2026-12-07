@@ -87,7 +87,7 @@ class SourceRegistryCoverageTests(unittest.TestCase):
         self.assertEqual(backend, app)
 
     def test_national_ministry_and_public_enterprise_sources_are_present(self):
-        expected = {"meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements"}
+        expected = {"meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements", "upsc-active-examinations", "ssc-notice-board", "upsc-active-examinations", "ssc-notice-board"}
         self.assertTrue(expected.issubset(self.sources))
 
     def test_every_added_source_is_enabled_and_domain_scoped(self):
