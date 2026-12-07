@@ -67,6 +67,14 @@ class SourceRegistryCoverageTests(unittest.TestCase):
             self.assertEqual(source["source_type"], "official_portal")
             self.assertTrue(source["domain_allowlist"])
 
+    def test_union_territory_recruitment_sources_are_present(self):
+        expected = {
+            "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
+            "chandigarh-recruitment", "chandigarh-public-notices-vacancies",
+            "puducherry-recruitment",
+        }
+        self.assertTrue(expected.issubset(self.sources))
+
     def test_national_ministry_and_public_enterprise_sources_are_present(self):
         expected = {"meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements"}
         self.assertTrue(expected.issubset(self.sources))
@@ -74,6 +82,8 @@ class SourceRegistryCoverageTests(unittest.TestCase):
     def test_every_added_source_is_enabled_and_domain_scoped(self):
         for source_id in (
             "meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements",
+            "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
+            "chandigarh-recruitment", "chandigarh-public-notices-vacancies", "puducherry-recruitment",
             "tn-ariyalur-district-recruitment",
             "tn-chengalpattu-district-recruitment",
             "tn-chennai-district-recruitment",
