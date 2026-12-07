@@ -562,6 +562,34 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "dnh-ddd-recruitments",
+      "name": "Dadra and Nagar Haveli and Daman and Diu UT – Recruitments",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://ddd.gov.in/notice-category/Recruitments/",
+      "recruitment_url": "https://ddd.gov.in/notice-category/Recruitments/",
+      "domain_allowlist": [
+        "ddd.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "dnh-district-vacancies",
+      "name": "Dadra and Nagar Haveli District – Job and Vacancy Notices",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://dnh.gov.in/notice_category/job/",
+      "recruitment_url": "https://dnh.gov.in/notice_category/job/",
+      "domain_allowlist": [
+        "dnh.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "dopt-vacancies",
       "name": "Department of Personnel and Training",
       "region": "IN",
@@ -1088,6 +1116,34 @@
       "recruitment_url": "https://kvsangathan.nic.in/",
       "domain_allowlist": [
         "kvsangathan.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ladakh-administration",
+      "name": "Ladakh Administration – Official Portal / Recruitment Discovery",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://ladakh.nic.in/",
+      "recruitment_url": "https://ladakh.nic.in/",
+      "domain_allowlist": [
+        "ladakh.nic.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "lakshadweep-recruitment",
+      "name": "Lakshadweep Administration – Recruitment Notices",
+      "region": "IN",
+      "category": "union-territory",
+      "url": "https://lakshadweep.gov.in/past-notices/recruitment/index.html",
+      "recruitment_url": "https://lakshadweep.gov.in/past-notices/recruitment/index.html",
+      "domain_allowlist": [
+        "lakshadweep.gov.in"
       ],
       "source_type": "official_portal",
       "enabled": true,
