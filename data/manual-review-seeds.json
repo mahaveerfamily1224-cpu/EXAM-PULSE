@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-07T08:25:00+00:00",
+  "generated_at": "2026-12-07T08:43:00+00:00",
   "leads": [
     {
       "id": "manual-upsc-advt-14-2026",
@@ -487,6 +487,96 @@
       "verification_note": "Official UT recruitment listing shows this item with reported closing date 21 Dec 2026. Inspect its signed notice and corrigenda; verify post count, eligibility and application route before publication.",
       "observed_application_end": "21 Dec 2026",
       "last_seen_at": "2026-12-07T08:35:00+00:00"
+    },
+    {
+      "id": "manual-meity-ernet-manager-fa-2026",
+      "title": "ERNET India – Manager and Assistant Manager (Finance & Accounts) recruitment",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology – Vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official MeitY vacancies page lists this item with reported closing date 7 Dec 2026. Inspect the official PDF and any corrigendum; verify post count, eligibility, contract status, application link and exact deadline before publication.",
+      "observed_application_end": "7 Dec 2026",
+      "last_seen_at": "2026-12-07T08:43:00+00:00"
+    },
+    {
+      "id": "manual-meity-network-admin-mygov-2026",
+      "title": "MyGov – Network Administrator / Engineer",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology – Vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official MeitY vacancies page lists this item with reported closing date 9 Dec 2026. Inspect the official PDF and any corrigendum; verify post count, eligibility, contract status, application link and exact deadline before publication.",
+      "observed_application_end": "9 Dec 2026",
+      "last_seen_at": "2026-12-07T08:43:00+00:00"
+    },
+    {
+      "id": "manual-meity-indiaai-multiple-2026",
+      "title": "IndiaAI – Assistant Manager (Future Skills) and Deputy Manager / Manager (Finance)",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology – Vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official MeitY vacancies page lists this item with reported closing date 10 Dec 2026. Inspect the official PDF and any corrigendum; verify post count, eligibility, contract status, application link and exact deadline before publication.",
+      "observed_application_end": "10 Dec 2026",
+      "last_seen_at": "2026-12-07T08:43:00+00:00"
+    },
+    {
+      "id": "manual-meity-indiaai-gm-finance-2026",
+      "title": "IndiaAI – General Manager (Finance), contractual",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology – Vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official MeitY vacancies page lists this item with reported closing date 10 Dec 2026. Inspect the official PDF and any corrigendum; verify post count, eligibility, contract status, application link and exact deadline before publication.",
+      "observed_application_end": "10 Dec 2026",
+      "last_seen_at": "2026-12-07T08:43:00+00:00"
+    },
+    {
+      "id": "manual-meity-dibd-internship-2026",
+      "title": "Digital India BHASHINI Division – Internship opportunity",
+      "discovery_source": "manual_official_source_review",
+      "source_id": "meity-vacancies",
+      "discovery_url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+      "detected_official_links": [
+        {
+          "url": "https://www.meity.gov.in/offerings/vacancies?page=1Click",
+          "source_id": "meity-vacancies",
+          "source_name": "Ministry of Electronics and Information Technology – Vacancies"
+        }
+      ],
+      "status": "needs_review",
+      "verification_note": "Official MeitY vacancies page lists this item with reported closing date 15 Dec 2026. Inspect the official PDF and any corrigendum; verify post count, eligibility, contract status, application link and exact deadline before publication.",
+      "observed_application_end": "15 Dec 2026",
+      "last_seen_at": "2026-12-07T08:43:00+00:00"
     }
   ]
 }
