@@ -52,6 +52,14 @@ The workflow `.github/workflows/official-source-monitor.yml` checks enabled offi
 
 **Important:** a reachable or changed portal does not prove that a vacancy exists. The monitor never extracts or publishes vacancies. A human must inspect the original official notification, confirm dates and eligibility, and pass the existing verification/publication gate before a record appears in the app.
 
+## Launch and monetization readiness
+
+- Recruitment cards distinguish upcoming applications from open applications and expired applications using official start/end dates.
+- Play Store submissions from 31 August 2026 require target API 36 or higher; Android packaging sets compile and target SDK to API 36.
+- No advertising SDK is active yet. Do not use placeholder IDs or treat test ads as revenue. Add the real AdMob App ID, ad-unit IDs and updated privacy disclosures only after account setup.
+- The privacy page is included at app/privacy.html. Publish it at a public HTTPS URL and add the same URL to Play Console before submission.
+- The current workflow creates a debug APK only. Production needs a signed Android App Bundle, Play Console declarations and review.
+
 ## Release readiness
 
 Before a public release:
