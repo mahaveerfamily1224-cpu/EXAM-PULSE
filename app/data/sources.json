@@ -1907,6 +1907,20 @@
       "verification_mode": "manual_review_required"
     },
     {
+      "id": "ssc-notice-board",
+      "name": "Staff Selection Commission – Official Notice Board",
+      "region": "IN",
+      "category": "central",
+      "url": "https://ssc.gov.in/home/notice-board",
+      "recruitment_url": "https://ssc.gov.in/home/notice-board",
+      "domain_allowlist": [
+        "ssc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
       "id": "sssb-punjab",
       "name": "Punjab Subordinate Services Selection Board",
       "region": "IN",
@@ -2767,6 +2781,20 @@
       "category": "central",
       "url": "https://upsc.gov.in/",
       "recruitment_url": "https://upsc.gov.in/",
+      "domain_allowlist": [
+        "upsc.gov.in"
+      ],
+      "source_type": "official_portal",
+      "enabled": true,
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "upsc-active-examinations",
+      "name": "UPSC – Active Examination Notifications",
+      "region": "IN",
+      "category": "central",
+      "url": "https://www.upsc.gov.in/active-examinations/",
+      "recruitment_url": "https://www.upsc.gov.in/active-examinations/",
       "domain_allowlist": [
         "upsc.gov.in"
       ],
