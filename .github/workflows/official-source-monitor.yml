@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
-      - "data/jobs.json"
       - "sources/sources.json"
       - "app/data/sources.json"
       - "data/manual-review-seeds.json"
@@ -26,7 +25,7 @@ concurrency:
 jobs:
   discover-verify-publish:
     # Ignore the bot's own feed commits to prevent an infinite push-trigger loop.
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Daily recruitment discovery and verified feed refresh')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

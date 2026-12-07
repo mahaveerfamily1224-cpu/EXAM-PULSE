@@ -91,6 +91,13 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertTrue({s["category"] for s in registry["sources"]}.issubset(category_ids))
         self.assertTrue({"state-psc", "state-staff-selection", "police-uniformed", "teaching", "health", "railways"}.issubset(category_ids))
 
+
+    def test_app_has_no_duplicate_top_level_function_declarations(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        for name in ("profile", "assess", "runMatch", "go", "checkDueReminders"):
+            with self.subTest(name=name):
+                self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
+
     def test_tamil_nadu_verified_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
         tn_jobs = [job for job in master["jobs"] if job.get("region") == "TN" and job.get("status") == "verified"]
