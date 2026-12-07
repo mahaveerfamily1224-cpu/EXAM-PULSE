@@ -92,7 +92,7 @@ class SourceRegistryCoverageTests(unittest.TestCase):
 
     def test_every_added_source_is_enabled_and_domain_scoped(self):
         for source_id in (
-            "meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements",
+            "meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements", "upsc-active-examinations", "ssc-notice-board",
             "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
             "chandigarh-recruitment", "chandigarh-public-notices-vacancies", "puducherry-recruitment",
             "dnh-ddd-recruitments", "dnh-district-vacancies", "lakshadweep-recruitment", "ladakh-administration",
