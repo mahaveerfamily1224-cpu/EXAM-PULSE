@@ -21,10 +21,12 @@ permissions:
 
 concurrency:
   group: exam-pulse-recruitment-pipeline-v3
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   discover-verify-publish:
+    # Ignore the bot's own feed commits to prevent an infinite push-trigger loop.
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
