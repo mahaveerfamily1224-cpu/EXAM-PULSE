@@ -117,7 +117,7 @@ def main():
         "failed_links": sum(not x.get("reachable", False) for x in results_by_key.values())
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Checked {len(unique_items)} new or stale official links; reused {len(cached_results)} fresh checks. "
+    print(f"Checked {len(unique_items)} new or stale official links; reused {cached_count} fresh checks. "
           "Reachability is not vacancy-content verification.")
 
 
