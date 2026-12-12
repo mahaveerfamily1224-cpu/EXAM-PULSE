@@ -1,5 +1,6 @@
 """Check official recruitment portals concurrently for reachability only; never infer or publish vacancies."""
 import hashlib
+import time
 import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -10,8 +11,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 1_000_000
-REQUEST_TIMEOUT_SECONDS = 8
-MAX_WORKERS = 24
+REQUEST_TIMEOUT_SECONDS = 15
+MAX_WORKERS = 12
 
 
 def host_allowed(url, domains):
@@ -41,26 +42,34 @@ def check_source(source, opener=urlopen):
         url,
         headers={"User-Agent": "EXAM-PULSE-SourceMonitor/1.0 (official portal reachability check)"},
     )
-    try:
-        with opener(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-            final_url = response.geturl()
-            result["http_status"] = getattr(response, "status", None) or response.getcode()
-            if not host_allowed(final_url, domains):
-                result["status"] = "blocked"
-                result["note"] = "Redirect left the configured official domain allowlist."
+    for attempt in range(2):
+        try:
+            with opener(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                final_url = response.geturl()
+                result["http_status"] = getattr(response, "status", None) or response.getcode()
+                if not host_allowed(final_url, domains):
+                    result["status"] = "blocked"
+                    result["note"] = "Redirect left the configured official domain allowlist."
+                    return result
+                body = response.read(MAX_BYTES)
+                result["content_sha256"] = hashlib.sha256(body).hexdigest()
+                result["status"] = "ok" if 200 <= result["http_status"] < 400 else "error"
+                result["note"] = "Reachability only; vacancy details require manual official-notification review."
                 return result
-            body = response.read(MAX_BYTES)
-            result["content_sha256"] = hashlib.sha256(body).hexdigest()
-            result["status"] = "ok" if 200 <= result["http_status"] < 400 else "error"
-            result["note"] = "Reachability only; vacancy details require manual official-notification review."
-    except HTTPError as exc:
-        result["http_status"] = exc.code
-        result["note"] = "Official portal returned an HTTP error."
-    except (URLError, TimeoutError, OSError) as exc:
-        result["note"] = type(exc).__name__
-    except Exception as exc:
-        # One malformed or unavailable source must never abort the full source report.
-        result["note"] = type(exc).__name__
+        except HTTPError as exc:
+            result["http_status"] = exc.code
+            result["note"] = "Official portal returned an HTTP error."
+            if exc.code not in {408, 425, 429, 500, 502, 503, 504} or attempt == 1:
+                return result
+        except (URLError, TimeoutError, OSError) as exc:
+            result["note"] = type(exc).__name__
+            if attempt == 1:
+                return result
+        except Exception as exc:
+            # One malformed or unavailable source must never abort the full source report.
+            result["note"] = type(exc).__name__
+            return result
+        time.sleep(1)
     return result
 
 
