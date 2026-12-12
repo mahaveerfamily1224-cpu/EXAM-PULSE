@@ -1,11 +1,12 @@
 """Official exam-result link discovery. Candidates are never auto-published."""
-import hashlib, json, re
+import hashlib, json, re, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BYTES=3000000
@@ -58,18 +59,31 @@ def extract_html(source,html,checked_at,final_url=None):
    "review_note":"Official portal link detected. Verify exam, stage, publication date and result status before publishing."}
  return list(out.values())
 
-def scan(source,checked_at):
+def scan(source,checked_at,opener=urlopen):
  base=source.get("recruitment_url") or source.get("url") or ""
  domains=source.get("domain_allowlist",[])
  if urlparse(base).scheme!="https" or not allowed(base,domains): raise ValueError("URL outside HTTPS allowlist")
- req=Request(base,headers={"User-Agent":"EXAM-PULSE-ResultMonitor/1.0","Accept":"text/html"})
- with urlopen(req,timeout=12) as response:
-  final=response.geturl()
-  if urlparse(final).scheme!="https" or not allowed(final,domains): raise ValueError("Redirect outside allowlist")
-  ctype=response.headers.get("Content-Type","").lower()
-  if ctype and "html" not in ctype: raise ValueError("Portal is not HTML")
-  html=response.read(MAX_BYTES).decode(response.headers.get_content_charset() or "utf-8","replace")
- return extract_html(source,html,checked_at,final)
+ last_error=None
+ # Government portals can intermittently time out or throttle automated clients.
+ # Retry only transient failures; never bypass 403/404 or the domain allowlist.
+ for attempt in range(3):
+  req=Request(base,headers={"User-Agent":"Mozilla/5.0 (compatible; EXAM-PULSE-ResultMonitor/1.1; official-notice-indexer)","Accept":"text/html,application/xhtml+xml"})
+  try:
+   with opener(req,timeout=20) as response:
+    final=response.geturl()
+    if urlparse(final).scheme!="https" or not allowed(final,domains): raise ValueError("Redirect outside allowlist")
+    ctype=response.headers.get("Content-Type","").lower()
+    if ctype and "html" not in ctype: raise ValueError("Portal is not HTML")
+    html=response.read(MAX_BYTES).decode(response.headers.get_content_charset() or "utf-8","replace")
+   return extract_html(source,html,checked_at,final)
+  except HTTPError as exc:
+   if exc.code not in {408,425,429,500,502,503,504} or attempt==2: raise
+   last_error=exc
+  except (URLError,TimeoutError,OSError) as exc:
+   if attempt==2: raise
+   last_error=exc
+  time.sleep(1+attempt)
+ raise last_error
 
 def main():
  cfg=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
@@ -81,7 +95,7 @@ def main():
  def run(source):
   try: return source,scan(source,now),None
   except Exception as exc: return source,[],type(exc).__name__+": "+str(exc)[:180]
- with ThreadPoolExecutor(max_workers=16) as pool:
+ with ThreadPoolExecutor(max_workers=8) as pool:
   for source,candidates,error in pool.map(run,sources):
    if error: errors.append({"source_id":source.get("id"),"error":error}); continue
    scanned+=1
