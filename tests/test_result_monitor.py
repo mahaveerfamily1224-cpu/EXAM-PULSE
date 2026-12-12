@@ -27,7 +27,9 @@ class ResultMonitorTests(unittest.TestCase):
   response.__enter__=Mock(return_value=response)
   response.__exit__=Mock(return_value=False)
   response.geturl.return_value="https://official.gov.in/"
-  response.headers={"Content-Type":"text/html"}
+  response.headers=Mock()
+  response.headers.get.return_value="text/html"
+  response.headers.get_content_charset.return_value="utf-8"
   response.read.return_value=b'<a href="/results/notice.pdf">Final Result</a>'
   opener=Mock(side_effect=[urllib.error.URLError("temporary timeout"),response])
   source={"id":"test-board","name":"Test Board","url":"https://official.gov.in/","domain_allowlist":["official.gov.in"]}
