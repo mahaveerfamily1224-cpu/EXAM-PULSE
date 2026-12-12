@@ -86,5 +86,22 @@ jobs:
             echo "No discovery or feed changes."
           else
             git commit -m "Daily recruitment discovery and verified feed refresh"
+            # Feed files may be updated by a human verification or another workflow
+            # while this scan is running. Rebase before pushing; never force-push.
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "::warning::Concurrent feed update detected. Keeping the latest main-branch version for conflicting files."
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              if [ -z "$conflicts" ]; then
+                git rebase --abort
+                exit 1
+              fi
+              while IFS= read -r path; do
+                [ -n "$path" ] || continue
+                git show "origin/main:$path" > "$path"
+                git add "$path"
+              done <<< "$conflicts"
+              GIT_EDITOR=true git rebase --continue
+            fi
             git push
           fi
