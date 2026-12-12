@@ -1,6 +1,41 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": null,
-  "results": [],
-  "note": "Only manually verified official result notifications are published here."
+  "generated_at": "2026-12-12T11:30:00+05:30",
+  "results": [
+    {
+      "id": "mpsc-manipur-us-law-written-result-2026",
+      "source_id": "mpsc-manipur",
+      "source_name": "Manipur Public Service Commission",
+      "organization": "Manipur Public Service Commission",
+      "exam_name": "Under Secretary (Law) and Law Officer Recruitment 2026",
+      "result_type": "selection_list",
+      "stage": "Written examination result and interview qualification list",
+      "publication_date": "2026-12-09",
+      "official_url": "https://mpscmanipur.gov.in/files/MPSC_26120914291.pdf",
+      "region": "IN",
+      "status": "published",
+      "verified_at": "2026-12-12T11:30:00+05:30",
+      "reviewed_by": "Manual review against official MPSC Manipur exam page",
+      "verification_checklist": true,
+      "summary": "Candidates who qualified in the written examination for Under Secretary (Law) and Law Officer posts are listed for interview. Refer to the official PDF for the full roll-number list and interview details."
+    },
+    {
+      "id": "mpsc-manipur-us-law-final-answer-key-2026",
+      "source_id": "mpsc-manipur",
+      "source_name": "Manipur Public Service Commission",
+      "organization": "Manipur Public Service Commission",
+      "exam_name": "Under Secretary (Law) and Law Officer Recruitment 2026",
+      "result_type": "answer_key",
+      "stage": "Final answer key",
+      "publication_date": "2026-12-09",
+      "official_url": "https://mpscmanipur.gov.in/files/MPSC_26120914290.pdf",
+      "region": "IN",
+      "status": "published",
+      "verified_at": "2026-12-12T11:30:00+05:30",
+      "reviewed_by": "Manual review against official MPSC Manipur exam page",
+      "verification_checklist": true,
+      "summary": "Final answer key published for the recruitment examination. Refer to the official PDF for paper-wise answers."
+    }
+  ],
+  "note": "Only manually verified official result and examination-stage updates are published."
 }
