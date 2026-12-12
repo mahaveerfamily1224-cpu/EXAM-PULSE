@@ -19,4 +19,31 @@ class ResultMonitorTests(unittest.TestCase):
   self.assertEqual(found[0]["status"],"needs_review")
   self.assertTrue(found[0]["verification_required"])
 
+
+ def test_scan_retries_transient_network_failure(self):
+  from unittest.mock import Mock, patch
+  import urllib.error
+  response=Mock()
+  response.__enter__=Mock(return_value=response)
+  response.__exit__=Mock(return_value=False)
+  response.geturl.return_value="https://official.gov.in/"
+  response.headers={"Content-Type":"text/html"}
+  response.read.return_value=b'<a href="/results/notice.pdf">Final Result</a>'
+  opener=Mock(side_effect=[urllib.error.URLError("temporary timeout"),response])
+  source={"id":"test-board","name":"Test Board","url":"https://official.gov.in/","domain_allowlist":["official.gov.in"]}
+  with patch.object(result_monitor.time,"sleep"):
+   found=result_monitor.scan(source,"2026-12-12T00:00:00+00:00",opener=opener)
+  self.assertEqual(opener.call_count,2)
+  self.assertEqual(len(found),1)
+  self.assertEqual(found[0]["status"],"needs_review")
+
+ def test_scan_does_not_retry_forbidden_response(self):
+  from unittest.mock import Mock
+  import urllib.error
+  opener=Mock(side_effect=urllib.error.HTTPError("https://official.gov.in/",403,"Forbidden",{},None))
+  source={"id":"test-board","name":"Test Board","url":"https://official.gov.in/","domain_allowlist":["official.gov.in"]}
+  with self.assertRaises(urllib.error.HTTPError):
+   result_monitor.scan(source,"2026-12-12T00:00:00+00:00",opener=opener)
+  self.assertEqual(opener.call_count,1)
+
 if __name__=="__main__": unittest.main()
