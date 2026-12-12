@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T11:30:00+05:30",
+  "generated_at": "2026-12-12T10:46:57+05:30",
   "scan_summary": {
     "configured_sources": 199,
     "sources_scanned": 110,
@@ -422,7 +422,7 @@
       "status": "published",
       "verification_required": true,
       "review_note": "Manually checked against the official MPSC Manipur 2026 exam page; notification title and publication date 09-12-2026 match the linked official PDF.",
-      "verified_at": "2026-12-12T11:30:00+05:30",
+      "verified_at": "2026-12-12T10:46:57+05:30",
       "reviewed_by": "Manual review against MPSC Manipur official notice page",
       "verification_checklist": true
     },
@@ -537,7 +537,7 @@
       "status": "published",
       "verification_required": true,
       "review_note": "Manually checked against the official MPSC Manipur 2026 exam page; notification title and publication date 09-12-2026 match the linked official PDF.",
-      "verified_at": "2026-12-12T11:30:00+05:30",
+      "verified_at": "2026-12-12T10:46:57+05:30",
       "reviewed_by": "Manual review against MPSC Manipur official notice page",
       "verification_checklist": true
     },
