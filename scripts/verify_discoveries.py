@@ -83,6 +83,7 @@ def main():
     now = datetime.fromisoformat(checked)
 
     lead_items, unique_items, results_by_key = collect_link_checks(payload.get("leads", []), now)
+    cached_count = len(results_by_key)
     with ThreadPoolExecutor(max_workers=32) as pool:
         futures = {pool.submit(check_link, item, checked): key for key, item in unique_items.items()}
         for future in as_completed(futures):
@@ -111,7 +112,7 @@ def main():
     payload["last_verification_check_at"] = checked
     payload["official_link_verification"] = {
         "unique_links_checked": len(unique_items),
-        "cached_links_reused": len(cached_results),
+        "cached_links_reused": cached_count,
         "reachable_links": sum(x.get("reachable", False) for x in results_by_key.values()),
         "failed_links": sum(not x.get("reachable", False) for x in results_by_key.values())
     }
