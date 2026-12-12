@@ -59,6 +59,8 @@ jobs:
       - name: Import current openings from the official IBPS recruitment table
         continue-on-error: true
         run: python scripts/import_official_openings.py
+      - name: Discover exam-result and selection updates from official portals
+        run: python scripts/result_monitor.py
       - name: Validate all job records
         run: python scripts/validator.py
       - name: Publish only manually verified records
@@ -79,7 +81,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/manual-review-seeds.json data/discovery-queue.json data/source-checks.json app/data/source-checks.json data/published-jobs.json app/data/published-jobs.json
+          git add data/result-review-queue.json data/published-results.json app/data/published-results.json data/jobs.json data/manual-review-seeds.json data/discovery-queue.json data/source-checks.json app/data/source-checks.json data/published-jobs.json app/data/published-jobs.json
           if git diff --cached --quiet; then
             echo "No discovery or feed changes."
           else
