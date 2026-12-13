@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T14:41:27.327882+05:30",
-  "last_source_check_at": "2026-12-12T14:41:27.327882+05:30",
+  "generated_at": "2026-12-13T14:58:06.340903+05:30",
+  "last_source_check_at": "2026-12-13T14:58:06.340903+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -178,7 +178,7 @@
       "qualification_level": "graduate + military/security service",
       "location": "All India",
       "selection_process": "As specified in the official notification",
-      "status": "verified",
+      "status": "expired",
       "last_checked_at": "2026-12-04T15:00:00+05:30",
       "verified_at": "2026-12-04T15:00:00+05:30",
       "reviewed_by": "Official-source publication (primary government/recruitment portal)",
@@ -374,7 +374,7 @@
       "qualification_level": "8th / 12th / graduate (post-specific)",
       "location": "Greater Chennai Corporation limits, Tamil Nadu",
       "selection_process": "Document scrutiny and selection under the stated Government Orders; see official notification.",
-      "status": "verified",
+      "status": "expired",
       "last_checked_at": "2026-12-04T17:20:00+05:30",
       "verified_at": "2026-12-04T17:20:00+05:30",
       "reviewed_by": "EXAM PULSE review of Greater Chennai Corporation official notification",
