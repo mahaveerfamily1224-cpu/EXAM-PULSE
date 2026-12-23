@@ -10,11 +10,8 @@ class SourceRegistryCoverageTests(unittest.TestCase):
     def setUpClass(cls):
         config = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
         cls.sources = {item["id"]: item for item in config["sources"]}
-        cls.registry_empty = len(cls.sources) == 0
 
     def test_screenshot_gap_institutions_have_official_recruitment_sources(self):
-        if self.registry_empty:
-            self.skipTest("sources registry temporarily empty during restore")
         expected = {
             "nlc-india", "iit-madras-staff", "iit-madras-icsr",
             "cutn-careers", "cdfd-recruitment", "csir-igib-permanent",
@@ -91,6 +88,7 @@ class SourceRegistryCoverageTests(unittest.TestCase):
     def test_app_source_registry_matches_backend_registry(self):
         backend = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
         app = json.loads((ROOT / "app/data/sources.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(backend["sources"]), 200, "Official source registry must not be empty or silently reduced")
         self.assertEqual(backend, app)
 
     def test_national_ministry_and_public_enterprise_sources_are_present(self):
