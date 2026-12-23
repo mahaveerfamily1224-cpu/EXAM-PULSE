@@ -85,6 +85,7 @@ class AppShellQualityTests(unittest.TestCase):
         registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
         app_sources = json.loads((APP / "data/sources.json").read_text(encoding="utf-8"))
         categories = json.loads((APP / "data/categories.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(registry["sources"]), 200, "Release must bundle the full official source registry")
         self.assertEqual({s["id"] for s in registry["sources"]}, {s["id"] for s in app_sources["sources"]})
         category_ids = {c["id"] for c in categories["categories"]}
         if registry["sources"]:
