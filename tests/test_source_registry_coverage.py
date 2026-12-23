@@ -20,8 +20,6 @@ class SourceRegistryCoverageTests(unittest.TestCase):
         self.assertTrue(expected.issubset(self.sources))
 
     def test_all_38_tamil_nadu_district_recruitment_pages_are_configured(self):
-        if self.registry_empty:
-            self.skipTest("sources registry temporarily empty during restore")
         expected = {
             "dnh-ddd-recruitments", "dnh-district-vacancies", "lakshadweep-recruitment", "ladakh-administration",
             "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
@@ -74,8 +72,6 @@ class SourceRegistryCoverageTests(unittest.TestCase):
             self.assertTrue(source["domain_allowlist"])
 
     def test_union_territory_recruitment_sources_are_present(self):
-        if self.registry_empty:
-            self.skipTest("sources registry temporarily empty during restore")
         expected = {
             "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
             "chandigarh-recruitment", "chandigarh-public-notices-vacancies",
@@ -92,14 +88,10 @@ class SourceRegistryCoverageTests(unittest.TestCase):
         self.assertEqual(backend, app)
 
     def test_national_ministry_and_public_enterprise_sources_are_present(self):
-        if self.registry_empty:
-            self.skipTest("sources registry temporarily empty during restore")
         expected = {"meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements", "upsc-active-examinations", "ssc-notice-board"}
         self.assertTrue(expected.issubset(self.sources))
 
     def test_every_added_source_is_enabled_and_domain_scoped(self):
-        if self.registry_empty:
-            self.skipTest("sources registry temporarily empty during restore")
         for source_id in (
             "meity-vacancies", "itpo-careers", "dopt-vacancies", "upsc-advertisements", "upsc-active-examinations", "ssc-notice-board",
             "andaman-nicobar-erecruitment", "andaman-nicobar-vacancies",
