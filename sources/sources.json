@@ -2424,6 +2424,66 @@
         "psc.wb.gov.in"
       ],
       "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "indiapost-vacancies",
+      "name": "India Post – All Recruitment Vacancies",
+      "category": "central",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://www.indiapost.gov.in/vacancies",
+      "domain_allowlist": [
+        "indiapost.gov.in"
+      ],
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "upsc-exam-notifications",
+      "name": "UPSC – Examination Notifications",
+      "category": "central",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://www.upsc.gov.in/exam-notification/",
+      "domain_allowlist": [
+        "upsc.gov.in"
+      ],
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "iocl-apprenticeships",
+      "name": "Indian Oil Corporation – Apprenticeships",
+      "category": "central-psu",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://iocl.com/apprenticeships",
+      "domain_allowlist": [
+        "iocl.com"
+      ],
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ibps-recruitment",
+      "name": "IBPS – Other Ongoing Recruitments",
+      "category": "banking",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://www.ibps.in/recruitment/",
+      "domain_allowlist": [
+        "ibps.in"
+      ],
+      "verification_mode": "manual_review_required"
+    },
+    {
+      "id": "ibps-rbi-officers-2026",
+      "name": "IBPS Registration Portal – RBI Officers 2026",
+      "category": "banking",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+      "domain_allowlist": [
+        "ibps.in"
+      ],
+      "verification_mode": "manual_review_required"
     }
   ],
   "discovery_sources": [
