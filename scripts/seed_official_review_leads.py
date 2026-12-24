@@ -28,7 +28,7 @@ def merge_seed_leads(queue, seeds):
         key=lambda item: (item.get("last_seen_at") or "", item["id"]),
         reverse=True,
     )
-    queue["manual_review_seed"] = {"added": added, "refreshed": refreshed}
+    queue["official_source_seed"] = {"added": added, "refreshed": refreshed}
     queue["generated_at"] = datetime.now(timezone.utc).isoformat()
     return queue, added, refreshed
 
