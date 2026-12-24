@@ -81,7 +81,7 @@ def article_to_job(lead):
     application = next((url for label, url in labelled if any(k in label for k in ("apply", "application form", "online application")) and is_authority_url(url)), None)
     official_site = next((url for label, url in labelled if ("official website" in label or "career page" in label) and is_authority_url(url)), None)
     application = application or official_site
-    notification = notification or official_site
+    notification = notification or official_site or application
     # Never send applicants to the discovery article or an arbitrary third-party link.
     # If no official recruiting-authority destination is identifiable, do not import.
     if not notification or not application:
