@@ -52,7 +52,7 @@ jobs:
         run: echo "::warning::Tamilanguide discovery failed; its existing queue is preserved. Official portal discovery will continue."
       - name: Discover notice links from official recruitment portals
         run: python scripts/discover_official_portals.py
-      - name: Merge researched official notices into the review queue
+      - name: Merge official-source notice candidates into the automatic queue
         run: python scripts/seed_official_review_leads.py
       - name: Verify official-domain links
         run: python scripts/verify_discoveries.py
