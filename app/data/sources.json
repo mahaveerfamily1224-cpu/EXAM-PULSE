@@ -2488,8 +2488,8 @@
   ],
   "discovery_sources": [
     {
-      "id": "tamilanguide",
-      "name": "Tamilanguide",
+      "id": "recruitment-discovery",
+      "name": "Recruitment discovery feed",
       "url": "https://tamilanguide.in/",
       "enabled": true
     }
