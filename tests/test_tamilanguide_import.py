@@ -54,7 +54,7 @@ class TamilanguideImportTests(unittest.TestCase):
         self.assertIsNone(module.article_to_job(base))
 
     def test_terminal_job_is_not_overwritten(self):
-        existing = [{"id": "tg-sample", "status": "expired", "post_title": "Old"}]
+        existing = [{"id": "tg-tg-sample", "status": "expired", "post_title": "Old"}]
         lead = {
             "id": "tg-sample", "title": "Sample Recruitment",
             "discovery_source": "tamilanguide", "extracted_text": "Application Last Date: 31.12.2026",
