@@ -22,14 +22,22 @@ MAX_BYTES = 2_000_000
 
 class LinksAndText(HTMLParser):
     def __init__(self):
-        super().__init__(); self.links=[]; self.text=[]
+        super().__init__(); self.links=[]; self.text=[]; self.anchors=[]; self.current_anchor=None
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             href = dict(attrs).get("href")
-            if href: self.links.append(href)
+            if href:
+                self.links.append(href)
+                self.current_anchor={"href":href,"text":[]}
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current_anchor:
+            self.anchors.append({"href":self.current_anchor["href"],"text":" ".join(self.current_anchor["text"]).strip()})
+            self.current_anchor=None
     def handle_data(self, data):
         value = " ".join(data.split())
-        if value: self.text.append(value)
+        if value:
+            self.text.append(value)
+            if self.current_anchor is not None: self.current_anchor["text"].append(value)
 
 def get(url):
     req=Request(url, headers={
@@ -69,9 +77,13 @@ def parse_post(post, sources, checked_at):
     content=post.get("content",{}).get("rendered","")
     parser=LinksAndText(); parser.feed(content)
     official=[]
+    external=[]
     for href in parser.links:
         absolute=urljoin(link, html.unescape(href))
         if urlparse(absolute).scheme != "https": continue
+        host=(urlparse(absolute).hostname or "").lower()
+        if host not in {"tamilanguide.in","www.tamilanguide.in","whatsapp.com","chat.whatsapp.com","t.me","telegram.me","youtube.com","www.youtube.com","facebook.com","www.facebook.com"} and absolute not in external:
+            external.append(absolute)
         source=allowed_official(absolute,sources)
         if source and absolute not in [x["url"] for x in official]:
             official.append({"url":absolute,"source_id":source["id"],"source_name":source["name"]})
@@ -83,6 +95,7 @@ def parse_post(post, sources, checked_at):
     qualification_match=re.search(r"(?i)(?:qualification|educational qualification|கல்வி தகுதி)\s*[:：-]\s*([^|.]{3,220})",text)
     return {"id":lead_id,"title":title,"discovery_source":"tamilanguide","discovery_url":link,
             "published_at":post.get("date"),"detected_official_links":official,
+            "detected_external_links":external,"detected_link_labels":[{"url":urljoin(link,html.unescape(a["href"])),"label":a["text"]} for a in parser.anchors if urlparse(urljoin(link,html.unescape(a["href"]))).scheme=="https"],
             "extracted_text":text[:3500],
             "vacancies_hint":int(vacancy_match.group(1).replace(",","")) if vacancy_match else None,
             "last_date_hint":date_match.group(1) if date_match else None,
@@ -266,17 +279,17 @@ def main():
         if not lead["title"] or not lead["discovery_url"]: continue
         prior=existing.get(lead["id"])
         if prior:
-            # Preserve reviewer status and notes while refreshing the discovery observations.
-            lead["status"]=prior.get("status","needs_review")
+            # Preserve terminal decisions; all other leads remain eligible for automatic import.
+            lead["status"]=prior.get("status","detected")
             lead["reviewer_notes"]=prior.get("reviewer_notes","")
             lead["verified_job_id"]=prior.get("verified_job_id")
-            if prior.get("status") in {"verified","published","rejected"}:
+            if prior.get("status") in {"published","auto_published","rejected","expired","closed"}:
                 lead["status"]=prior["status"]
         else: added+=1
         existing[lead["id"]]=lead
     leads=sorted(existing.values(),key=lambda x:(x.get("published_at") or "",x["id"]),reverse=True)
     payload={"schema_version":"1.0.0","generated_at":checked,"discovery_method":method,"fetch_error":fetch_error,"leads":leads}
     path.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(f"Tamilanguide discovery via {method}: {len(posts)} posts scanned, {added} new leads, {sum(bool(x['detected_official_links']) for x in leads)} leads have allowlisted official links. No lead auto-published.")
+    print(f"Tamilanguide discovery via {method}: {len(posts)} posts scanned, {added} new leads, {sum(bool(x.get('detected_external_links')) for x in leads)} leads have external recruitment links. Ready for automatic import.")
 
 if __name__=="__main__": main()
