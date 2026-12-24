@@ -135,8 +135,10 @@ def merge_jobs(existing, leads):
             skipped += 1
             continue
         prior = by_id.get(job["id"])
-        if prior and prior.get("status") in {"published", "auto_published", "expired", "closed", "rejected"}:
+        if prior and prior.get("status") in {"published", "expired", "closed", "rejected"}:
             continue
+        if prior and prior.get("status") == "auto_published":
+            job["status"] = "auto_published"
         by_id[job["id"]] = {**(prior or {}), **job}
         lead["status"] = "auto_published"
         imported += 1
