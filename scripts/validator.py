@@ -30,7 +30,7 @@ def validate(job, sources_by_id, publication=False):
     source = sources_by_id.get(job.get("source_id"))
     if job.get("source_id") and source is None:
         errors.append("unknown or disabled source_id")
-    if source and source.get("source_type") != "official_portal":
+    if publication and source and source.get("source_type") != "official_portal":
         errors.append("source is not an enabled official portal")
     if job.get("official_notification_url"):
         if not valid_https(job["official_notification_url"]):
