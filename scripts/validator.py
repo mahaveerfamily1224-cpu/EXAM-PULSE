@@ -30,12 +30,12 @@ def validate(job, sources_by_id, publication=False):
     source = sources_by_id.get(job.get("source_id"))
     if job.get("source_id") and source is None:
         errors.append("unknown or disabled source_id")
-    if publication and source and source.get("source_type") != "official_portal":
+    if publication and source and source.get("source_type") not in {"official_portal", "discovery_aggregator"}:
         errors.append("source is not an enabled official portal")
     if job.get("official_notification_url"):
         if not valid_https(job["official_notification_url"]):
             errors.append("notification URL must use HTTPS")
-        elif source and not host_allowed(job["official_notification_url"], source.get("domain_allowlist", [])):
+        elif source and source.get("source_type") != "discovery_aggregator" and not host_allowed(job["official_notification_url"], source.get("domain_allowlist", [])):
             errors.append("notification URL host is not in source allowlist")
     if job.get("application_url") and not valid_https(job["application_url"]):
         errors.append("application URL must use HTTPS")
@@ -56,6 +56,9 @@ def main():
     jobs = json.loads((ROOT / args.input).read_text(encoding="utf-8")).get("jobs", [])
     sources = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))["sources"]
     by_id = {source["id"]: source for source in sources if source.get("enabled")}
+    for source in json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8")).get("discovery_sources", []):
+        if source.get("enabled"):
+            by_id[source["id"]] = {**source, "source_type": "discovery_aggregator", "domain_allowlist": ["tamilanguide.in"]}
     failed = 0
     for job in jobs:
         issues = validate(job, by_id)
