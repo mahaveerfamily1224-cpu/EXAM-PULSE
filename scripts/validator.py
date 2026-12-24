@@ -58,7 +58,8 @@ def main():
     by_id = {source["id"]: source for source in sources if source.get("enabled")}
     for source in json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8")).get("discovery_sources", []):
         if source.get("enabled"):
-            by_id[source["id"]] = {**source, "source_type": "discovery_aggregator", "domain_allowlist": ["tamilanguide.in"]}
+            host = (urlparse(source.get("url", "")).hostname or "").lower()
+            by_id[source["id"]] = {**source, "source_type": "discovery_aggregator", "domain_allowlist": [host] if host else []}
     failed = 0
     for job in jobs:
         issues = validate(job, by_id)
