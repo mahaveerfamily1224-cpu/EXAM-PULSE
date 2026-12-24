@@ -1,11 +1,12 @@
 """Discover notice links directly from configured official recruitment portals; never publish."""
-import hashlib, json, re
+import hashlib, json, re, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 ROOT=Path(__file__).resolve().parents[1]
 WORDS=re.compile(r"notification|recruitment|vacanc|advertisement|career|apply|examination|exam|corrigendum|short.?notice|selection|application|post.?wise|press.?release|direct.?recruitment|combined technical services|group.?[ivx]+",re.I)
@@ -52,11 +53,23 @@ def extract_candidates(source,page_html,checked_at):
 def fetch(source):
     url=source.get("recruitment_url") or source.get("url"); domains=source.get("domain_allowlist",[])
     if urlparse(url).scheme!="https" or not allowed(url,domains): raise ValueError("Configured URL outside HTTPS allowlist")
-    req=Request(url,headers={"User-Agent":"EXAM-PULSE-OfficialPortalDiscovery/1.0","Accept":"text/html"})
-    with urlopen(req,timeout=12) as r:
-        if urlparse(r.geturl()).scheme!="https" or not allowed(r.geturl(),domains): raise ValueError("Redirect outside allowlist")
-        if "html" not in r.headers.get("Content-Type","").lower(): raise ValueError("Not an HTML page")
-        return r.read(3_000_000).decode("utf-8","replace")
+    # Retry transient network failures only; never bypass 403/404 or domain allowlists.
+    last_error=None
+    for attempt in range(3):
+        req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; EXAM-PULSE-OfficialPortalDiscovery/1.1)","Accept":"text/html,application/xhtml+xml"})
+        try:
+            with urlopen(req,timeout=22) as r:
+                if urlparse(r.geturl()).scheme!="https" or not allowed(r.geturl(),domains): raise ValueError("Redirect outside allowlist")
+                if "html" not in r.headers.get("Content-Type","").lower(): raise ValueError("Not an HTML page")
+                return r.read(3_000_000).decode("utf-8","replace")
+        except HTTPError as exc:
+            if exc.code not in {408,425,429,500,502,503,504} or attempt==2: raise
+            last_error=exc
+        except (URLError,TimeoutError,OSError) as exc:
+            if attempt==2: raise
+            last_error=exc
+        time.sleep(1+attempt)
+    raise last_error
 
 def main():
     cfg=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
@@ -74,7 +87,7 @@ def main():
             return source, [], {"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]}
 
     # Scan all enabled official portals concurrently; per-source timeouts prevent one slow government site from blocking the full scan.
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         results = pool.map(scan_one, [(source, now) for source in sources])
         for source, leads, error in results:
             if error:
