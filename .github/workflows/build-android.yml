@@ -1,5 +1,6 @@
 name: Build EXAM PULSE Android APK
 # Rebuild after restoring the complete official recruitment source registry.
+# Rebuild for the independent-app disclaimer and unverified-listing labels across tabs.
 on:
   # Manual builds remain available. This one-time launch candidate build is triggered by this workflow update; later builds are manual.
   workflow_dispatch:
