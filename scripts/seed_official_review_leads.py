@@ -1,4 +1,4 @@
-"""Merge manually researched official recruitment notices into the review queue."""
+"""Merge configured official-source seeds into the automatic discovery queue."""
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,7 +14,7 @@ def merge_seed_leads(queue, seeds):
         prior = existing.get(seed["id"])
         if prior:
             # Never downgrade an already reviewed decision.
-            if prior.get("status") in {"verified", "published", "rejected", "expired"}:
+            if prior.get("status") in {"published", "auto_published", "rejected", "expired"}:
                 continue
             merged = {**prior, **seed}
             merged["reviewer_notes"] = prior.get("reviewer_notes", "")
@@ -40,7 +40,7 @@ def main():
     seeds = json.loads(seed_path.read_text(encoding="utf-8")).get("leads", [])
     queue, added, refreshed = merge_seed_leads(queue, seeds)
     queue_path.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Official-notice review seeds: {added} added, {refreshed} refreshed; no records auto-published.")
+    print(f"Official-source seeds: {added} added, {refreshed} refreshed for automatic processing.")
 
 
 if __name__ == "__main__":
