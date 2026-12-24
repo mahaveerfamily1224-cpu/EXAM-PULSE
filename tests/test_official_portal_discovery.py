@@ -6,9 +6,9 @@ m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 class Tests(unittest.TestCase):
  def setUp(self):
   self.source={"id":"tnpsc","name":"TNPSC","url":"https://www.tnpsc.gov.in/","recruitment_url":"https://www.tnpsc.gov.in/English/Notification1.aspx","domain_allowlist":["tnpsc.gov.in"]}
- def test_official_notice_queued_not_published(self):
+ def test_official_notice_is_queued_for_automatic_processing(self):
   leads=m.extract_candidates(self.source,'<a href="/English/notification.pdf">Recruitment Notification</a>',"now")
-  self.assertEqual(len(leads),1); self.assertEqual(leads[0]["status"],"needs_review")
+  self.assertEqual(len(leads),1); self.assertEqual(leads[0]["status"],"detected")
   self.assertEqual(leads[0]["detected_official_links"][0]["source_id"],"tnpsc")
   self.assertNotIn("source_type",leads[0])
  def test_external_and_http_links_rejected(self):
