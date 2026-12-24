@@ -35,7 +35,7 @@ class TamilNaduNoticeDiscoveryTests(unittest.TestCase):
             lead["detected_official_links"][0]["url"],
             "https://tnpsc.gov.in/Document/Notification_14_2026.pdf",
         )
-        self.assertEqual(lead["status"], "needs_review")
+        self.assertEqual(lead["status"], "detected")
 
 if __name__ == "__main__":
     unittest.main()
