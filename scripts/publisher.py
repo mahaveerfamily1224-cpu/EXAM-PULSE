@@ -1,7 +1,6 @@
-"""Publish verified jobs only while their application window is open."""
+"""Automatically publish date-complete recruitment records from enabled official sources."""
 import argparse
 import json
-import sys
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -9,29 +8,31 @@ from zoneinfo import ZoneInfo
 from validator import validate
 
 ROOT = Path(__file__).resolve().parents[1]
+TERMINAL = {"rejected", "expired", "closed"}
 
 
 def split_current_jobs(jobs, today=None):
-    """Mark past-deadline verified jobs expired and return currently actionable jobs."""
+    """Auto-publish records with a valid application window; expire past deadlines."""
     today = today or datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    published = []
-    expired_ids = []
+    published, expired_ids, skipped_ids = [], [], []
     for job in jobs:
-        if job.get("status") != "verified":
+        if job.get("status") in TERMINAL:
             continue
-        raw_end = job.get("application_end")
+        raw_end = job.get("application_end") or job.get("last_date")
         try:
             end_date = date.fromisoformat(raw_end)
         except (TypeError, ValueError):
-            raise ValueError(
-                f"{job.get('id', '<unknown>')}: verified job needs a valid ISO application_end"
-            )
+            # Never invent an open/closing status when no usable deadline is known.
+            skipped_ids.append(job.get("id", "<unknown>"))
+            continue
         if end_date < today:
             job["status"] = "expired"
             expired_ids.append(job.get("id"))
             continue
-        published.append({**job, "status": "published"})
-    return published, expired_ids
+        job["status"] = "auto_published"
+        job["publication_mode"] = "automatic"
+        published.append({**job})
+    return published, expired_ids, skipped_ids
 
 
 def main():
@@ -45,29 +46,27 @@ def main():
     sources = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))["sources"]
     by_id = {
         s["id"]: s for s in sources
-        if s.get("enabled")
-        and s.get("source_type") == "official_portal"
-        and s.get("verification_mode") in {"manual_review_required", "official_notification_review"}
+        if s.get("enabled") and s.get("source_type") == "official_portal"
     }
 
-    for job in payload.get("jobs", []):
-        if job.get("status") != "verified":
-            continue
-        issues = validate(job, by_id)
+    candidates = [
+        job for job in payload.get("jobs", [])
+        if job.get("status") not in TERMINAL
+        and (job.get("application_end") or job.get("last_date"))
+    ]
+    for job in candidates:
+        issues = validate(job, by_id, publication=True)
         if issues:
-            print(f'Blocked publication for {job.get("id", "<unknown>")}: ' + ", ".join(issues))
-            sys.exit(1)
+            print(f'Blocked malformed source record {job.get("id", "<unknown>")}: ' + ", ".join(issues))
+            raise SystemExit(1)
 
-    published, expired_ids = split_current_jobs(payload.get("jobs", []))
-    payload["generated_at"] = datetime.now(ZoneInfo("Asia/Kolkata")).isoformat()
-    payload["last_source_check_at"] = payload["generated_at"]
+    published, expired_ids, skipped_ids = split_current_jobs(payload.get("jobs", []))
+    generated = datetime.now(ZoneInfo("Asia/Kolkata")).isoformat()
+    payload["generated_at"] = generated
+    payload["last_source_check_at"] = generated
     input_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    out = {
-        "schema_version": "1.0.0",
-        "generated_at": datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(),
-        "jobs": published,
-    }
+    out = {"schema_version": "1.0.0", "generated_at": generated, "jobs": published}
     rendered = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
     dest = ROOT / args.out
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -76,8 +75,8 @@ def main():
     app_dest.parent.mkdir(parents=True, exist_ok=True)
     app_dest.write_text(rendered, encoding="utf-8")
     print(
-        f"Published {len(published)} active verified record(s); "
-        f"marked {len(expired_ids)} past-deadline record(s) expired."
+        f"Auto-published {len(published)} date-complete source record(s); "
+        f"expired {len(expired_ids)}; skipped {len(skipped_ids)} without a usable deadline."
     )
 
 
