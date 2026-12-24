@@ -37,7 +37,9 @@ class TamilanguideImportTests(unittest.TestCase):
             "last_seen_at": "2026-12-24T12:00:00+05:30"
         }
         job = module.article_to_job(lead)
-        self.assertEqual(job["source_id"], "tamilanguide")
+        self.assertEqual(job["source_id"], "recruitment-discovery")
+        self.assertEqual(job["discovery_source"], "external_recruitment_discovery")
+        self.assertIsNone(job["discovery_url"])
         self.assertEqual(job["application_end"], "2026-12-26")
         self.assertEqual(job["vacancies"], 73)
         self.assertEqual(job["official_notification_url"], "https://cdn.s3waas.gov.in/s3/notification.pdf")
@@ -52,6 +54,16 @@ class TamilanguideImportTests(unittest.TestCase):
             "detected_link_labels": []
         }
         self.assertIsNone(module.article_to_job(base))
+
+    def test_third_party_apply_link_is_rejected(self):
+        lead = {
+            "id": "tg-third-party",
+            "title": "Sample Recruitment 2026",
+            "extracted_text": "Organization Name: Sample Department Application Last Date: 31.12.2026",
+            "detected_external_links": ["https://apply.example.com/form"],
+            "detected_link_labels": [{"label": "Apply Online", "url": "https://apply.example.com/form"}]
+        }
+        self.assertIsNone(module.article_to_job(lead))
 
     def test_terminal_job_is_not_overwritten(self):
         existing = [{"id": "tg-tg-sample", "status": "expired", "post_title": "Old"}]
