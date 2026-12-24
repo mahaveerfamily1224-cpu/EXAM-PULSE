@@ -25,7 +25,7 @@ concurrency:
 jobs:
   discover-verify-publish:
     # Ignore the bot's own feed commits to prevent an infinite push-trigger loop.
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Daily recruitment discovery and verified feed refresh')
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Daily recruitment discovery and automatic feed refresh')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -63,7 +63,7 @@ jobs:
         run: python scripts/result_monitor.py
       - name: Validate all job records
         run: python scripts/validator.py
-      - name: Publish only manually verified records
+      - name: Automatically publish date-complete official-source records
         run: python scripts/publisher.py
       - name: Refresh source reachability report
         run: python scripts/source_monitor.py
