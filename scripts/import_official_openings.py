@@ -118,11 +118,9 @@ def parse_openings(html, source, today=None):
             "qualification_level": "see official notification",
             "location": "All India",
             "selection_process": "As specified in the official recruitment notice",
-            "status": "verified",
+            "status": "auto_published",
             "last_checked_at": datetime.now(timezone.utc).isoformat(),
-            "verified_at": datetime.now(timezone.utc).isoformat(),
-            "reviewed_by": "Official IBPS ongoing-recruitments listing",
-            "verification_checklist": True,
+            "publication_mode": "automatic",
             "summary_en": f"{title}. Applications are open until {end.strftime('%d %b %Y')}.",
             "summary_ta": f"{title} — விண்ணப்பிக்க கடைசி நாள் {end.strftime('%d-%m-%Y')}.",
             "data_note": "Imported from IBPS's official ongoing-recruitments table. Vacancy count and post-wise eligibility are not inferred; consult the linked official notice."
@@ -155,10 +153,8 @@ def main():
         if prior:
             prior.update({k: item[k] for k in ("application_start", "application_end", "last_checked_at", "official_notification_url", "application_url")})
             if prior.get("status") not in ("rejected",):
-                prior["status"] = "verified"
-                prior["verified_at"] = item["verified_at"]
-                prior["reviewed_by"] = item["reviewed_by"]
-                prior["verification_checklist"] = True
+                prior["status"] = "auto_published"
+                prior["publication_mode"] = "automatic"
             updated += 1
         elif not any(x.get("id") == item["id"] for x in existing):
             existing.append(item)
