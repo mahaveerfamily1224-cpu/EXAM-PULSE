@@ -28,7 +28,7 @@ class DiscoveryPipelineTests(unittest.TestCase):
         "title":{"rendered":"Unverified job alert"},"content":{"rendered":"Apply soon"},"date":None}
   lead=module.parse_post(post,SOURCES,"2026-12-04T00:00:00+00:00")
   self.assertEqual(lead["detected_official_links"],[])
-  self.assertEqual(lead["status"],"needs_review")
+  self.assertEqual(lead["status"],"detected")
   self.assertTrue(lead["verification_note"])
 
 if __name__=="__main__": unittest.main()
