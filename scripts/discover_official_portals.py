@@ -98,10 +98,10 @@ def main():
             for lead in leads:
                 prior=existing.get(lead["id"])
                 if prior:
-                    lead["status"]=prior.get("status","needs_review")
+                    lead["status"]=prior.get("status","detected")
                     lead["reviewer_notes"]=prior.get("reviewer_notes","")
                     lead["verified_job_id"]=prior.get("verified_job_id")
-                    if prior.get("status") in {"verified","published","rejected"}: lead["status"]=prior["status"]
+                    if prior.get("status") in {"rejected","expired"}: lead["status"]=prior["status"]
                 else: added+=1
                 existing[lead["id"]]=lead
             print(f'{source["id"]}: {len(leads)} candidate notice links')
