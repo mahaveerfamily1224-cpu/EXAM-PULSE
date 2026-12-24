@@ -19,7 +19,7 @@ class OfficialSourceSeedTests(unittest.TestCase):
         self.assertEqual(queue["leads"][0]["status"], "detected")
 
     def test_seed_merge_is_idempotent(self):
-        seed = {"id": "a", "status": "needs_review", "title": "Official notice"}
+        seed = {"id": "a", "status": "detected", "title": "Official notice"}
         queue, added, _ = merge_seed_leads({"leads": []}, [seed])
         queue, added_again, refreshed = merge_seed_leads(queue, [seed])
         self.assertEqual(added, 1)
@@ -30,7 +30,7 @@ class OfficialSourceSeedTests(unittest.TestCase):
     def test_seed_never_overwrites_terminal_decision(self):
         prior = {"id": "a", "status": "rejected", "reviewer_notes": "Expired notice"}
         queue, added, refreshed = merge_seed_leads({"leads": [prior]}, [
-            {"id": "a", "status": "needs_review", "title": "Official notice"}
+            {"id": "a", "status": "detected", "title": "Official notice"}
         ])
         self.assertEqual(added, 0)
         self.assertEqual(refreshed, 0)
