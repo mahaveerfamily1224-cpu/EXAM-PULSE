@@ -87,8 +87,8 @@ def parse_post(post, sources, checked_at):
             "vacancies_hint":int(vacancy_match.group(1).replace(",","")) if vacancy_match else None,
             "last_date_hint":date_match.group(1) if date_match else None,
             "qualification_hint":qualification_match.group(1).strip() if qualification_match else None,
-            "status":"needs_review",
-            "verification_note":"Tamilanguide is a discovery source only. Extracted hints are not official facts; use the linked recruiting authority's notice for the published listing.",
+            "status":"detected",
+            "verification_note":"Tamilanguide is a discovery source only. The linked recruiting authority is the primary source; read its notice for dates and eligibility.",
             "last_seen_at":checked_at}
 
 def rest_posts():
