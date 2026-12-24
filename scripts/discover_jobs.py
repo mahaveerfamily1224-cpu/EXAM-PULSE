@@ -22,14 +22,20 @@ MAX_BYTES = 2_000_000
 
 class LinksAndText(HTMLParser):
     def __init__(self):
-        super().__init__(); self.links=[]; self.text=[]; self.anchors=[]; self.current_anchor=None
+        super().__init__(); self.links=[]; self.text=[]; self.anchors=[]; self.current_anchor=None; self.headings=[]; self.current_heading=None
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             href = dict(attrs).get("href")
             if href:
                 self.links.append(href)
                 self.current_anchor={"href":href,"text":[]}
+        if tag in {"h1","h2"}:
+            self.current_heading=[]
     def handle_endtag(self, tag):
+        if tag in {"h1","h2"} and self.current_heading is not None:
+            heading=" ".join(self.current_heading).strip()
+            if heading: self.headings.append(heading)
+            self.current_heading=None
         if tag == "a" and self.current_anchor:
             self.anchors.append({"href":self.current_anchor["href"],"text":" ".join(self.current_anchor["text"]).strip()})
             self.current_anchor=None
@@ -38,6 +44,7 @@ class LinksAndText(HTMLParser):
         if value:
             self.text.append(value)
             if self.current_anchor is not None: self.current_anchor["text"].append(value)
+            if self.current_heading is not None: self.current_heading.append(value)
 
 def get(url):
     req=Request(url, headers={
