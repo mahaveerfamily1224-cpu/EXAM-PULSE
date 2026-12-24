@@ -4,6 +4,7 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.parse import urlparse
 
 from validator import validate
 
