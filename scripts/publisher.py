@@ -29,6 +29,15 @@ def split_current_jobs(jobs, today=None):
             job["status"] = "expired"
             expired_ids.append(job.get("id"))
             continue
+        raw_start = job.get("application_start")
+        try:
+            start_date = date.fromisoformat(raw_start) if raw_start else None
+        except (TypeError, ValueError):
+            start_date = None
+        if start_date and start_date > today:
+            job["status"] = "upcoming"
+            skipped_ids.append(job.get("id", "<unknown>"))
+            continue
         job["status"] = "auto_published"
         job["publication_mode"] = "automatic"
         published.append({**job})
@@ -48,6 +57,11 @@ def main():
         s["id"]: s for s in sources
         if s.get("enabled") and s.get("source_type") == "official_portal"
     }
+    for s in sources:
+        pass
+    for s in json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8")).get("discovery_sources", []):
+        if s.get("enabled"):
+            by_id[s["id"]] = {**s, "source_type": "discovery_aggregator", "domain_allowlist": ["tamilanguide.in"]}
 
     candidates = [
         job for job in payload.get("jobs", [])
