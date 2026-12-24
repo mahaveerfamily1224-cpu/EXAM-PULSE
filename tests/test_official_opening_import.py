@@ -21,7 +21,7 @@ class OfficialOpeningImportTests(unittest.TestCase):
         jobs = parse_openings(html, self.source, today=date(2026, 12, 4))
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0]["application_end"], "2026-12-11")
-        self.assertEqual(jobs[0]["status"], "verified")
+        self.assertEqual(jobs[0]["status"], "auto_published")
         self.assertIsNone(jobs[0]["vacancies"])
 
     def test_excludes_internal_promotion_and_expired_rows(self):
