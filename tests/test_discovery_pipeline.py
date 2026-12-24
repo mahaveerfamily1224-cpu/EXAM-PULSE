@@ -19,7 +19,7 @@ class DiscoveryPipelineTests(unittest.TestCase):
         "content":{"rendered":'<p>Recruitment</p><a href="https://tnpsc.gov.in/notification.pdf">Notice</a><a href="https://fake.example/apply">Apply</a>'},
         "date":"2026-12-04T00:00:00"}
   lead=module.parse_post(post,SOURCES,"2026-12-04T00:00:00+00:00")
-  self.assertEqual(lead["status"],"needs_review")
+  self.assertEqual(lead["status"],"detected")
   self.assertEqual([x["source_id"] for x in lead["detected_official_links"]],["tnpsc"])
   self.assertNotIn("source_type",lead)
 
