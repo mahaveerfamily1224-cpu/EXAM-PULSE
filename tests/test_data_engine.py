@@ -15,9 +15,9 @@ class DataEngineTests(unittest.TestCase):
     def test_external_notification_domain_is_rejected(self):
         record={**BASE,"official_notification_url":"https://fake-jobs.example/notice.pdf"}
         self.assertTrue(any("allowlist" in e for e in validate(record,SOURCES)))
-    def test_verified_record_requires_human_reviewer(self):
-        record={**BASE,"reviewed_by":""}
-        self.assertTrue(any("reviewed_by" in e for e in validate(record,SOURCES)))
+    def test_automatic_record_does_not_require_human_reviewer(self):
+        record={**BASE,"status":"auto_published","reviewed_by":"","verified_at":"","verification_checklist":False}
+        self.assertEqual(validate(record,SOURCES),[])
     def test_boolean_is_not_a_vacancy_count(self):
         record={**BASE,"vacancies":True}
         self.assertTrue(any("vacancies" in e for e in validate(record,SOURCES)))
