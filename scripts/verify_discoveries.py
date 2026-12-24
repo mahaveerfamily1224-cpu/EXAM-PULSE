@@ -26,7 +26,7 @@ def check_link(item, checked):
             result["http_status"] = response.status
             result["content_type"] = response.headers.get("Content-Type", "")
             result["reachable"] = 200 <= response.status < 400
-            result["note"] = "Reachable official-domain link. Source authenticity is established by the official domain; details are taken from its notice."
+            result["note"] = "Reachable link on the configured source domain. This check confirms reachability only, not vacancy details."
     except HTTPError as exc:
         result["http_status"] = exc.code
         result["note"] = "Official endpoint returned an HTTP error."
@@ -107,7 +107,7 @@ def main():
         results = [results_by_key[key] for key in lead_items.get(lead["id"], []) if key in results_by_key]
         lead["official_link_checks"] = results
         if lead.get("status") not in {"verified", "published", "rejected"}:
-            lead["status"] = "needs_review" if not results or not any(x["reachable"] for x in results) else "official_link_reachable_review_required"
+            lead["status"] = "needs_review" if not results or not any(x["reachable"] for x in results) else "official_link_reachable"
 
     payload["last_verification_check_at"] = checked
     payload["official_link_verification"] = {
@@ -118,7 +118,7 @@ def main():
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Checked {len(unique_items)} new or stale official links; reused {cached_count} fresh checks. "
-          "Reachability is not vacancy-content verification.")
+          "Link reachability is an automated availability check; users should read the source notice.")
 
 
 if __name__ == "__main__":
