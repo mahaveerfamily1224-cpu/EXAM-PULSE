@@ -34,10 +34,24 @@ def clean_url(url):
     parsed = urlparse(str(url or ""))
     if parsed.scheme != "https" or not parsed.hostname:
         return None
-    host = parsed.hostname.lower()
+    host = parsed.hostname.lower().rstrip(".")
     if host in {"tamilanguide.in", "www.tamilanguide.in", "whatsapp.com", "chat.whatsapp.com", "t.me", "telegram.me", "youtube.com", "www.youtube.com", "facebook.com", "www.facebook.com"}:
         return None
     return url
+
+
+def is_authority_url(url):
+    parsed = urlparse(str(url or ""))
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if not host or not clean_url(url):
+        return False
+    trusted_suffixes = (".gov.in", ".nic.in", ".gov", ".edu.in", ".ac.in")
+    trusted_exact = {
+        "ibps.in", "ibpsreg.ibps.in", "tnpscexams.in", "sbi.co.in",
+        "opportunities.rbi.org.in", "rbi.org.in", "nats.education.gov.in",
+        "apprenticeshipindia.gov.in", "joinindianarmy.nic.in"
+    }
+    return host in trusted_exact or any(host.endswith(suffix) for suffix in trusted_suffixes)
 
 
 def article_to_job(lead):
@@ -63,11 +77,13 @@ def article_to_job(lead):
     labels = lead.get("detected_link_labels", [])
     labelled = [(str(x.get("label") or "").lower(), clean_url(x.get("url"))) for x in labels]
     labelled = [(label, url) for label, url in labelled if url]
-    notification = next((url for label, url in labelled if any(k in label for k in ("notification", "advertisement", "download", "pdf"))), None)
-    application = next((url for label, url in labelled if any(k in label for k in ("apply", "application form", "online application"))), None)
-    official_site = next((url for label, url in labelled if "official website" in label or "career page" in label), None)
-    notification = notification or (external[0] if external else None) or official_site
-    application = application or official_site or notification
+    notification = next((url for label, url in labelled if any(k in label for k in ("notification", "advertisement", "download", "pdf")) and is_authority_url(url)), None)
+    application = next((url for label, url in labelled if any(k in label for k in ("apply", "application form", "online application")) and is_authority_url(url)), None)
+    official_site = next((url for label, url in labelled if ("official website" in label or "career page" in label) and is_authority_url(url)), None)
+    application = application or official_site
+    notification = notification or official_site
+    # Never send applicants to the discovery article or an arbitrary third-party link.
+    # If no official recruiting-authority destination is identifiable, do not import.
     if not notification or not application:
         return None
 
@@ -101,7 +117,7 @@ def article_to_job(lead):
         "post_title": title,
         "region": region,
         "category": category,
-        "source_id": "tamilanguide",
+        "source_id": "recruitment-discovery",
         "source_type": "discovery_aggregator",
         "official_notification_url": notification,
         "application_url": application,
@@ -113,11 +129,11 @@ def article_to_job(lead):
         "qualification_level": "not_specified",
         "location": location or ("Tamil Nadu" if region == "IN-TN" else "All India"),
         "status": "detected",
-        "discovery_source": "tamilanguide",
-        "discovery_url": lead.get("discovery_url"),
+        "discovery_source": "external_recruitment_discovery",
+        "discovery_url": None,
         "last_checked_at": lead.get("last_seen_at") or datetime.now().astimezone().isoformat(),
         "summary_en": f"{title}. Check the original recruitment notification and application link.",
-        "data_note": "Discovered from Tamilanguide. EXAM PULSE does not authenticate this listing; verify vacancies, eligibility, dates and links directly with the recruiting authority."
+        "data_note": "EXAM PULSE does not authenticate this listing; verify vacancies, eligibility, dates and application details directly with the recruiting authority."
     }
 
 
@@ -156,7 +172,7 @@ def main():
     jobs_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     queue["generated_at"] = datetime.now().astimezone().isoformat()
     queue_path.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Tamilanguide importer: {imported} date-complete vacancy record(s) added/refreshed; {skipped} lead(s) skipped because a deadline or external application/notification link was unavailable.")
+    print(f"External recruitment discovery importer: {imported} date-complete vacancy record(s) added/refreshed; {skipped} lead(s) skipped because a deadline or official authority link was unavailable.")
 
 
 if __name__ == "__main__":
