@@ -135,7 +135,7 @@ class SourceRegistryCoverageTests(unittest.TestCase):
                 self.assertTrue(source["enabled"])
                 self.assertEqual(source["source_type"], "official_portal")
                 self.assertTrue(source["domain_allowlist"])
-                self.assertEqual(source["verification_mode"], "manual_review_required")
+                self.assertEqual(source["verification_mode"], "automatic_publication")
 
 
 if __name__ == "__main__":
