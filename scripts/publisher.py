@@ -59,7 +59,8 @@ def main():
     }
     for s in json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8")).get("discovery_sources", []):
         if s.get("enabled"):
-            by_id[s["id"]] = {**s, "source_type": "discovery_aggregator", "domain_allowlist": ["tamilanguide.in"]}
+            host = (urlparse(s.get("url", "")).hostname or "").lower()
+            by_id[s["id"]] = {**s, "source_type": "discovery_aggregator", "domain_allowlist": [host] if host else []}
 
     candidates = [
         job for job in payload.get("jobs", [])
