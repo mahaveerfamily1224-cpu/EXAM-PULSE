@@ -11,7 +11,7 @@
       "domain_allowlist": [
         "aai.aero"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "aavin",
@@ -23,7 +23,7 @@
       "domain_allowlist": [
         "aavin.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "aiims",
@@ -35,7 +35,7 @@
       "domain_allowlist": [
         "aiimsexams.ac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "aiims-madurai",
@@ -47,7 +47,7 @@
       "domain_allowlist": [
         "aiimsmadurai.edu.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "airforce-careers",
@@ -59,7 +59,7 @@
       "domain_allowlist": [
         "careerairforce.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "andaman-nicobar-erecruitment",
@@ -71,7 +71,7 @@
       "domain_allowlist": [
         "erecruitment.andamannicobar.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "andaman-nicobar-vacancies",
@@ -83,7 +83,7 @@
       "domain_allowlist": [
         "andamannicobar.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ap-psc",
@@ -95,7 +95,7 @@
       "domain_allowlist": [
         "psc.ap.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "appsc",
@@ -107,7 +107,7 @@
       "domain_allowlist": [
         "appsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "apsc",
@@ -119,7 +119,7 @@
       "domain_allowlist": [
         "apsc.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "army",
@@ -131,7 +131,7 @@
       "domain_allowlist": [
         "joinindianarmy.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "asrb",
@@ -143,7 +143,7 @@
       "domain_allowlist": [
         "asrb.org.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "assam-rifles",
@@ -155,7 +155,7 @@
       "domain_allowlist": [
         "assamrifles.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "barc",
@@ -167,7 +167,7 @@
       "domain_allowlist": [
         "recruit.barc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "bel",
@@ -179,7 +179,7 @@
       "domain_allowlist": [
         "bel-india.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "bhel",
@@ -191,7 +191,7 @@
       "domain_allowlist": [
         "careers.bhel.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "bihar-police",
@@ -203,7 +203,7 @@
       "domain_allowlist": [
         "csbc.bihar.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "bpsc",
@@ -215,7 +215,7 @@
       "domain_allowlist": [
         "bpsc.bihar.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "bsf",
@@ -227,7 +227,7 @@
       "domain_allowlist": [
         "rectt.bsf.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cabinet-secretariat-vacancies",
@@ -239,7 +239,7 @@
       "domain_allowlist": [
         "cabsec.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cag-recruitment",
@@ -251,7 +251,7 @@
       "domain_allowlist": [
         "cag.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cdfd-recruitment",
@@ -263,7 +263,7 @@
       "domain_allowlist": [
         "recruitment.cdfd.org.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "census-vacancies",
@@ -275,7 +275,7 @@
       "domain_allowlist": [
         "censusindia.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cg-vyapam",
@@ -287,7 +287,7 @@
       "domain_allowlist": [
         "vyapam.cgstate.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cgpsc",
@@ -299,7 +299,7 @@
       "domain_allowlist": [
         "psc.cg.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "chandigarh-public-notices-vacancies",
@@ -311,7 +311,7 @@
       "domain_allowlist": [
         "chandigarh.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "chandigarh-recruitment",
@@ -323,7 +323,7 @@
       "domain_allowlist": [
         "chandigarh.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cisf",
@@ -335,7 +335,7 @@
       "domain_allowlist": [
         "cisfrectt.cisf.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "coastguard",
@@ -347,7 +347,7 @@
       "domain_allowlist": [
         "joinindiancoastguard.cdac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "crpf",
@@ -359,7 +359,7 @@
       "domain_allowlist": [
         "rect.crpf.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "csir",
@@ -371,7 +371,7 @@
       "domain_allowlist": [
         "csir.res.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "csir-igib-permanent",
@@ -383,7 +383,7 @@
       "domain_allowlist": [
         "igib.res.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "csir-nml-permanent",
@@ -395,7 +395,7 @@
       "domain_allowlist": [
         "nml.res.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "csir-nml-project",
@@ -407,7 +407,7 @@
       "domain_allowlist": [
         "nml.res.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "cutn-careers",
@@ -419,7 +419,7 @@
       "domain_allowlist": [
         "cutn.ac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dae-vacancies",
@@ -431,7 +431,7 @@
       "domain_allowlist": [
         "dae.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dahd-recruitment",
@@ -443,7 +443,7 @@
       "domain_allowlist": [
         "dahd.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dghs",
@@ -455,7 +455,7 @@
       "domain_allowlist": [
         "dghs.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dgma-vacancies",
@@ -467,7 +467,7 @@
       "domain_allowlist": [
         "dgma.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dhr-vacancies",
@@ -479,7 +479,7 @@
       "domain_allowlist": [
         "dhr.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dnh-ddd-recruitments",
@@ -491,7 +491,7 @@
       "domain_allowlist": [
         "ddd.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dnh-district-vacancies",
@@ -503,7 +503,7 @@
       "domain_allowlist": [
         "dnh.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dopt-vacancies",
@@ -515,7 +515,7 @@
       "domain_allowlist": [
         "dopt.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dot-vacancies",
@@ -527,7 +527,7 @@
       "domain_allowlist": [
         "dot.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "drdo",
@@ -539,7 +539,7 @@
       "domain_allowlist": [
         "drdo.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dsssb",
@@ -551,7 +551,7 @@
       "domain_allowlist": [
         "dsssb.delhi.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "dst-vacancies",
@@ -563,7 +563,7 @@
       "domain_allowlist": [
         "dst.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "employment-news",
@@ -575,7 +575,7 @@
       "domain_allowlist": [
         "employmentnews.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "emrs",
@@ -587,7 +587,7 @@
       "domain_allowlist": [
         "nests.tribal.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "epfo",
@@ -599,7 +599,7 @@
       "domain_allowlist": [
         "epfindia.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "esic",
@@ -611,7 +611,7 @@
       "domain_allowlist": [
         "esic.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "fci",
@@ -623,7 +623,7 @@
       "domain_allowlist": [
         "fci.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "fssai",
@@ -635,7 +635,7 @@
       "domain_allowlist": [
         "fssai.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "gcc-recruitment",
@@ -647,7 +647,7 @@
       "domain_allowlist": [
         "chennaicorporation.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "gpsc-goa",
@@ -659,7 +659,7 @@
       "domain_allowlist": [
         "gpsc.goa.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "gpsc-gujarat",
@@ -671,7 +671,7 @@
       "domain_allowlist": [
         "gpsc.gujarat.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "gsssb",
@@ -683,7 +683,7 @@
       "domain_allowlist": [
         "gsssb.gujarat.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "hal",
@@ -695,7 +695,7 @@
       "domain_allowlist": [
         "hal-india.co.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "hppsc",
@@ -707,7 +707,7 @@
       "domain_allowlist": [
         "hppsc.hp.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "hpsc",
@@ -719,7 +719,7 @@
       "domain_allowlist": [
         "hpsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "hssc",
@@ -731,7 +731,7 @@
       "domain_allowlist": [
         "hssc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ibps",
@@ -743,7 +743,7 @@
       "domain_allowlist": [
         "ibps.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "icar-careers",
@@ -755,7 +755,7 @@
       "domain_allowlist": [
         "icar.org.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "iit-madras-icsr",
@@ -767,7 +767,7 @@
       "domain_allowlist": [
         "icandsr.iitm.ac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "iit-madras-staff",
@@ -779,7 +779,7 @@
       "domain_allowlist": [
         "recruit.iitm.ac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "indiapost",
@@ -791,7 +791,7 @@
       "domain_allowlist": [
         "indiapostgdsonline.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "iocl",
@@ -803,7 +803,7 @@
       "domain_allowlist": [
         "iocl.com"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "irdai",
@@ -815,7 +815,7 @@
       "domain_allowlist": [
         "irdai.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "isro",
@@ -827,7 +827,7 @@
       "domain_allowlist": [
         "isro.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "itbp",
@@ -839,7 +839,7 @@
       "domain_allowlist": [
         "recruitment.itbpolice.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "itpo-careers",
@@ -851,7 +851,7 @@
       "domain_allowlist": [
         "itpo.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "jipmer",
@@ -863,7 +863,7 @@
       "domain_allowlist": [
         "jipmer.edu.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "jkpsc",
@@ -875,7 +875,7 @@
       "domain_allowlist": [
         "jkpsc.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "jkssb",
@@ -887,7 +887,7 @@
       "domain_allowlist": [
         "jkssb.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "jpsc",
@@ -899,7 +899,7 @@
       "domain_allowlist": [
         "jpsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "jssc",
@@ -911,7 +911,7 @@
       "domain_allowlist": [
         "jssc.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "kerala-psc",
@@ -923,7 +923,7 @@
       "domain_allowlist": [
         "keralapsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "kpsc",
@@ -935,7 +935,7 @@
       "domain_allowlist": [
         "kpsc.kar.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ksp-recruitment",
@@ -947,7 +947,7 @@
       "domain_allowlist": [
         "ksp-recruitment.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "kvs",
@@ -959,7 +959,7 @@
       "domain_allowlist": [
         "kvsangathan.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ladakh-administration",
@@ -971,7 +971,7 @@
       "domain_allowlist": [
         "ladakh.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "lakshadweep-recruitment",
@@ -983,7 +983,7 @@
       "domain_allowlist": [
         "lakshadweep.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "lic",
@@ -995,7 +995,7 @@
       "domain_allowlist": [
         "licindia.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "madras-hc",
@@ -1007,7 +1007,7 @@
       "domain_allowlist": [
         "mhc.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "manit",
@@ -1019,7 +1019,7 @@
       "domain_allowlist": [
         "manit.ac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mayiladuthurai-district-recruitment",
@@ -1031,7 +1031,7 @@
       "domain_allowlist": [
         "mayiladuthurai.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "meity-vacancies",
@@ -1043,7 +1043,7 @@
       "domain_allowlist": [
         "meity.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mha-vacancies",
@@ -1055,7 +1055,7 @@
       "domain_allowlist": [
         "mha.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "moes-recruitment",
@@ -1067,7 +1067,7 @@
       "domain_allowlist": [
         "moes.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mohfw-vacancies",
@@ -1079,7 +1079,7 @@
       "domain_allowlist": [
         "mohfw.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mpesb",
@@ -1091,7 +1091,7 @@
       "domain_allowlist": [
         "esb.mp.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mppsc",
@@ -1103,7 +1103,7 @@
       "domain_allowlist": [
         "mppsc.mp.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mpsc-maharashtra",
@@ -1115,7 +1115,7 @@
       "domain_allowlist": [
         "mpsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mpsc-manipur",
@@ -1127,7 +1127,7 @@
       "domain_allowlist": [
         "mpscmanipur.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mpsc-meghalaya",
@@ -1139,7 +1139,7 @@
       "domain_allowlist": [
         "mpsc.meghalaya.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mpsc-mizoram",
@@ -1151,7 +1151,7 @@
       "domain_allowlist": [
         "mpsc.mizoram.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "mrb",
@@ -1163,7 +1163,7 @@
       "domain_allowlist": [
         "mrb.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nabard",
@@ -1175,7 +1175,7 @@
       "domain_allowlist": [
         "nabard.org"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "naco-jobs",
@@ -1187,7 +1187,7 @@
       "domain_allowlist": [
         "naco.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "navy",
@@ -1199,7 +1199,7 @@
       "domain_allowlist": [
         "joinindiannavy.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ncs",
@@ -1211,7 +1211,7 @@
       "domain_allowlist": [
         "ncs.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ncs-gov-jobs-directory",
@@ -1223,7 +1223,7 @@
       "domain_allowlist": [
         "ncs.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nhm-india",
@@ -1235,7 +1235,7 @@
       "domain_allowlist": [
         "nhm.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nia",
@@ -1247,7 +1247,7 @@
       "domain_allowlist": [
         "nia.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "niacl",
@@ -1259,7 +1259,7 @@
       "domain_allowlist": [
         "newindia.co.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nielit",
@@ -1271,7 +1271,7 @@
       "domain_allowlist": [
         "nielit.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nilgiris-district-recruitment",
@@ -1283,7 +1283,7 @@
       "domain_allowlist": [
         "nilgiris.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "niti-careers",
@@ -1295,7 +1295,7 @@
       "domain_allowlist": [
         "niti.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nlc-india",
@@ -1307,7 +1307,7 @@
       "domain_allowlist": [
         "nlcindia.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "npcil",
@@ -1319,7 +1319,7 @@
       "domain_allowlist": [
         "npcilcareers.co.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "npsc",
@@ -1331,7 +1331,7 @@
       "domain_allowlist": [
         "npsc.nagaland.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nta",
@@ -1343,7 +1343,7 @@
       "domain_allowlist": [
         "nta.ac.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ntpc",
@@ -1355,7 +1355,7 @@
       "domain_allowlist": [
         "careers.ntpc.co.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "nvs",
@@ -1367,7 +1367,7 @@
       "domain_allowlist": [
         "navodaya.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "odisha-police",
@@ -1379,7 +1379,7 @@
       "domain_allowlist": [
         "odishapolice.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ongc",
@@ -1391,7 +1391,7 @@
       "domain_allowlist": [
         "ongcindia.com"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "opsc",
@@ -1403,7 +1403,7 @@
       "domain_allowlist": [
         "opsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "pfrda",
@@ -1415,7 +1415,7 @@
       "domain_allowlist": [
         "pfrda.org.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "powergrid",
@@ -1427,7 +1427,7 @@
       "domain_allowlist": [
         "powergrid.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ppsc",
@@ -1439,7 +1439,7 @@
       "domain_allowlist": [
         "ppsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "puducherry-recruitment",
@@ -1451,7 +1451,7 @@
       "domain_allowlist": [
         "py.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ranipet-district-recruitment",
@@ -1463,7 +1463,7 @@
       "domain_allowlist": [
         "ranipet.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "rbi-opportunities",
@@ -1475,7 +1475,7 @@
       "domain_allowlist": [
         "rbi.org.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "rpsc",
@@ -1487,7 +1487,7 @@
       "domain_allowlist": [
         "rpsc.rajasthan.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "rrb-central",
@@ -1499,7 +1499,7 @@
       "domain_allowlist": [
         "rrbcdg.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "rrb-chennai",
@@ -1511,7 +1511,7 @@
       "domain_allowlist": [
         "rrbchennai.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "rsmssb",
@@ -1523,7 +1523,7 @@
       "domain_allowlist": [
         "rssb.rajasthan.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "salem-district-recruitment",
@@ -1535,7 +1535,7 @@
       "domain_allowlist": [
         "salem.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "sbi-careers",
@@ -1547,7 +1547,7 @@
       "domain_allowlist": [
         "sbi.bank.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "sci",
@@ -1559,7 +1559,7 @@
       "domain_allowlist": [
         "sci.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "sebi",
@@ -1571,7 +1571,7 @@
       "domain_allowlist": [
         "sebi.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "sidbi",
@@ -1583,7 +1583,7 @@
       "domain_allowlist": [
         "sidbi.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "slprb-assam",
@@ -1595,7 +1595,7 @@
       "domain_allowlist": [
         "slprbassam.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "spsc",
@@ -1607,7 +1607,7 @@
       "domain_allowlist": [
         "spsc.sikkim.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ssb-recruitment",
@@ -1619,7 +1619,7 @@
       "domain_allowlist": [
         "ssb.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ssc",
@@ -1631,7 +1631,7 @@
       "domain_allowlist": [
         "ssc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ssc-notice-board",
@@ -1643,7 +1643,7 @@
       "domain_allowlist": [
         "ssc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "sssb-punjab",
@@ -1655,7 +1655,7 @@
       "domain_allowlist": [
         "sssb.punjab.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "survey-of-india-vacancies",
@@ -1667,7 +1667,7 @@
       "domain_allowlist": [
         "surveyofindia.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tangedco",
@@ -1679,7 +1679,7 @@
       "domain_allowlist": [
         "tangedco.org"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tgprb",
@@ -1691,7 +1691,7 @@
       "domain_allowlist": [
         "tgprb.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tgpsc",
@@ -1703,7 +1703,7 @@
       "domain_allowlist": [
         "tgpsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-ariyalur-district-recruitment",
@@ -1715,7 +1715,7 @@
       "domain_allowlist": [
         "ariyalur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-career-services-live",
@@ -1727,7 +1727,7 @@
       "domain_allowlist": [
         "tamilnaducareerservices.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-careers",
@@ -1739,7 +1739,7 @@
       "domain_allowlist": [
         "tamilnaducareerservices.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-chengalpattu-district-recruitment",
@@ -1751,7 +1751,7 @@
       "domain_allowlist": [
         "chengalpattu.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-chennai-district-recruitment",
@@ -1763,7 +1763,7 @@
       "domain_allowlist": [
         "chennai.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-coimbatore-district-recruitment",
@@ -1775,7 +1775,7 @@
       "domain_allowlist": [
         "coimbatore.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-coop",
@@ -1787,7 +1787,7 @@
       "domain_allowlist": [
         "tncoopsrb.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-cuddalore-district-recruitment",
@@ -1799,7 +1799,7 @@
       "domain_allowlist": [
         "cuddalore.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-dharmapuri-district-recruitment",
@@ -1811,7 +1811,7 @@
       "domain_allowlist": [
         "dharmapuri.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-dindigul-district-recruitment",
@@ -1823,7 +1823,7 @@
       "domain_allowlist": [
         "dindigul.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-district-jobs",
@@ -1835,7 +1835,7 @@
       "domain_allowlist": [
         "tiruvannamalai.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-employment-training",
@@ -1847,7 +1847,7 @@
       "domain_allowlist": [
         "employmentexchange.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-erode-district-recruitment",
@@ -1859,7 +1859,7 @@
       "domain_allowlist": [
         "erode.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-forest",
@@ -1871,7 +1871,7 @@
       "domain_allowlist": [
         "forests.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-government-portal",
@@ -1883,7 +1883,7 @@
       "domain_allowlist": [
         "tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-health",
@@ -1895,7 +1895,7 @@
       "domain_allowlist": [
         "tnhealth.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-hrce",
@@ -1907,7 +1907,7 @@
       "domain_allowlist": [
         "hrce.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-kallakurichi-district-recruitment",
@@ -1919,7 +1919,7 @@
       "domain_allowlist": [
         "kallakurichi.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-kancheepuram-district-recruitment",
@@ -1931,7 +1931,7 @@
       "domain_allowlist": [
         "kancheepuram.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-kanniyakumari-district-recruitment",
@@ -1943,7 +1943,7 @@
       "domain_allowlist": [
         "kanniyakumari.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-karur-district-recruitment",
@@ -1955,7 +1955,7 @@
       "domain_allowlist": [
         "karur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-krishnagiri-district-recruitment",
@@ -1967,7 +1967,7 @@
       "domain_allowlist": [
         "krishnagiri.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-madurai-district-recruitment",
@@ -1979,7 +1979,7 @@
       "domain_allowlist": [
         "madurai.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-nagapattinam-district-recruitment",
@@ -1991,7 +1991,7 @@
       "domain_allowlist": [
         "nagapattinam.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-namakkal-district-recruitment",
@@ -2003,7 +2003,7 @@
       "domain_allowlist": [
         "namakkal.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-nhm",
@@ -2015,7 +2015,7 @@
       "domain_allowlist": [
         "nhm.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-nhm-careers",
@@ -2027,7 +2027,7 @@
       "domain_allowlist": [
         "nhm.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-perambalur-district-recruitment",
@@ -2039,7 +2039,7 @@
       "domain_allowlist": [
         "perambalur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-pudukkottai-district-recruitment",
@@ -2051,7 +2051,7 @@
       "domain_allowlist": [
         "pudukkottai.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-ramanathapuram-district-recruitment",
@@ -2063,7 +2063,7 @@
       "domain_allowlist": [
         "ramanathapuram.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-sivaganga-district-recruitment",
@@ -2075,7 +2075,7 @@
       "domain_allowlist": [
         "sivaganga.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tenkasi-district-recruitment",
@@ -2087,7 +2087,7 @@
       "domain_allowlist": [
         "tenkasi.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-thanjavur-district-recruitment",
@@ -2099,7 +2099,7 @@
       "domain_allowlist": [
         "thanjavur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-theni-district-recruitment",
@@ -2111,7 +2111,7 @@
       "domain_allowlist": [
         "theni.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-thoothukudi-district-recruitment",
@@ -2123,7 +2123,7 @@
       "domain_allowlist": [
         "thoothukudi.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tiruchirappalli-district-recruitment",
@@ -2135,7 +2135,7 @@
       "domain_allowlist": [
         "tiruchirappalli.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tirunelveli-district-recruitment",
@@ -2147,7 +2147,7 @@
       "domain_allowlist": [
         "tirunelveli.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tirupathur-district-recruitment",
@@ -2159,7 +2159,7 @@
       "domain_allowlist": [
         "tirupathur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tiruppur-district-recruitment",
@@ -2171,7 +2171,7 @@
       "domain_allowlist": [
         "tiruppur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tiruvallur-district-recruitment",
@@ -2183,7 +2183,7 @@
       "domain_allowlist": [
         "tiruvallur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-tiruvarur-district-recruitment",
@@ -2195,7 +2195,7 @@
       "domain_allowlist": [
         "tiruvarur.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-vellore-district-recruitment",
@@ -2207,7 +2207,7 @@
       "domain_allowlist": [
         "vellore.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-viluppuram-district-recruitment",
@@ -2219,7 +2219,7 @@
       "domain_allowlist": [
         "viluppuram.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tn-virudhunagar-district-recruitment",
@@ -2231,7 +2231,7 @@
       "domain_allowlist": [
         "virudhunagar.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tnpsc",
@@ -2243,7 +2243,7 @@
       "domain_allowlist": [
         "tnpsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tnpsc-press-releases",
@@ -2255,7 +2255,7 @@
       "domain_allowlist": [
         "tnpsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tnrd",
@@ -2267,7 +2267,7 @@
       "domain_allowlist": [
         "tnrd.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tnusrb",
@@ -2279,7 +2279,7 @@
       "domain_allowlist": [
         "tnusrb.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "tpsc",
@@ -2291,7 +2291,7 @@
       "domain_allowlist": [
         "tpsc.tripura.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "trb",
@@ -2303,7 +2303,7 @@
       "domain_allowlist": [
         "trb.tn.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ugc",
@@ -2315,7 +2315,7 @@
       "domain_allowlist": [
         "ugc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "uiic",
@@ -2327,7 +2327,7 @@
       "domain_allowlist": [
         "uiic.co.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ukpsc",
@@ -2339,7 +2339,7 @@
       "domain_allowlist": [
         "psc.uk.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "up-police",
@@ -2351,7 +2351,7 @@
       "domain_allowlist": [
         "uppbpb.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "uppsc",
@@ -2363,7 +2363,7 @@
       "domain_allowlist": [
         "uppsc.up.nic.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "upsc",
@@ -2375,7 +2375,7 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "upsc-active-examinations",
@@ -2387,7 +2387,7 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "upsc-advertisements",
@@ -2399,7 +2399,7 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "wb-police",
@@ -2411,7 +2411,7 @@
       "domain_allowlist": [
         "prb.wb.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "wbpsc",
@@ -2423,7 +2423,7 @@
       "domain_allowlist": [
         "psc.wb.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "indiapost-vacancies",
@@ -2435,7 +2435,7 @@
       "domain_allowlist": [
         "indiapost.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "upsc-exam-notifications",
@@ -2447,7 +2447,7 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "iocl-apprenticeships",
@@ -2459,7 +2459,7 @@
       "domain_allowlist": [
         "iocl.com"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ibps-recruitment",
@@ -2471,7 +2471,7 @@
       "domain_allowlist": [
         "ibps.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     },
     {
       "id": "ibps-rbi-officers-2026",
@@ -2483,7 +2483,7 @@
       "domain_allowlist": [
         "ibps.in"
       ],
-      "verification_mode": "manual_review_required"
+      "verification_mode": "automatic_publication"
     }
   ],
   "discovery_sources": [
