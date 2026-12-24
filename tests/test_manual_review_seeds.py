@@ -9,14 +9,14 @@ spec.loader.exec_module(module)
 merge_seed_leads = module.merge_seed_leads
 
 
-class ManualReviewSeedTests(unittest.TestCase):
-    def test_seed_leads_are_added_only_to_review_queue(self):
+class OfficialSourceSeedTests(unittest.TestCase):
+    def test_seed_leads_are_added_to_automatic_discovery_queue(self):
         queue, added, refreshed = merge_seed_leads({"leads": []}, [
-            {"id": "a", "status": "needs_review", "title": "Official notice"}
+            {"id": "a", "status": "detected", "title": "Official notice"}
         ])
         self.assertEqual(added, 1)
         self.assertEqual(refreshed, 0)
-        self.assertEqual(queue["leads"][0]["status"], "needs_review")
+        self.assertEqual(queue["leads"][0]["status"], "detected")
 
     def test_seed_merge_is_idempotent(self):
         seed = {"id": "a", "status": "needs_review", "title": "Official notice"}
@@ -27,7 +27,7 @@ class ManualReviewSeedTests(unittest.TestCase):
         self.assertEqual(refreshed, 1)
         self.assertEqual(len(queue["leads"]), 1)
 
-    def test_seed_never_overwrites_reviewed_decision(self):
+    def test_seed_never_overwrites_terminal_decision(self):
         prior = {"id": "a", "status": "rejected", "reviewer_notes": "Expired notice"}
         queue, added, refreshed = merge_seed_leads({"leads": [prior]}, [
             {"id": "a", "status": "needs_review", "title": "Official notice"}
