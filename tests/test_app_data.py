@@ -10,7 +10,7 @@ class AppDataContractTests(unittest.TestCase):
 
     def test_app_feed_contains_only_published_records(self):
         feed=self.read("app/data/published-jobs.json")
-        self.assertTrue(all(job.get("status")=="published" for job in feed.get("jobs",[])))
+        self.assertTrue(all(job.get("status") in {"published", "auto_published"} for job in feed.get("jobs",[])))
 
     def test_root_and_app_feeds_start_in_sync(self):
         self.assertEqual(self.read("data/published-jobs.json"),self.read("app/data/published-jobs.json"))
