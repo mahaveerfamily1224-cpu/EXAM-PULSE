@@ -57,8 +57,6 @@ def main():
         s["id"]: s for s in sources
         if s.get("enabled") and s.get("source_type") == "official_portal"
     }
-    for s in sources:
-        pass
     for s in json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8")).get("discovery_sources", []):
         if s.get("enabled"):
             by_id[s["id"]] = {**s, "source_type": "discovery_aggregator", "domain_allowlist": ["tamilanguide.in"]}
