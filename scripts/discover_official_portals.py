@@ -1,4 +1,4 @@
-"""Discover notice links directly from configured official recruitment portals; never publish."""
+"""Discover notice links directly from configured official recruitment portals; collect candidate notices for automatic publication."""
 import hashlib, json, re, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -46,7 +46,7 @@ def extract_candidates(source,page_html,checked_at):
         out[digest]={"id":"official-"+digest,"title":label[:240],"discovery_source":"official_portal_monitor",
           "source_id":source["id"],"discovery_url":base,
           "detected_official_links":[{"url":url,"source_id":source["id"],"source_name":source.get("name",source["id"])}],
-          "status":"needs_review","verification_note":"Official portal link only. Manually confirm the latest signed notice, vacancy count, post details, eligibility, dates and apply URL.",
+          "status":"detected","verification_note":"Discovered on a configured official portal. EXAM PULSE does not manually authenticate this listing; follow the official notice link for dates, eligibility and application instructions.",
           "last_seen_at":checked_at}
     return list(out.values())
 
@@ -109,5 +109,5 @@ def main():
       "official_portal_scan":{"sources_scanned":scanned,"sources_configured":len(sources),"new_leads":added,"errors":errors},
       "leads":sorted(existing.values(),key=lambda x:(x.get("last_seen_at") or "",x["id"]),reverse=True)})
     path.write_text(json.dumps(q,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(f"Scanned {scanned}/{len(sources)} official portals; {added} new review leads. Nothing auto-published.")
+    print(f"Scanned {scanned}/{len(sources)} official portals; {added} new notice candidates queued for automatic processing.")
 if __name__=="__main__": main()
