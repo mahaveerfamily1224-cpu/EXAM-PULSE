@@ -46,11 +46,11 @@ def article_to_job(lead):
     if not text or not title:
         return None
 
-    start_raw = first([r"Application Start Date\\s*:\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})",
-                       r"Opening Date of online application portal\\s*:\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})"], text)
-    end_raw = first([r"Application Last Date\\s*:\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})",
-                     r"Closing Date of online application portal\\s*:\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})",
-                     r"Last Date(?: to Apply)?\\s*:\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})"], text)
+    start_raw = first([r"Application Start Date\s*:\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
+                       r"Opening Date of online application portal\s*:\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})"], text)
+    end_raw = first([r"Application Last Date\s*:\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
+                     r"Closing Date of online application portal\s*:\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
+                     r"Last Date(?: to Apply)?\s*:\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})"], text)
     start, end = iso_date(start_raw), iso_date(end_raw)
     if not end:
         return None
@@ -71,18 +71,18 @@ def article_to_job(lead):
     if not notification or not application:
         return None
 
-    org = first([r"Organization Name\\s*:\\s*(.{3,180}?)(?=\\s+(?:Job Category|Employment Type|Notification No|Total No|Place of Posting)\\s*:)",
-                 r"Organization\\s*:\\s*(.{3,140}?)(?=\\s+(?:Job Category|Total No)\\s*:)"], text) or title.split(" Recruitment")[0]
+    org = first([r"Organization Name\s*:\s*(.{3,180}?)(?=\s+(?:Job Category|Employment Type|Notification No|Total No|Place of Posting)\s*:)",
+                 r"Organization\s*:\s*(.{3,140}?)(?=\s+(?:Job Category|Total No)\s*:)"], text) or title.split(" Recruitment")[0]
     vacancies = lead.get("vacancies_hint")
     if vacancies is None:
-        raw_vacancies = first([r"Total No\\.?(?: of)? Vacancies\\s*:\\s*([\\d,]+)",
-                               r"(\\d[\\d,]*)\\s+(?:vacancies|posts)"], text)
+        raw_vacancies = first([r"Total No\.?(?: of)? Vacancies\s*:\s*([\d,]+)",
+                               r"(\d[\d,]*)\s+(?:vacancies|posts)"], text)
         try:
             vacancies = int(raw_vacancies.replace(",", "")) if raw_vacancies else None
         except ValueError:
             vacancies = None
 
-    location = first([r"Place of Posting\\s*:\\s*(.{2,100}?)(?=\\s+(?:Application Start Date|Application Last Date|Apply Mode|Official Website)\\s*:)"], text)
+    location = first([r"Place of Posting\s*:\s*(.{2,100}?)(?=\s+(?:Application Start Date|Application Last Date|Apply Mode|Official Website)\s*:)"], text)
     category_text = (title + " " + org + " " + text[:1200]).lower()
     if any(x in category_text for x in ("tamil nadu", "tnpsc", "tnrd", "district", "chennai", "chengalpattu", "dhs")):
         category, region = "tn-govt", "IN-TN"
@@ -91,7 +91,7 @@ def article_to_job(lead):
     else:
         category, region = "central", "IN"
     qualification = lead.get("qualification_hint") or first([
-        r"Educational Qualification\\s*:\\s*(.{8,260}?)(?=\\s+(?:Age Limit|Age Criteria|Pay Scale|Method of Selection)\\s*:)"
+        r"Educational Qualification\s*:\s*(.{8,260}?)(?=\s+(?:Age Limit|Age Criteria|Pay Scale|Method of Selection)\s*:)"
     ], text)
     slug = re.sub(r"[^a-z0-9-]+", "-", str(lead.get("id") or title).lower()).strip("-")
     job_id = "tg-" + (slug[:68] or hashlib.sha256(title.encode()).hexdigest()[:16])
@@ -151,9 +151,9 @@ def main():
     jobs, imported, skipped = merge_jobs(payload.get("jobs", []), queue.get("leads", []))
     payload["jobs"] = jobs
     payload["generated_at"] = datetime.now().astimezone().isoformat()
-    jobs_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    jobs_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     queue["generated_at"] = datetime.now().astimezone().isoformat()
-    queue_path.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    queue_path.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Tamilanguide importer: {imported} date-complete vacancy record(s) added/refreshed; {skipped} lead(s) skipped because a deadline or external application/notification link was unavailable.")
 
 
