@@ -16,4 +16,16 @@ class Tests(unittest.TestCase):
   self.assertEqual(m.extract_candidates(self.source,html,"now"),[])
  def test_unrelated_links_ignored(self):
   self.assertEqual(m.extract_candidates(self.source,'<a href="/contact">Contact Us</a>',"now"),[])
+ def test_extracts_deadline_from_official_notice_text(self):
+  start,end=m.date_from_document("Online application starts 01 December 2026. Last date to apply: 31 December 2026.")
+  self.assertEqual(start,"2026-12-01"); self.assertEqual(end,"2026-12-31")
+ def test_detail_lead_requires_official_apply_and_notice_links(self):
+  text="Recruitment of Junior Assistant. Last date to apply 31/12/2026."
+  links=[("Official Notification PDF","https://www.tnpsc.gov.in/notice.pdf"),("Apply Online","https://www.tnpsc.gov.in/apply")]
+  lead=m.detail_lead(self.source,"https://www.tnpsc.gov.in/notice.pdf",text,links,"now")
+  self.assertIsNotNone(lead); self.assertEqual(lead["observed_application_end"],"2026-12-31")
+ def test_detail_lead_rejects_missing_application_link(self):
+  text="Recruitment of Junior Assistant. Last date to apply 31/12/2026."
+  lead=m.detail_lead(self.source,"https://www.tnpsc.gov.in/notice.pdf",text,[("Official Notification PDF","https://www.tnpsc.gov.in/notice.pdf")],"now")
+  self.assertIsNone(lead)
 if __name__=="__main__": unittest.main()
