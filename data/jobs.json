@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T16:03:45.965806+05:30",
-  "last_source_check_at": "2026-12-28T16:03:45.965806+05:30",
+  "generated_at": "2026-12-28T19:15:43.185899+05:30",
+  "last_source_check_at": "2026-12-28T19:15:43.185899+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -468,7 +468,7 @@
     {
       "id": "official-ibps-recruitment-engagement-to-the-posts-of-internal-ombudsman-and-chief-digital-",
       "organization": "IBPS – Other Ongoing Recruitments",
-      "post_title": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis function mypopup(url,width,height) { width=window.screen.width;",
+      "post_title": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis",
       "region": "IN",
       "category": "banking",
       "source_id": "ibps-recruitment",
@@ -492,7 +492,7 @@
     {
       "id": "official-ibps-recruitment-recruitment-of-operator-chemical-trainee-function-mypopup-url-wi",
       "organization": "IBPS – Other Ongoing Recruitments",
-      "post_title": "Recruitment of Operator (Chemical) Trainee function mypopup(url,width,height) { width=window.screen.width; height=window.screen.height; mywindow = window.open",
+      "post_title": "Recruitment of Operator (Chemical) Trainee",
       "region": "IN",
       "category": "banking",
       "source_id": "ibps-recruitment",
@@ -516,7 +516,7 @@
     {
       "id": "official-ibps-recruitment-recruitment-for-the-post-of-officer-finance-e1-grade-function-my",
       "organization": "IBPS – Other Ongoing Recruitments",
-      "post_title": "Recruitment for the post of Officer (Finance) E1 Grade function mypopup(url,width,height) { width=window.screen.width; height=window.screen.height; mywindow = window.open",
+      "post_title": "Recruitment for the post of Officer (Finance) E1 Grade",
       "region": "IN",
       "category": "banking",
       "source_id": "ibps-recruitment",
@@ -535,30 +535,6 @@
       "last_checked_at": "2026-12-28T10:18:01.960011+00:00",
       "publication_mode": "automatic",
       "summary_en": "Recruitment for the post of Officer (Finance) E1 Grade function mypopup(url,width,height) { width=window.screen.width; height=window.screen.height; mywindow = window.open. Check the official notification and application portal for complete details.",
-      "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
-    },
-    {
-      "id": "official-ibps-engagement-to-the-posts-of-internal-ombudsman-and-chief-digital-",
-      "organization": "Institute of Banking Personnel Selection",
-      "post_title": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis function mypopup(url,width,height) { width=window.screen.width;",
-      "region": "IN",
-      "category": "banking",
-      "source_id": "ibps",
-      "source_type": "official",
-      "official_notification_url": "https://ibpsreg.ibps.in/cabocdonov26/uploads/loadpdf.php?file=k7m5p+fQ15eru83ixM3U2NjcnJt9sc/KYaao1bWrpok=&t=zLjIrOLC1Ni005njxc8=",
-      "application_url": "https://ibpsreg.ibps.in/cabocdonov26/uploads/loadpdf.php?file=k7m5p+fQ15eru83ixM3U2NjcnJt9sc/KYaao1bWrpok=&t=zLjIrOLC1Ni005njxc8=",
-      "application_start": null,
-      "application_end": "2027-01-29",
-      "last_date": "2027-01-29",
-      "vacancies": null,
-      "qualification_summary": "See the official recruitment notification for post-wise educational qualification, age and experience criteria.",
-      "qualification_level": "see official notification",
-      "location": "All India",
-      "selection_process": "As specified in the official notification",
-      "status": "published",
-      "last_checked_at": "2026-12-28T08:15:38.260476+00:00",
-      "publication_mode": "automatic",
-      "summary_en": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis function mypopup(url,width,height) { width=window.screen.width;. Check the official notification and application portal for complete details.",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
     }
   ]
