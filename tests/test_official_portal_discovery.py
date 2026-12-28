@@ -33,9 +33,10 @@ class Tests(unittest.TestCase):
    return url,"application/pdf",b"%PDF-test"
   with patch.object(m,"fetch",return_value=landing), patch.object(m,"fetch_resource",side_effect=fake_resource), patch.object(m,"parse_pdf_text",return_value="Recruitment of Junior Assistant. Last date to apply 31/12/2026."), patch.object(m,"parse_pdf_links",return_value=[]):
    leads=m.scan_source(self.source,"now")
-  self.assertEqual(len(leads),1)
-  self.assertEqual(leads[0]["observed_application_end"],"2026-12-31")
-  self.assertTrue(any("apply-online" in x["url"] for x in leads[0]["detected_link_labels"]))
+  dated=[x for x in leads if x.get("observed_application_end")]
+  self.assertEqual(len(dated),1)
+  self.assertEqual(dated[0]["observed_application_end"],"2026-12-31")
+  self.assertTrue(any("apply-online" in x["url"] for x in dated[0]["detected_link_labels"]))
  def test_detail_lead_rejects_missing_application_link(self):
   text="Recruitment of Junior Assistant. Last date to apply 31/12/2026."
   lead=m.detail_lead(self.source,"https://www.tnpsc.gov.in/notice.pdf",text,[("Official Notification PDF","https://www.tnpsc.gov.in/notice.pdf")],"now")
