@@ -28,10 +28,11 @@ class Parser(HTMLParser):
         if self.row_depth: self.row_text.append(s)
     def handle_endtag(self,tag):
         if tag=="a" and self.current is not None:
-            item={"href":self.current["href"],"text":" ".join(self.current["text"]).strip(),
-                  "row_text":" ".join(self.row_text).strip(),"row_links":list(self.row_links)}
+            item={"href":self.current["href"],"text":" ".join(self.current["text"]).strip()}
             if item["href"]:
-                item["row_links"].append({"href":item["href"],"text":item["text"]})
+                self.row_links.append({"href":item["href"],"text":item["text"]})
+            item["row_text"]=" ".join(self.row_text).strip()
+            item["row_links"]=list(self.row_links)
             self.items.append(item); self.current=None
         if tag=="tr":
             self.row_depth=0; self.row_text=[]; self.row_links=[]
