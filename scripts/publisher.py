@@ -39,7 +39,7 @@ def split_current_jobs(jobs, today=None):
             job["status"] = "upcoming"
             skipped_ids.append(job.get("id", "<unknown>"))
             continue
-        job["status"] = "auto_published"
+        job["status"] = "published"
         job["publication_mode"] = "automatic"
         published.append({**job})
     return published, expired_ids, skipped_ids
