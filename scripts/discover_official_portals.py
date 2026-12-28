@@ -89,7 +89,7 @@ def extract_candidates(source,page_html,checked_at):
         start,end=row_dates(row_text)
         url=url.split("#",1)[0]
         digest=hashlib.sha256((source["id"]+"|"+url).encode()).hexdigest()[:20]
-        out[digest]={"id":"official-"+digest,"title":anchor_text[:240] or row_text[:240],
+        out[digest]={"id":"official-"+digest,"title":row_text[:240] or anchor_text[:240],
           "discovery_source":"official_portal_monitor","source_id":source["id"],"discovery_url":base,
           "row_text":row_text[:1200],"detected_official_links":[{"url":x["url"],"source_id":source["id"],"source_name":source.get("name",source["id"])} for x in links],
           "detected_link_labels":links,"observed_application_start":start,"observed_application_end":end,
