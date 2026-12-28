@@ -23,6 +23,15 @@ class DiscoveryPipelineTests(unittest.TestCase):
   self.assertEqual([x["source_id"] for x in lead["detected_official_links"]],["tnpsc"])
   self.assertNotIn("source_type",lead)
 
+ def test_result_posts_are_classified_from_embedded_categories(self):
+  post={"slug":"score-card","link":"https://tamilanguide.in/score-card/",
+        "title":{"rendered":"SI Main Exam Update"},
+        "content":{"rendered":'<a href="https://tnusrb.tn.gov.in/score.pdf">Score Card</a>'},
+        "_embedded":{"wp:term":[[{"name":"Result"}]]},"date":"2026-12-27"}
+  lead=module.parse_post(post,SOURCES,"2026-12-28T00:00:00+00:00")
+  self.assertEqual(lead["content_kind"],"result")
+  self.assertEqual(lead["categories"],["Result"])
+
  def test_aggregator_post_without_official_link_is_not_publishable(self):
   post={"slug":"no-official-link","link":"https://tamilanguide.in/no-link/",
         "title":{"rendered":"Unverified job alert"},"content":{"rendered":"Apply soon"},"date":None}
