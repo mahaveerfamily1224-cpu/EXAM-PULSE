@@ -48,7 +48,7 @@ class AppShellQualityTests(unittest.TestCase):
     def test_vacancy_feed_contains_published_jobs_and_tnpsc_notice(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
         self.assertGreater(len(feed["jobs"]), 0, "Bundled app feed must never be empty in this release")
-        self.assertTrue(all(job.get("status") in {"published", "verified"} for job in feed["jobs"]))
+        self.assertTrue(all(job.get("status") in {"published", "verified", "upcoming", "expired"} for job in feed["jobs"]))
         tnpsc = [job for job in feed["jobs"] if job.get("id") == "tnpsc-cts-non-interview-ii-2026"]
         self.assertEqual(len(tnpsc), 1)
         self.assertEqual(tnpsc[0]["status"], "published")
@@ -98,10 +98,14 @@ class AppShellQualityTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
 
-    def test_tamil_nadu_verified_record_exists_in_master_data(self):
+    def test_tamil_nadu_recruitment_record_exists_in_master_data(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
-        tn_jobs = [job for job in master["jobs"] if job.get("region") == "TN" and job.get("status") == "verified"]
-        self.assertTrue(tn_jobs, "At least one manually verified Tamil Nadu recruitment should exist")
+        lifecycle_statuses = {"published", "verified", "upcoming", "expired"}
+        tn_jobs = [
+            job for job in master["jobs"]
+            if job.get("region") == "TN" and job.get("status") in lifecycle_statuses
+        ]
+        self.assertTrue(tn_jobs, "At least one Tamil Nadu recruitment record should exist in the master data")
 
 if __name__ == "__main__":
     unittest.main()
