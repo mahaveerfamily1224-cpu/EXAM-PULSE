@@ -33,6 +33,19 @@ class OfficialImporterTests(unittest.TestCase):
         self.assertEqual(len(jobs),1)
         self.assertEqual(jobs[0]["application_url"],"https://tnpscexams.in/apply-online")
         self.assertEqual(jobs[0]["official_notification_url"],"https://www.tnpsc.gov.in/notification.pdf")
+    def test_rejects_pdf_even_when_anchor_says_apply(self):
+        self.assertFalse(m.is_application_destination("https://ibpsreg.ibps.in/x/uploads/loadpdf.php?file=a", "Apply Online"))
+        self.assertFalse(m.is_application_destination("https://ibpsreg.ibps.in/notice.pdf", "Apply"))
+
+    def test_clean_title_removes_popup_javascript(self):
+        title=m.clean_title({"row_text":"Recruitment for the post of Officer (Finance) E1 Grade function mypopup(url,width,height) { window.open(url); }"})
+        self.assertEqual(title,"Recruitment for the post of Officer (Finance) E1 Grade")
+
+    def test_deduplicates_same_official_notice_across_sources(self):
+        rows=[{"id":"a","organization":"IBPS","post_title":"Officer Recruitment","official_notification_url":"https://ibps.in/notice.pdf"},
+              {"id":"b","organization":"IBPS","post_title":"Officer Recruitment","official_notification_url":"https://ibps.in/notice.pdf"}]
+        self.assertEqual(len(m.deduplicate_records(rows)),1)
+
     def test_rejects_application_url_outside_source_allowlist(self):
         leads=[{
             "id":"official-test-2","discovery_source":"official_portal_monitor",
