@@ -28,6 +28,8 @@ class Tests(unittest.TestCase):
  def test_pdf_deadline_uses_sibling_official_apply_link_from_landing_page(self):
   landing='<a href="/notice.pdf">Details</a><a href="/apply-online">Portal</a>'
   def fake_resource(source,url):
+   if url.endswith("apply-online"):
+    return url,"text/html",b"<html></html>"
    return url,"application/pdf",b"%PDF-test"
   with patch.object(m,"fetch",return_value=landing), patch.object(m,"fetch_resource",side_effect=fake_resource), patch.object(m,"parse_pdf_text",return_value="Recruitment of Junior Assistant. Last date to apply 31/12/2026."), patch.object(m,"parse_pdf_links",return_value=[]):
    leads=m.scan_source(self.source,"now")
