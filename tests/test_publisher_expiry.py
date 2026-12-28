@@ -24,7 +24,7 @@ class PublisherExpiryTests(unittest.TestCase):
         jobs = [{"id": "today", "status": "needs_review", "application_end": "2026-12-07"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(len(published), 1)
-        self.assertEqual(published[0]["status"], "auto_published")
+        self.assertEqual(published[0]["status"], "published")
         self.assertEqual(published[0]["publication_mode"], "automatic")
         self.assertEqual(expired, [])
         self.assertEqual(skipped, [])
