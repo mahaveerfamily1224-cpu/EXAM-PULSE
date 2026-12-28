@@ -48,7 +48,7 @@ def allowed(url,domains):
 def parse_date(value):
     from datetime import date
     value=(value or "").strip()
-    for fmt in ("%d-%b-%Y","%d-%B-%Y","%d/%m/%Y","%d-%m-%Y","%d.%m.%Y","%Y-%m-%d","%d/%m/%y"):
+    for fmt in ("%d-%b-%Y","%d-%B-%Y","%d %b %Y","%d %B %Y","%B %d %Y","%b %d %Y","%d/%m/%Y","%d-%m-%Y","%d.%m.%Y","%Y-%m-%d","%d/%m/%y"):
         try: return datetime.strptime(value,fmt).date().isoformat()
         except ValueError: pass
     return None
@@ -208,7 +208,8 @@ def scan_source(source,checked_at):
         try:
             final,ctype,body=fetch_resource(source,target)
             if "pdf" in ctype or final.lower().split("?",1)[0].endswith(".pdf"):
-                pdfs+=1; text_value=parse_pdf_text(body); links=[]
+                pdfs+=1; text_value=parse_pdf_text(body)
+                links=[(x.get("text",""),urljoin(base,x.get("href") or "")) for x in parser.items if x.get("href")]
             elif "html" in ctype or "text" in ctype or not ctype:
                 detail_pages+=1
                 html=body.decode("utf-8","replace")
