@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
-TERMS=re.compile(r"(?i)result|score\\s*card|selection\\s*list|merit\\s*list|rank\\s*list|provisional\\s*list|final\\s*list")
+TERMS=re.compile(r"(?i)result|score\s*card|selection\s*list|merit\s*list|rank\s*list|provisional\s*list|final\s*list")
 def build_candidates(leads, existing=None, now=None):
     candidates=dict(existing or {}); added=0
     now=now or datetime.now(timezone.utc).isoformat()
@@ -34,6 +34,6 @@ def main():
     payload={"schema_version":"1.0.0","generated_at":now,"candidate_count":len(candidates),
       "new_candidates":added,"note":"Discovery only; official confirmation is required before publication.",
       "candidates":sorted(candidates.values(),key=lambda x:(x.get("last_seen_at",""),x["id"]),reverse=True)}
-    dst.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    dst.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Result discovery: {len(candidates)} official-link candidate(s), {added} new; none auto-published.")
 if __name__=="__main__": main()
