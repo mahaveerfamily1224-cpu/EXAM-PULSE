@@ -1,38 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T15:36:13.648772+05:30",
+  "generated_at": "2026-12-28T12:23:38.889684+05:30",
   "jobs": [
-    {
-      "id": "rbi-grade-a-general-2026",
-      "organization": "Reserve Bank of India (RBI)",
-      "post_title": "Officer Grade A (Direct Recruit) – General, CSG Cadre, Panel Year 2026",
-      "region": "IN",
-      "category": "banking",
-      "source_id": "rbi-opportunities",
-      "source_type": "official",
-      "notification_date": "2026-12-04",
-      "official_notification_url": "https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
-      "application_url": "https://ibpsreg.ibps.in/rbiocsgaug26/",
-      "application_start": "2026-12-04",
-      "application_end": "2026-12-24",
-      "vacancies": 40,
-      "qualification_summary": "Bachelor’s degree with prescribed marks OR eligible postgraduate qualification; age 21–28 as on 01-Dec-2026. Full stream-wise criteria and relaxations are in the official notice.",
-      "qualification_level": "graduate",
-      "location": "All India",
-      "selection_process": "As specified in the official notification",
-      "status": "published",
-      "last_checked_at": "2026-12-04T15:00:00+05:30",
-      "verified_at": "2026-12-04T15:00:00+05:30",
-      "reviewed_by": "Official-source publication (primary government/recruitment portal)",
-      "verification_checklist": true,
-      "summary_en": "RBI Grade A (General) direct recruitment, 40 vacancies. Applications 4–24 December 2026; CBT scheduled for 18 January 2027.",
-      "summary_ta": "விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ அறிவிப்பில் உள்ள தகுதி, வயது, காலியிடங்கள் மற்றும் தேதிகளை சரிபார்க்கவும்.",
-      "data_note": "40 total vacancies. RBI official notice states application closes 24-Dec-2026 at 6:00 PM; age and qualification rules/relaxations apply.",
-      "age_min": 21,
-      "age_max": 28,
-      "age_cutoff_date": "2026-12-01",
-      "exam_date": "2027-01-18"
-    },
     {
       "id": "tnpsc-cts-non-interview-ii-2026",
       "organization": "Tamil Nadu Public Service Commission (TNPSC)",
@@ -62,7 +31,8 @@
       "verification_checklist": true,
       "summary_en": "TNPSC Notification 14/2026: 1,166 vacancies across technical and specialist posts. Applications open 8 December 2026 and close 6 January 2027.",
       "summary_ta": "TNPSC அறிவிப்பு 14/2026: தொழில்நுட்ப மற்றும் சிறப்புப் பதவிகளில் மொத்தம் 1,166 காலியிடங்கள். விண்ணப்பம் 08.12.2026 முதல் 06.01.2027 வரை.",
-      "data_note": "The notification lists 1,166 tentative vacancies. The exam date will be announced later. Eligibility, qualifications and maximum age are post-specific; read the official 77-page notification."
+      "data_note": "The notification lists 1,166 tentative vacancies. The exam date will be announced later. Eligibility, qualifications and maximum age are post-specific; read the official 77-page notification.",
+      "publication_mode": "automatic"
     }
   ]
 }

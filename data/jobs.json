@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T15:36:13.648349+05:30",
-  "last_source_check_at": "2026-12-24T15:36:13.648349+05:30",
+  "generated_at": "2026-12-28T12:23:38.889684+05:30",
+  "last_source_check_at": "2026-12-28T12:23:38.889684+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -91,7 +91,7 @@
       "qualification_level": "graduate",
       "location": "All India",
       "selection_process": "As specified in the official notification",
-      "status": "verified",
+      "status": "expired",
       "last_checked_at": "2026-12-04T15:00:00+05:30",
       "verified_at": "2026-12-04T15:00:00+05:30",
       "reviewed_by": "Official-source publication (primary government/recruitment portal)",
@@ -318,14 +318,15 @@
       "age_note": "Minimum age 21 for all posts. Maximum age limits and concessions vary by post and community; consult the notification tables.",
       "location": "Tamil Nadu",
       "selection_process": "Single-stage written examination, followed by onscreen certificate verification and physical certificate verification / counselling where applicable.",
-      "status": "verified",
+      "status": "published",
       "last_checked_at": "2026-12-04T15:00:00+05:30",
       "verified_at": "2026-12-04T15:00:00+05:30",
       "reviewed_by": "Official TNPSC Notification 14/2026 PDF, dated 04-Dec-2026",
       "verification_checklist": true,
       "summary_en": "TNPSC Notification 14/2026: 1,166 vacancies across technical and specialist posts. Applications open 8 December 2026 and close 6 January 2027.",
       "summary_ta": "TNPSC அறிவிப்பு 14/2026: தொழில்நுட்ப மற்றும் சிறப்புப் பதவிகளில் மொத்தம் 1,166 காலியிடங்கள். விண்ணப்பம் 08.12.2026 முதல் 06.01.2027 வரை.",
-      "data_note": "The notification lists 1,166 tentative vacancies. The exam date will be announced later. Eligibility, qualifications and maximum age are post-specific; read the official 77-page notification."
+      "data_note": "The notification lists 1,166 tentative vacancies. The exam date will be announced later. Eligibility, qualifications and maximum age are post-specific; read the official 77-page notification.",
+      "publication_mode": "automatic"
     },
     {
       "id": "aiims-madurai-pts-ii-icope-mtm-2026",
