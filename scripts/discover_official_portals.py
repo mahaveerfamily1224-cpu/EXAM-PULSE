@@ -11,7 +11,7 @@ from urllib.error import HTTPError, URLError
 ROOT=Path(__file__).resolve().parents[1]
 WORDS=re.compile(r"recruitment|vacanc|notification|advertisement|career|apply|application|job opening|post.?wise|direct.?recruitment",re.I)
 NOISE=re.compile(r"result|admit.?card|call.?letter|answer.?key|short.?listed|selection.?list|interview.?schedule|question.?paper|syllabus|archive|annual.?report|budget|tender",re.I)
-DATE=r"(?:\d{1,2}[-/.][A-Za-z]{3,9}[-/.]\d{2,4}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}-\d{2}-\d{2})"
+DATE=r"(?:\d{1,2}[-/. ](?:[A-Za-z]{3,9}|\d{1,2})[-/. ,]+\d{2,4}|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
 
 class Parser(HTMLParser):
     def __init__(self):
