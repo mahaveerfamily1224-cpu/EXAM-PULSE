@@ -53,7 +53,9 @@ jobs:
       - name: Convert Tamilanguide articles into vacancy records
         if: steps.tamilanguide.outcome == 'success'
         run: python scripts/import_tamilanguide_jobs.py
-      - name: Discover notice links from official recruitment portals
+      - name: Install official notice PDF text extractor
+        run: python -m pip install --disable-pip-version-check --quiet pypdf
+      - name: Discover notice links and extract official detail-page/PDF deadlines
         run: python scripts/discover_official_portals.py
       - name: Merge official-source notice candidates into the automatic queue
         run: python scripts/seed_official_review_leads.py
