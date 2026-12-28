@@ -15,27 +15,30 @@ DATE=r"(?:\d{1,2}[-/.][A-Za-z]{3,9}[-/.]\d{2,4}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d
 
 class Parser(HTMLParser):
     def __init__(self):
-        super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]; self.row_links=[]
+        super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]; self.row_anchors=[]
     def handle_starttag(self,tag,attrs):
         if tag=="tr":
-            self.row_depth=1; self.row_text=[]; self.row_links=[]
+            self.row_depth=1; self.row_text=[]; self.row_anchors=[]
         if tag=="a":
             self.current={"href":dict(attrs).get("href"),"text":[]}
     def handle_data(self,data):
-        s=" ".join(data.split())
-        if not s: return
-        if self.current: self.current["text"].append(s)
-        if self.row_depth: self.row_text.append(s)
+        value=" ".join(data.split())
+        if not value: return
+        if self.current: self.current["text"].append(value)
+        if self.row_depth: self.row_text.append(value)
     def handle_endtag(self,tag):
         if tag=="a" and self.current is not None:
-            item={"href":self.current["href"],"text":" ".join(self.current["text"]).strip()}
-            if item["href"]:
-                self.row_links.append({"href":item["href"],"text":item["text"]})
-            item["row_text"]=" ".join(self.row_text).strip()
-            item["row_links"]=list(self.row_links)
-            self.items.append(item); self.current=None
-        if tag=="tr":
-            self.row_depth=0; self.row_text=[]; self.row_links=[]
+            anchor={"href":self.current["href"],"text":" ".join(self.current["text"]).strip()}
+            if anchor["href"]:
+                if self.row_depth: self.row_anchors.append(anchor)
+                else: self.items.append({**anchor,"row_text":anchor["text"],"row_links":[anchor]})
+            self.current=None
+        if tag=="tr" and self.row_depth:
+            full_text=" ".join(self.row_text).strip()
+            full_links=list(self.row_anchors)
+            for anchor in self.row_anchors:
+                self.items.append({**anchor,"row_text":full_text,"row_links":full_links})
+            self.row_depth=0; self.row_text=[]; self.row_anchors=[]
 
 def allowed(url,domains):
     host=(urlparse(url).hostname or "").lower().rstrip(".")
