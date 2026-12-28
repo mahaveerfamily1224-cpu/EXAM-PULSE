@@ -13,7 +13,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://tamilanguide.in/"
-API = urljoin(SITE, "wp-json/wp/v2/posts?per_page=100&_fields=id,date,slug,link,title,content")
+API = urljoin(SITE, "wp-json/wp/v2/posts?per_page=100&_embed=1&_fields=id,date,modified,slug,link,title,content,categories,tags,_embedded")
+MAX_API_PAGES = 10
 # Use ordinary browser-compatible request headers; do not bypass CAPTCHA,
 # authentication, robots rules, or other access controls.
 USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -94,6 +95,9 @@ def parse_post(post, sources, checked_at):
         source=allowed_official(absolute,sources)
         if source and absolute not in [x["url"] for x in official]:
             official.append({"url":absolute,"source_id":source["id"],"source_name":source["name"]})
+    embedded=post.get("_embedded",{}).get("wp:term",[])
+    category_names=[term.get("name","") for group in embedded for term in group if isinstance(term,dict) and term.get("name")]
+    is_result=bool(re.search(r"(?i)result|score\\s*card|selection\\s*list|merit\\s*list|rank\\s*list", title+" "+" ".join(category_names)))
     slug=post.get("slug") or hashlib.sha256(link.encode()).hexdigest()[:16]
     lead_id="tg-"+re.sub(r"[^a-z0-9-]+","-",slug.lower()).strip("-")[:72]
     text=" ".join(parser.text)
@@ -101,7 +105,7 @@ def parse_post(post, sources, checked_at):
     date_match=re.search(r"(?i)(?:last date|closing date|இறுதி நாள்)\D{0,20}(\d{1,2}[./-]\d{1,2}[./-]\d{4})",text)
     qualification_match=re.search(r"(?i)(?:qualification|educational qualification|கல்வி தகுதி)\s*[:：-]\s*([^|.]{3,220})",text)
     return {"id":lead_id,"title":title,"discovery_source":"tamilanguide","discovery_url":link,
-            "published_at":post.get("date"),"detected_official_links":official,
+            "published_at":post.get("date"),"modified_at":post.get("modified"),"categories":category_names,"content_kind":"result" if is_result else "job_or_other","detected_official_links":official,
             "detected_external_links":external,"detected_link_labels":[{"url":urljoin(link,html.unescape(a["href"])),"label":a["text"]} for a in parser.anchors if urlparse(urljoin(link,html.unescape(a["href"]))).scheme=="https"],
             "extracted_text":text[:3500],
             "vacancies_hint":int(vacancy_match.group(1).replace(",","")) if vacancy_match else None,
@@ -112,9 +116,29 @@ def parse_post(post, sources, checked_at):
             "last_seen_at":checked_at}
 
 def rest_posts():
-    payload=json.loads(get(API))
-    if not isinstance(payload,list): raise ValueError("WordPress API response was not a post list")
-    return payload
+    """Read public WordPress posts page-by-page, respecting access responses."""
+    posts=[]
+    for page in range(1,MAX_API_PAGES+1):
+        req=Request(API+f"&page={page}",headers={
+            "User-Agent":USER_AGENT,
+            "Accept":"application/json",
+            "Accept-Language":"en-IN,en;q=0.9,ta;q=0.8"
+        })
+        with urlopen(req,timeout=25) as response:
+            final=response.geturl()
+            if urlparse(final).hostname not in {"tamilanguide.in","www.tamilanguide.in"}:
+                raise ValueError("WordPress API redirected outside its configured domain")
+            payload=json.loads(response.read(MAX_BYTES).decode("utf-8","replace"))
+            total_pages=response.headers.get("X-WP-TotalPages")
+        if not isinstance(payload,list):
+            raise ValueError("WordPress API response was not a post list")
+        posts.extend(payload)
+        if total_pages:
+            if page>=min(int(total_pages),MAX_API_PAGES): break
+        elif len(payload)<100:
+            break
+    print(f"WordPress REST pagination: {len(posts)} posts collected (maximum {MAX_API_PAGES} pages).")
+    return posts
 
 def rss_posts():
     posts=[]
