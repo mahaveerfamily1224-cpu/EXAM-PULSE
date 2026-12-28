@@ -105,7 +105,7 @@ def fetch(source):
     for attempt in range(3):
         req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; EXAM-PULSE-OfficialPortalDiscovery/1.2)","Accept":"text/html,application/xhtml+xml"})
         try:
-            with urlopen(req,timeout=22) as r:
+            with urlopen(req,timeout=12) as r:
                 if urlparse(r.geturl()).scheme!="https" or not allowed(r.geturl(),domains): raise ValueError("Redirect outside allowlist")
                 if "html" not in r.headers.get("Content-Type","").lower(): raise ValueError("Not an HTML page")
                 return r.read(3_000_000).decode("utf-8","replace")
@@ -143,6 +143,26 @@ def parse_pdf_text(body):
     except Exception as exc:
         print("PDF text extraction unavailable: "+type(exc).__name__)
         return ""
+
+def parse_pdf_links(body, base_url):
+    """Extract embedded official hyperlinks from selectable PDF annotations."""
+    try:
+        import io
+        from pypdf import PdfReader
+        reader=PdfReader(io.BytesIO(body))
+        found=[]
+        for page in reader.pages[:35]:
+            for annotation in page.get("/Annots",[]) or []:
+                item=annotation.get_object()
+                action=item.get("/A")
+                if action:
+                    uri=action.get("/URI")
+                    if uri:
+                        found.append((str(item.get("/Contents") or ""),urljoin(base_url,str(uri))))
+        return found
+    except Exception as exc:
+        print("PDF link extraction unavailable: "+type(exc).__name__)
+        return []
 
 def date_from_document(text):
     """Read explicit application start/end labels from official detail-page or PDF text."""
@@ -210,11 +230,13 @@ def scan_source(source,checked_at):
             if "pdf" in ctype or final.lower().split("?",1)[0].endswith(".pdf"):
                 pdfs+=1; text_value=parse_pdf_text(body)
                 links=[(x.get("text",""),urljoin(base,x.get("href") or "")) for x in parser.items if x.get("href")]
+                links.extend(parse_pdf_links(body,final))
             elif "html" in ctype or "text" in ctype or not ctype:
                 detail_pages+=1
                 html=body.decode("utf-8","replace")
                 sub=Parser(); sub.feed(html); text_value=" ".join(sub.all_text)
-                links=[(x.get("text",""),urljoin(final,x.get("href") or "")) for x in sub.items if x.get("href")]
+                links=[(x.get("text",""),urljoin(base,x.get("href") or "")) for x in parser.items if x.get("href")]
+                links.extend((x.get("text",""),urljoin(final,x.get("href") or "")) for x in sub.items if x.get("href"))
                 # Include PDF/notice links from the page as notification destinations.
                 for x in sub.items:
                     href=urljoin(final,x.get("href") or "")
@@ -243,7 +265,7 @@ def main():
         source,checked_at=args
         try: return source,scan_source(source,checked_at),None
         except Exception as exc: return source,[],{"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]}
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         for source,leads,error in pool.map(scan_one,[(s,now) for s in sources]):
             if error:
                 errors.append(error); print(f'{source.get("id")}: unavailable ({error["error"]})'); continue
