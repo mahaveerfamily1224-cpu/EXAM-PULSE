@@ -13,7 +13,7 @@ spec.loader.exec_module(publisher)
 
 class PublisherExpiryTests(unittest.TestCase):
     def test_past_deadline_is_expired(self):
-        jobs = [{"id": "old", "status": "detected", "application_end": "2026-12-05", "application_url": "https://recruit.example/apply"}]
+        jobs = [{"id": "old", "status": "detected", "post_title": "Recruitment of Junior Assistant", "application_end": "2026-12-05", "application_url": "https://recruit.example/apply"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(published, [])
         self.assertEqual(expired, ["old"])
@@ -21,7 +21,7 @@ class PublisherExpiryTests(unittest.TestCase):
         self.assertEqual(jobs[0]["status"], "expired")
 
     def test_deadline_today_is_auto_published_without_review_metadata(self):
-        jobs = [{"id": "today", "status": "needs_review", "application_end": "2026-12-07", "application_url": "https://recruit.example/apply"}]
+        jobs = [{"id": "today", "status": "needs_review", "post_title": "Recruitment of Junior Assistant", "application_end": "2026-12-07", "application_url": "https://recruit.example/apply"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(len(published), 1)
         self.assertEqual(published[0]["status"], "published")
@@ -30,7 +30,7 @@ class PublisherExpiryTests(unittest.TestCase):
         self.assertEqual(skipped, [])
 
     def test_future_deadline_is_auto_published(self):
-        jobs = [{"id": "future", "status": "detected", "application_end": "2026-12-18", "application_url": "https://recruit.example/apply"}]
+        jobs = [{"id": "future", "status": "detected", "post_title": "Recruitment of Junior Assistant", "application_end": "2026-12-18", "application_url": "https://recruit.example/apply"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(len(published), 1)
         self.assertEqual(expired, [])
@@ -57,7 +57,7 @@ class PublisherExpiryTests(unittest.TestCase):
         for value in (None, "", "not-a-date"):
             with self.subTest(value=value):
                 published, expired, skipped = publisher.split_current_jobs(
-                    [{"id": "unknown", "status": "detected", "application_end": value, "application_url": "https://recruit.example/apply"}],
+                    [{"id": "unknown", "status": "detected", "post_title": "Recruitment of Junior Assistant", "application_end": value, "application_url": "https://recruit.example/apply"}],
                     today=date(2026, 12, 7),
                 )
                 self.assertEqual(published, [])
