@@ -9,13 +9,13 @@ from validator import validate
 ROOT=Path(__file__).resolve().parents[1]
 TERMINAL={"rejected","expired","closed"}
 FILE_SUFFIXES=(".pdf",".doc",".docx",".xls",".xlsx",".zip",".jpg",".jpeg",".png")
-SCRIPT_NOISE=re.compile(r"(?is)\\s*(?:function\\s+mypopup|function\\s+popup|window\\.open|document\\.write|javascript:).*$")
+SCRIPT_NOISE=re.compile(r"(?is)\s*(?:function\s+mypopup|function\s+popup|window\.open|document\.write|javascript:).*$")
 
 def clean_public_title(value):
     title=" ".join(str(value or "").split())
     title=SCRIPT_NOISE.sub("",title)
     title=re.split(r"(?i)(?:last date|closing date|application start|opening date|apply online|download|click here)",title)[0]
-    title=re.sub(r"\\s+"," ",title).strip(" :-|,.;")
+    title=re.sub(r"\s+"," ",title).strip(" :-|,.;")
     return title[:180].rstrip() if len(title)>7 else ""
 
 def valid_apply_url(job):
@@ -92,9 +92,9 @@ def main():
     published,expired_ids,skipped_ids=split_current_jobs(deduped)
     generated=datetime.now(ZoneInfo("Asia/Kolkata")).isoformat()
     payload["jobs"]=deduped; payload["generated_at"]=generated; payload["last_source_check_at"]=generated
-    input_path.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    input_path.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     out={"schema_version":"1.0.0","generated_at":generated,"jobs":published}
-    rendered=json.dumps(out,indent=2,ensure_ascii=False)+"\\n"
+    rendered=json.dumps(out,indent=2,ensure_ascii=False)+"\n"
     dest=ROOT/args.out; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(rendered,encoding="utf-8")
     app_dest=ROOT/"app/data/published-jobs.json"; app_dest.parent.mkdir(parents=True,exist_ok=True); app_dest.write_text(rendered,encoding="utf-8")
     print(f"Auto-published {len(published)} clean records; expired {len(expired_ids)}; skipped {len(skipped_ids)} with invalid title/apply link/deadline/start date; removed {len(payload.get('jobs',[]))-len(deduped)} duplicates.")
