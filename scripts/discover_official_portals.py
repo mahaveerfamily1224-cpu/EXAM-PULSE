@@ -156,6 +156,7 @@ def parse_pdf_links(body, base_url):
                 item=annotation.get_object()
                 action=item.get("/A")
                 if action:
+                    action=action.get_object() if hasattr(action,"get_object") else action
                     uri=action.get("/URI")
                     if uri:
                         found.append((str(item.get("/Contents") or ""),urljoin(base_url,str(uri))))
