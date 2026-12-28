@@ -97,7 +97,7 @@ def parse_post(post, sources, checked_at):
             official.append({"url":absolute,"source_id":source["id"],"source_name":source["name"]})
     embedded=post.get("_embedded",{}).get("wp:term",[])
     category_names=[term.get("name","") for group in embedded for term in group if isinstance(term,dict) and term.get("name")]
-    is_result=bool(re.search(r"(?i)result|score\\s*card|selection\\s*list|merit\\s*list|rank\\s*list", title+" "+" ".join(category_names)))
+    is_result=bool(re.search(r"(?i)result|score\s*card|selection\s*list|merit\s*list|rank\s*list", title+" "+" ".join(category_names)))
     slug=post.get("slug") or hashlib.sha256(link.encode()).hexdigest()[:16]
     lead_id="tg-"+re.sub(r"[^a-z0-9-]+","-",slug.lower()).strip("-")[:72]
     text=" ".join(parser.text)
