@@ -15,7 +15,7 @@ DATE=r"(?:\d{1,2}[-/.][A-Za-z]{3,9}[-/.]\d{2,4}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d
 
 class Parser(HTMLParser):
     def __init__(self):
-        super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]; self.row_anchors=[]
+        super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]; self.row_anchors=[]; self.all_text=[]
     def handle_starttag(self,tag,attrs):
         if tag=="tr":
             self.row_depth=1; self.row_text=[]; self.row_anchors=[]
@@ -24,6 +24,7 @@ class Parser(HTMLParser):
     def handle_data(self,data):
         value=" ".join(data.split())
         if not value: return
+        self.all_text.append(value)
         if self.current: self.current["text"].append(value)
         if self.row_depth: self.row_text.append(value)
     def handle_endtag(self,tag):
@@ -117,6 +118,119 @@ def fetch(source):
         time.sleep(1+attempt)
     raise last_error
 
+
+def fetch_resource(source,url):
+    """Fetch an allowlisted official detail page or PDF without following off-domain redirects."""
+    domains=source.get("domain_allowlist",[])
+    if urlparse(url).scheme!="https" or not allowed(url,domains):
+        raise ValueError("Detail URL outside HTTPS allowlist")
+    req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; EXAM-PULSE-OfficialPortalDiscovery/1.3)","Accept":"text/html,application/xhtml+xml,application/pdf"})
+    with urlopen(req,timeout=22) as response:
+        final=response.geturl()
+        if urlparse(final).scheme!="https" or not allowed(final,domains):
+            raise ValueError("Detail redirect outside allowlist")
+        body=response.read(5_000_000)
+        ctype=response.headers.get("Content-Type","").lower()
+        return final,ctype,body
+
+def parse_pdf_text(body):
+    """Extract selectable PDF text; scanned image-only PDFs are intentionally not OCR-guessed."""
+    try:
+        from pypdf import PdfReader
+        import io
+        reader=PdfReader(io.BytesIO(body))
+        return "\n".join((page.extract_text() or "") for page in reader.pages[:35])
+    except Exception as exc:
+        print("PDF text extraction unavailable: "+type(exc).__name__)
+        return ""
+
+def date_from_document(text):
+    """Read explicit application start/end labels from official detail-page or PDF text."""
+    normalized=" ".join((text or "").replace("\xa0"," ").split())
+    patterns={
+      "start":rf"(?:opening date|start(?:ing)? date of (?:online )?application|online application (?:starts|start date)|application start date)\D{{0,70}}({DATE})",
+      "end":rf"(?:last date(?: for (?:submission|receipt of )?(?:online )?applications?)?|closing date|last date to apply|application closing date|apply online up to)\D{{0,90}}({DATE})"
+    }
+    def parse(value):
+        value=value.strip().replace(",","")
+        for fmt in ("%d-%b-%Y","%d-%B-%Y","%d %b %Y","%d %B %Y","%d/%m/%Y","%d-%m-%Y","%d.%m.%Y","%Y-%m-%d","%d/%m/%y"):
+            try: return datetime.strptime(value,fmt).date().isoformat()
+            except ValueError: pass
+        return None
+    found={}
+    for key,pattern in patterns.items():
+        match=re.search(pattern,normalized,re.I)
+        found[key]=parse(match.group(1)) if match else None
+    return found["start"],found["end"]
+
+def detail_lead(source,detail_url,text,links,checked_at):
+    start,end=date_from_document(text)
+    if not end: return None
+    safe=[]
+    for label,url in links:
+        clean=url.split("#",1)[0]
+        if allowed(clean,source.get("domain_allowlist",[])):
+            safe.append({"url":clean,"label":label})
+    # The detail document itself is the notification destination when it is a PDF.
+    if detail_url.lower().split("?",1)[0].endswith(".pdf") and allowed(detail_url,source.get("domain_allowlist",[])):
+        if not any(x["url"]==detail_url for x in safe):
+            safe.append({"url":detail_url.split("#",1)[0],"label":"Official recruitment notification PDF"})
+    app=next((x for x in safe if re.search(r"apply|application|registration|register|online form|submit online",x["label"]+" "+x["url"],re.I)),None)
+    notice=next((x for x in safe if re.search(r"notification|advertisement|notice|pdf|download",x["label"]+" "+x["url"],re.I)),None)
+    if not app or not notice: return None
+    title_match=re.search(r"(?i)(?:recruitment|engagement|appointment|vacancy|invites? applications?).{0,180}",text)
+    title=(title_match.group(0) if title_match else source.get("name","Official recruitment notice"))
+    title=" ".join(title.split())[:240]
+    digest=hashlib.sha256((source["id"]+"|"+detail_url).encode()).hexdigest()[:20]
+    return {"id":"official-"+digest,"title":title,"discovery_source":"official_portal_monitor",
+      "source_id":source["id"],"discovery_url":source.get("recruitment_url") or source.get("url"),
+      "row_text":text[:1600],"detected_official_links":[{"url":x["url"],"source_id":source["id"],"source_name":source.get("name",source["id"])} for x in safe],
+      "detected_link_labels":safe,"observed_application_start":start,"observed_application_end":end,
+      "status":"detected","verification_note":"Extracted from an official detail page or notification document. Applicants must verify the original notice.",
+      "last_seen_at":checked_at}
+
+def scan_source(source,checked_at):
+    """Scan landing page, then follow a bounded set of same-authority detail/PDF links."""
+    landing=fetch(source)
+    leads=extract_candidates(source,landing,checked_at)
+    parser=Parser(); parser.feed(landing)
+    base=source.get("recruitment_url") or source.get("url")
+    detail_urls=[]
+    for item in parser.items:
+        target=urljoin(base,item.get("href") or "").split("#",1)[0]
+        label=item.get("text","")
+        path=urlparse(target).path.lower()
+        looks_detail=bool(re.search(r"recruit|vacanc|career|notification|advert|notice|application|apply|post|pdf|\\.pdf",label+" "+path,re.I))
+        if looks_detail and allowed(target,source.get("domain_allowlist",[])) and target!=base and target not in detail_urls:
+            detail_urls.append(target)
+    detail_pages=pdfs=dates=0
+    for target in detail_urls[:8]:
+        try:
+            final,ctype,body=fetch_resource(source,target)
+            if "pdf" in ctype or final.lower().split("?",1)[0].endswith(".pdf"):
+                pdfs+=1; text_value=parse_pdf_text(body); links=[]
+            elif "html" in ctype or "text" in ctype or not ctype:
+                detail_pages+=1
+                html=body.decode("utf-8","replace")
+                sub=Parser(); sub.feed(html); text_value=" ".join(sub.all_text)
+                links=[(x.get("text",""),urljoin(final,x.get("href") or "")) for x in sub.items if x.get("href")]
+                # Include PDF/notice links from the page as notification destinations.
+                for x in sub.items:
+                    href=urljoin(final,x.get("href") or "")
+                    if href.lower().split("?",1)[0].endswith(".pdf"):
+                        links.append((x.get("text","Official notification PDF"),href))
+            else:
+                continue
+            if text_value:
+                lead=detail_lead(source,final,text_value,links,checked_at)
+                if lead:
+                    dates+=1; leads.append(lead)
+        except Exception as exc:
+            print(f"{source.get('id')}: detail fetch skipped ({type(exc).__name__})")
+    unique={x["id"]:x for x in leads}
+    print(f"{source.get('id')}: detail_pages={detail_pages}, pdfs_read={pdfs}, deadline_records={dates}")
+    return list(unique.values())
+
 def main():
     cfg=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
     path=ROOT/"data/discovery-queue.json"
@@ -126,7 +240,7 @@ def main():
     sources=[s for s in cfg.get("sources",[]) if s.get("enabled") and s.get("source_type")=="official_portal"]
     def scan_one(args):
         source,checked_at=args
-        try: return source,extract_candidates(source,fetch(source),checked_at),None
+        try: return source,scan_source(source,checked_at),None
         except Exception as exc: return source,[],{"source_id":source.get("id"),"error":type(exc).__name__+": "+str(exc)[:160]}
     with ThreadPoolExecutor(max_workers=8) as pool:
         for source,leads,error in pool.map(scan_one,[(s,now) for s in sources]):
