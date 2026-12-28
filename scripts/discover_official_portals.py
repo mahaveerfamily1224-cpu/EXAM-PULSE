@@ -125,7 +125,7 @@ def fetch_resource(source,url):
     if urlparse(url).scheme!="https" or not allowed(url,domains):
         raise ValueError("Detail URL outside HTTPS allowlist")
     req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; EXAM-PULSE-OfficialPortalDiscovery/1.3)","Accept":"text/html,application/xhtml+xml,application/pdf"})
-    with urlopen(req,timeout=22) as response:
+    with urlopen(req,timeout=12) as response:
         final=response.geturl()
         if urlparse(final).scheme!="https" or not allowed(final,domains):
             raise ValueError("Detail redirect outside allowlist")
@@ -204,7 +204,7 @@ def scan_source(source,checked_at):
         if looks_detail and allowed(target,source.get("domain_allowlist",[])) and target!=base and target not in detail_urls:
             detail_urls.append(target)
     detail_pages=pdfs=dates=0
-    for target in detail_urls[:8]:
+    for target in detail_urls[:4]:
         try:
             final,ctype,body=fetch_resource(source,target)
             if "pdf" in ctype or final.lower().split("?",1)[0].endswith(".pdf"):
