@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 APPLY=re.compile(r"apply|application|registration|register|online form|submit online",re.I)
 NOTICE=re.compile(r"notification|advertisement|notice|download|pdf",re.I)
 BAD=re.compile(r"result|admit.?card|call.?letter|answer.?key|short.?list|interview.?schedule|archive|question.?paper|syllabus|tender",re.I)
-SCRIPT_NOISE=re.compile(r"(?is)\\s*(?:function\\s+mypopup|function\\s+popup|window\\.open|document\\.write|javascript:).*$")
+SCRIPT_NOISE=re.compile(r"(?is)\s*(?:function\s+mypopup|function\s+popup|window\.open|document\.write|javascript:).*$")
 FILE_SUFFIXES=(".pdf",".doc",".docx",".xls",".xlsx",".zip",".jpg",".jpeg",".png")
 
 def allowed(url,domains):
@@ -21,7 +21,7 @@ def is_application_destination(url,label=""):
     if p.scheme!="https" or not p.hostname: return False
     if path.endswith(FILE_SUFFIXES) or path.endswith("/loadpdf.php"): return False
     if any(x in path for x in ("/download","/notification","/advertisement","/notice/")): return False
-    if re.search(r"\\b(pdf|download|notification|advertisement)\\b",str(label),re.I): return False
+    if re.search(r"\b(pdf|download|notification|advertisement)\b",str(label),re.I): return False
     return bool(APPLY.search(str(label)+" "+path) or re.search(r"/(apply|application|registration|register)([-_/]|$)",path,re.I))
 
 def clean_title(lead):
@@ -30,7 +30,7 @@ def clean_title(lead):
     title=row or anchor
     title=SCRIPT_NOISE.sub("",title)
     title=re.split(r"(?i)(?:last date|closing date|application start|opening date|apply online|download|click here)",title)[0].strip(" :-|,.;")
-    title=re.sub(r"\\s+"," ",title).strip()
+    title=re.sub(r"\s+"," ",title).strip()
     if len(title)>180: title=title[:180].rsplit(" ",1)[0]
     if not title or BAD.search(title) or len(title)<8: return None
     if not re.search(r"recruit|vacanc|post|position|appointment|engagement|staff|officer|assistant|technician|teacher|nurse|engineer|driver|clerk|trainee|manager",title,re.I):
@@ -80,7 +80,7 @@ def import_leads(jobs,leads,sources,today=None):
         title=clean_title(lead)
         if not title: skipped+=1; continue
         start=lead.get("observed_application_start")
-        if not start or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",str(start)): start=None
+        if not start or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(start)): start=None
         category=source.get("category") or "central"
         region="TN" if category in {"tamil-nadu","tn-govt","tn"} or str(source.get("id","")).startswith("tn-") else "IN"
         slug=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:64] or hashlib.sha256(title.encode()).hexdigest()[:12]
@@ -110,6 +110,6 @@ def main():
     cfg=json.loads((ROOT/"sources/sources.json").read_text(encoding="utf-8"))
     jobs,stats=import_leads(payload.get("jobs",[]),queue.get("leads",[]),cfg.get("sources",[]))
     payload["jobs"]=jobs; payload["generated_at"]=datetime.now().astimezone().isoformat()
-    jpath.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    jpath.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print("Official portal importer: "+", ".join(f"{k}={v}" for k,v in stats.items())+".")
 if __name__=="__main__": main()
