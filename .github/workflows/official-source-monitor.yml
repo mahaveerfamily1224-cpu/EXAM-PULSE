@@ -57,6 +57,8 @@ jobs:
         run: python scripts/discover_official_portals.py
       - name: Merge official-source notice candidates into the automatic queue
         run: python scripts/seed_official_review_leads.py
+      - name: Import date-complete vacancies from official portal rows
+        run: python scripts/import_official_portal_jobs.py
       - name: Verify official-domain links
         run: python scripts/verify_discoveries.py
       - name: Import current openings from the official IBPS recruitment table
