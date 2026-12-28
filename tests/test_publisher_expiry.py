@@ -13,7 +13,7 @@ spec.loader.exec_module(publisher)
 
 class PublisherExpiryTests(unittest.TestCase):
     def test_past_deadline_is_expired(self):
-        jobs = [{"id": "old", "status": "detected", "application_end": "2026-12-05"}]
+        jobs = [{"id": "old", "status": "detected", "application_end": "2026-12-05", "application_url": "https://recruit.example/apply"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(published, [])
         self.assertEqual(expired, ["old"])
@@ -21,7 +21,7 @@ class PublisherExpiryTests(unittest.TestCase):
         self.assertEqual(jobs[0]["status"], "expired")
 
     def test_deadline_today_is_auto_published_without_review_metadata(self):
-        jobs = [{"id": "today", "status": "needs_review", "application_end": "2026-12-07"}]
+        jobs = [{"id": "today", "status": "needs_review", "application_end": "2026-12-07", "application_url": "https://recruit.example/apply"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(len(published), 1)
         self.assertEqual(published[0]["status"], "published")
@@ -30,17 +30,34 @@ class PublisherExpiryTests(unittest.TestCase):
         self.assertEqual(skipped, [])
 
     def test_future_deadline_is_auto_published(self):
-        jobs = [{"id": "future", "status": "detected", "application_end": "2026-12-18"}]
+        jobs = [{"id": "future", "status": "detected", "application_end": "2026-12-18", "application_url": "https://recruit.example/apply"}]
         published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
         self.assertEqual(len(published), 1)
         self.assertEqual(expired, [])
         self.assertEqual(skipped, [])
 
+    def test_notification_pdf_is_not_an_application_destination(self):
+        job={"id":"bad-link","status":"detected","application_end":"2027-01-10",
+             "application_url":"https://ibpsreg.ibps.in/x/uploads/loadpdf.php?file=a",
+             "official_notification_url":"https://ibpsreg.ibps.in/x/uploads/loadpdf.php?file=a",
+             "post_title":"Recruitment of Officer"}
+        published,expired,skipped=publisher.split_current_jobs([job],today=date(2026,12,28))
+        self.assertEqual(published,[])
+        self.assertEqual(skipped,["bad-link"])
+
+    def test_popup_javascript_is_removed_from_title(self):
+        self.assertEqual(publisher.clean_public_title("Recruitment of Officer function mypopup(url) { window.open(url); }"),"Recruitment of Officer")
+
+    def test_same_notice_is_deduplicated(self):
+        rows=[{"id":"a","organization":"IBPS","post_title":"Officer Recruitment","official_notification_url":"https://ibps.in/notice.pdf"},
+              {"id":"b","organization":"IBPS","post_title":"Officer Recruitment","official_notification_url":"https://ibps.in/notice.pdf"}]
+        self.assertEqual(len(publisher.deduplicate_jobs(rows)),1)
+
     def test_missing_or_invalid_deadline_is_not_assumed_open(self):
         for value in (None, "", "not-a-date"):
             with self.subTest(value=value):
                 published, expired, skipped = publisher.split_current_jobs(
-                    [{"id": "unknown", "status": "detected", "application_end": value}],
+                    [{"id": "unknown", "status": "detected", "application_end": value, "application_url": "https://recruit.example/apply"}],
                     today=date(2026, 12, 7),
                 )
                 self.assertEqual(published, [])
