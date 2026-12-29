@@ -36,24 +36,58 @@ def safe_public_url(url):
             return False
 
 
-def identify_source(url, sources, source_id=""):
+def identify_source(url, sources, source_id="", pending_sources=None):
     p = urlparse(url)
     if not safe_public_url(url):
         raise ValueError("Only public HTTPS URLs are accepted.")
+    pending_sources = pending_sources or []
     if source_id:
         chosen = next((s for s in sources if s.get("id") == source_id and s.get("enabled")
                        and s.get("source_type") == "official_portal"), None)
-        if not chosen or not host_matches(p.hostname, chosen.get("domain_allowlist", [])):
-            raise ValueError("The URL host does not match the selected enabled official source.")
-        return chosen
+        if chosen:
+            if not host_matches(p.hostname, chosen.get("domain_allowlist", [])):
+                raise ValueError("The URL host does not match the selected enabled official source.")
+            return chosen, True
+        candidate = next((s for s in pending_sources if s.get("id") == source_id), None)
+        if candidate and host_matches(p.hostname, candidate.get("domain_allowlist", [])):
+            return candidate, False
+        raise ValueError("Unknown source_id or URL host mismatch.")
     matches = [s for s in sources if s.get("enabled") and s.get("source_type") == "official_portal"
                and host_matches(p.hostname, s.get("domain_allowlist", []))]
-    if not matches:
-        raise ValueError("This URL does not match an enabled official domain in the source registry.")
     if len(matches) > 1:
         ids = ", ".join(s.get("id", "") for s in matches)
         raise ValueError("This official domain maps to multiple source entries. Supply source_id to disambiguate: " + ids)
-    return matches[0]
+    if matches:
+        return matches[0], True
+    pending_matches = [s for s in pending_sources if host_matches(p.hostname, s.get("domain_allowlist", []))]
+    if pending_matches:
+        return pending_matches[0], False
+    host = (p.hostname or "").lower().rstrip(".")
+    slug = re.sub(r"[^a-z0-9]+", "-", host).strip("-")[:48] or "unknown"
+    candidate = {
+        "id": "pending-" + slug, "name": host, "category": "unverified",
+        "source_type": "unverified_candidate", "enabled": False,
+        "domain_allowlist": [host], "verification_status": "pending",
+        "first_seen": datetime.now(timezone.utc).date().isoformat(),
+        "last_seen": datetime.now(timezone.utc).date().isoformat(),
+        "submitted_urls": [url], "submission_count": 1
+    }
+    return candidate, False
+
+
+def update_pending_registry(candidate, pending_registry, submitted_url):
+    entries = pending_registry.setdefault("sources", [])
+    existing = next((item for item in entries if item.get("id") == candidate["id"]), None)
+    today = datetime.now(timezone.utc).date().isoformat()
+    if existing:
+        if submitted_url not in existing.setdefault("submitted_urls", []):
+            existing["submitted_urls"].append(submitted_url)
+            existing["submission_count"] = int(existing.get("submission_count", 0)) + 1
+        existing["last_seen"] = today
+    else:
+        entries.append(candidate)
+    pending_registry["schema_version"] = "1.0.0"
+    pending_registry["sources"] = sorted(entries, key=lambda item: item.get("id", ""))
 
 
 class AllowlistedRedirectHandler(HTTPRedirectHandler):
@@ -202,12 +236,23 @@ def call_ollama(material, source_name, source_url):
 
 def make_draft(url, source_id=""):
     registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
-    source = identify_source(url, registry.get("sources", []), source_id)
+    pending_path = ROOT / "sources/pending-sources.json"
+    pending_registry = (json.loads(pending_path.read_text(encoding="utf-8"))
+                        if pending_path.exists() else {"schema_version": "1.0.0", "sources": []})
+    source, source_verified = identify_source(url, registry.get("sources", []), source_id,
+                                               pending_registry.get("sources", []))
+    if not source_verified:
+        update_pending_registry(source, pending_registry, url)
+        pending_path.parent.mkdir(parents=True, exist_ok=True)
+        pending_path.write_text(json.dumps(pending_registry, indent=2, ensure_ascii=False) + "\\n",
+                                encoding="utf-8")
     documents, material = build_source_material(url, source)
     if not material.strip():
         raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
     extracted = call_ollama(material, source.get("name", source["id"]), url)
     warnings = []
+    if not source_verified:
+        warnings.append("New source saved as pending and unverified. Verify the organisation and domain before adding it to active sources.")
     if extracted.get("content_type") != "vacancy":
         warnings.append("This does not appear to be a vacancy notice; do not add it to the vacancy feed.")
     if not extracted.get("application_end"):
@@ -221,13 +266,16 @@ def make_draft(url, source_id=""):
     return {
         "schema_version": "1.0.0", "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "awaiting_human_approval", "publication_enabled": False,
-        "source": {"id": source["id"], "name": source.get("name"), "category": source.get("category")},
+        "source": {"id": source["id"], "name": source.get("name"), "category": source.get("category"),
+                   "verification_status": "verified_official" if source_verified else "pending_unverified",
+                   "trusted_for_automatic_scanning": bool(source_verified)},
         "submitted_url": url,
         "documents": [{"url": d.get("final_url", d.get("requested_url")), "kind": d["kind"],
                        "title": d.get("title"), "sha256": d.get("sha256"), "error": d.get("error")}
                       for d in documents],
         "extracted": extracted,
-        "validation": {"source_domain_verified": True, "warnings": warnings, "ready_for_approval": False},
+        "validation": {"source_domain_verified": bool(source_verified), "warnings": warnings,
+                       "ready_for_approval": False},
         "review_instruction": "Verify every field against the official notification. This draft is not published."
     }
 
@@ -243,6 +291,8 @@ def main():
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Created review-only AI draft for source {draft['source']['id']}.")
+    if draft["source"]["verification_status"] == "pending_unverified":
+        print("New domain was recorded in sources/pending-sources.json; it is NOT trusted or active.")
     for warning in draft["validation"]["warnings"]:
         print(f"::warning::{warning}")
     with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a", encoding="utf-8") as summary:
