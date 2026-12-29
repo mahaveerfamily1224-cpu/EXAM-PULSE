@@ -2,7 +2,7 @@ name: EXAM PULSE - Admin Intake Validation
 
 on:
   push:
-    branches: [feature/admin-url-intake]
+    branches: [feature/approve-and-publish-ai-drafts]
     paths:
       - "scripts/parse_issue_intake.py"
       - "tests/test_parse_issue_intake.py"
@@ -19,7 +19,14 @@ on:
     paths:
       - "scripts/parse_issue_intake.py"
       - "tests/test_parse_issue_intake.py"
+      - "tests/test_admin_intake_ui.py"
+      - "tests/test_publish_ai_draft.py"
+      - "app/admin.html"
+      - "app/src/app.js"
+      - "app/sw.js"
+      - "scripts/publish_ai_draft.py"
       - ".github/workflows/ai-job-url-intake.yml"
+      - ".github/workflows/ai-publish-approved-draft.yml"
       - ".github/workflows/admin-intake-validation.yml"
 
 permissions:
