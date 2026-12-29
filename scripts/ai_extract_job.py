@@ -383,7 +383,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         extracted["vacancies"] = None
 
     # The notification URL is the official submitted document, not an LLM-selected substitute.
-    submitted_is_pdf = any(d.get("kind") == "pdf" for d in documents)
+    submitted_is_pdf = any(d.get("kind") == "pdf" and d.get("final_url") == submitted_url for d in documents)
     official_pdfs = [d.get("final_url") for d in documents if d.get("kind") == "pdf" and d.get("final_url")]
     if source_verified and submitted_is_pdf:
         extracted["official_notification_url"] = submitted_url
