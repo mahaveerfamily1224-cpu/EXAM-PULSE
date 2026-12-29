@@ -19,7 +19,8 @@ class AiExtractJobTests(unittest.TestCase):
 
     def test_identifies_source_from_official_domain(self):
         with patch.object(module, "safe_public_url", return_value=True):
-            source = module.identify_source("https://www.tnpsc.gov.in/notifications", self.sources)
+            source, verified = module.identify_source("https://www.tnpsc.gov.in/notifications", self.sources)
+        self.assertTrue(verified)
         self.assertEqual(source["id"], "tnpsc")
 
     def test_unregistered_domain_becomes_pending_candidate(self):
@@ -46,7 +47,8 @@ class AiExtractJobTests(unittest.TestCase):
         pending = {"schema_version": "1.0.0", "sources": []}
         candidate = {
             "id": "pending-careers-example-org", "domain_allowlist": ["careers.example.org"],
-            "submitted_urls": ["https://careers.example.org/notice"], "submission_count": 1
+            "submitted_urls": ["https://careers.example.org/notice"], "submission_count": 1,
+            "verification_status": "pending", "source_type": "unverified_candidate"
         }
         module.update_pending_registry(candidate, pending, "https://careers.example.org/notice")
         module.update_pending_registry(candidate, pending, "https://careers.example.org/notice-2")
@@ -76,8 +78,9 @@ class AiExtractJobTests(unittest.TestCase):
         with patch.object(module, "safe_public_url", return_value=True):
             with self.assertRaisesRegex(ValueError, "Supply source_id"):
                 module.identify_source("https://www.tnpsc.gov.in/English/Notification1.aspx", shared)
-            source = module.identify_source(
+            source, verified = module.identify_source(
                 "https://www.tnpsc.gov.in/English/Notification1.aspx", shared, "tnpsc")
+        self.assertTrue(verified)
         self.assertEqual(source["id"], "tnpsc")
 
 
