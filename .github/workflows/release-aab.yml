@@ -73,9 +73,9 @@ jobs:
               }
           """
           if "signingConfigs {" not in s:
-              s = re.sub(r"android\\s*\\{", lambda m: m.group(0) + "\\n" + signing, s, count=1)
-          pattern = r"(buildTypes\\s*\\{\\s*release\\s*\\{)"
-          s, count = re.subn(pattern, r"\\1\\n            signingConfig signingConfigs.release", s, count=1)
+              s = re.sub(r"android\s*\{", lambda m: m.group(0) + "\\n" + signing, s, count=1)
+          pattern = r"(buildTypes\s*\{\s*release\s*\{)"
+          s, count = re.subn(pattern, r"\1\n            signingConfig signingConfigs.release", s, count=1)
           if count != 1:
               raise SystemExit("Could not safely attach release signing configuration.")
           p.write_text(s)
