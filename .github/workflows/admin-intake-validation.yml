@@ -12,6 +12,9 @@ on:
       - "app/sw.js"
       - ".github/workflows/ai-job-url-intake.yml"
       - ".github/workflows/admin-intake-validation.yml"
+      - ".github/workflows/ai-publish-approved-draft.yml"
+      - "scripts/publish_ai_draft.py"
+      - "tests/test_publish_ai_draft.py"
   pull_request:
     paths:
       - "scripts/parse_issue_intake.py"
