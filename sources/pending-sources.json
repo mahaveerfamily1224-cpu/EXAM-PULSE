@@ -2,6 +2,23 @@
   "schema_version": "1.0.0",
   "sources": [
     {
+      "id": "pending-bankofbaroda-bank-in",
+      "name": "bankofbaroda.bank.in",
+      "category": "unverified",
+      "source_type": "unverified_candidate",
+      "enabled": false,
+      "domain_allowlist": [
+        "bankofbaroda.bank.in"
+      ],
+      "verification_status": "pending",
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "submitted_urls": [
+        "https://bankofbaroda.bank.in/career/current-opportunities/recruitment-of-professionals-on-regular-basis-in-various-departments-28-12"
+      ],
+      "submission_count": 1
+    },
+    {
       "id": "pending-cdn-digialm-com",
       "name": "cdn.digialm.com",
       "category": "unverified",
