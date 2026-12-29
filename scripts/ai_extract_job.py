@@ -143,10 +143,17 @@ def extract_page(url, domains):
     main = soup.find("main") or soup.find("article") or soup.body or soup
     page_text = re.sub(r"[ \t]+\n", "\n", main.get_text("\n", strip=True))
     links = []
-    for a in soup.find_all("a", href=True):
+    # Keep links from the main recruitment content only. Header/footer/site-wide CTAs
+    # must never become application links for an unrelated vacancy.
+    for a in main.find_all("a", href=True):
         href = urljoin(final_url, a["href"])
         if urlparse(href).scheme in ("http", "https"):
-            links.append({"label": a.get_text(" ", strip=True)[:180], "url": href})
+            label = a.get_text(" ", strip=True)[:180]
+            context_node = a.find_parent(["article", "li", "section"])
+            if context_node is None:
+                context_node = a.parent
+            context = re.sub(r"\\s+", " ", context_node.get_text(" ", strip=True))[:900]
+            links.append({"label": label, "url": href, "context": context})
     return {"requested_url": url, "final_url": final_url, "kind": "html",
             "title": title[:300], "text": page_text[:MAX_TEXT],
             "sha256": hashlib.sha256(raw).hexdigest(), "links": links[:150]}
@@ -183,7 +190,8 @@ def build_source_material(url, source):
                 label = re.sub(r"\s+", " ", link.get("label", "")).strip()
                 href = link.get("url", "")
                 if label and href:
-                    blocks.append(f"OFFICIAL LINK label={label[:180]} URL={href}")
+                    context = re.sub(r"\\s+", " ", link.get("context", "")).strip()
+                    blocks.append(f"OFFICIAL LINK label={label[:180]} context={context[:900]} URL={href}")
     return documents, "\n\n--- DOCUMENT BREAK ---\n\n".join(blocks)[:MAX_TEXT]
 
 
@@ -414,23 +422,34 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     # the verified recruiting authority itself supplied that exact hyperlink; arbitrary external URLs
     # and document downloads remain rejected.
     app_candidates = []
-    for match in re.finditer(r"OFFICIAL LINK label=([^\n]{1,180}?) URL=(https://[^\s]+)", text, re.IGNORECASE):
+    # Only accept an actual anchor captured from the main recruitment content.
+    # A random URL in model output or site-wide navigation is not application evidence.
+    for match in re.finditer(r"OFFICIAL LINK label=([^\n]{1,180}?) context=([^\n]{0,900}?) URL=(https://[^\s]+)", text, re.IGNORECASE):
         label = match.group(1).strip().casefold()
-        candidate_url = match.group(2).rstrip(".,;:]}")
+        context = match.group(2).strip().casefold()
+        candidate_url = match.group(3).rstrip(".,;:]}")
         parsed = urlparse(candidate_url)
-        if ("apply" in label or "registration" in label or "application" in label) and not parsed.path.lower().endswith(".pdf"):
-            if source_verified and host_matches(urlparse(submitted_url).hostname, source.get("domain_allowlist", [])):
-                app_candidates.append(candidate_url)
-    if not app_candidates:
-        for match in re.finditer(r'https?://[^\s<>"()]+', text, re.IGNORECASE):
+        context_has_notice = (
+            ("bob/hrm/rec/advt/" in context)
+            or ("recruitment" in context and ("vacancies" in context or "last date" in context))
+            or ("advertisement" in context and ("vacancies" in context or "last date" in context))
+        )
+        labelled_apply = any(word in label for word in ("apply", "registration", "application"))
+        if (labelled_apply and context_has_notice and parsed.scheme == "https"
+                and not parsed.path.lower().endswith((".pdf", ".doc", ".docx"))):
+            app_candidates.append(candidate_url)
+
+    # For a PDF, a same-domain URL can be accepted only when the PDF explicitly says
+    # applications are submitted through that website. Do not infer a destination from
+    # unrelated URLs elsewhere in the document.
+    if not app_candidates and submitted_is_pdf:
+        for match in re.finditer(r"https://[^\s<>()]+", text, re.IGNORECASE):
             candidate_url = match.group(0).rstrip(".,;:]}")
-            parsed = urlparse(candidate_url)
             context = text[max(0, match.start()-180):min(len(text), match.end()+100)].casefold()
-            if (parsed.scheme == "https" and host_matches(parsed.hostname, source.get("domain_allowlist", []))
-                    and not parsed.path.lower().endswith(".pdf")
-                    and candidate_url.rstrip("/") != submitted_url.rstrip("/")
-                    and any(word in context for word in ("apply", "application", "online", "registration"))):
+            if (host_matches(urlparse(candidate_url).hostname, source.get("domain_allowlist", []))
+                    and any(phrase in context for phrase in ("apply online", "applications will be online", "submit applications", "online application"))):
                 app_candidates.append(candidate_url)
+
     extracted["application_url"] = app_candidates[0] if app_candidates else None
     if app_candidates:
         app_match = re.search(re.escape(app_candidates[0]), text, re.IGNORECASE)
