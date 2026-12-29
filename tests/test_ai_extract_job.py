@@ -262,8 +262,8 @@ class AiExtractJobTests(unittest.TestCase):
             "Psychometric Test or any other test deemed suitable for further selection "
             "process followed by Group Discussion and/or Interview / Multiple rounds of Interviews"
         )
-        material = ("[PDF page 1]\\n" + page_one + "\\n[PDF page 4]\\n" + page_four +
-                    "\\nBOB/HRM/REC/ADVT/2026/22")
+        material = ("[PDF page 1]\n" + page_one + "\n[PDF page 4]\n" + page_four +
+                    "\nBOB/HRM/REC/ADVT/2026/22")
         extracted = {"content_type":"vacancy","field_evidence":[],"notification_number":None,
                      "vacancies":None,"qualification":None,"age_limit":None,
                      "application_start":None,"application_end":None,"selection_process":None,
