@@ -9,7 +9,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 12 * 1024 * 1024
-MAX_TEXT = 42000
+MAX_TEXT = 24000
 USER_AGENT = "EXAM-PULSE-Official-Notice-Reader/1.0"
 
 
@@ -50,8 +50,9 @@ def identify_source(url, sources, source_id=""):
                and host_matches(p.hostname, s.get("domain_allowlist", []))]
     if not matches:
         raise ValueError("This URL does not match an enabled official domain in the source registry.")
-    matches.sort(key=lambda s: max((len(d) for d in s.get("domain_allowlist", [])
-                                    if host_matches(p.hostname, [d])), default=0), reverse=True)
+    if len(matches) > 1:
+        ids = ", ".join(s.get("id", "") for s in matches)
+        raise ValueError("This official domain maps to multiple source entries. Supply source_id to disambiguate: " + ids)
     return matches[0]
 
 
