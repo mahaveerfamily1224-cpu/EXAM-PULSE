@@ -37,6 +37,7 @@ def safe_public_url(url):
 
 
 def identify_source(url, sources, source_id="", pending_sources=None):
+    source_id = (source_id or "").strip().lower()
     p = urlparse(url)
     if not safe_public_url(url):
         raise ValueError("Only public HTTPS URLs are accepted.")
@@ -234,11 +235,26 @@ def call_ollama(material, source_name, source_url):
         raise RuntimeError("LLM did not return valid structured JSON.") from exc
 
 
+def load_pending_registry(path):
+    if not path.exists():
+        return {"schema_version": "1.0.0", "sources": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Invalid JSON in {path.relative_to(ROOT)} at line {exc.lineno}, "
+            f"column {exc.colno}: {exc.msg}. Repair this registry before extraction."
+        ) from exc
+    if not isinstance(data, dict) or not isinstance(data.get("sources"), list):
+        raise ValueError(f"{path.relative_to(ROOT)} must be a JSON object containing a sources array.")
+    return data
+
+
 def make_draft(url, source_id=""):
+    source_id = (source_id or "").strip().lower()
     registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
     pending_path = ROOT / "sources/pending-sources.json"
-    pending_registry = (json.loads(pending_path.read_text(encoding="utf-8"))
-                        if pending_path.exists() else {"schema_version": "1.0.0", "sources": []})
+    pending_registry = load_pending_registry(pending_path)
     source, source_verified = identify_source(url, registry.get("sources", []), source_id,
                                                pending_registry.get("sources", []))
     if not source_verified:
