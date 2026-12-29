@@ -6,6 +6,10 @@ on:
     paths:
       - "scripts/parse_issue_intake.py"
       - "tests/test_parse_issue_intake.py"
+      - "tests/test_admin_intake_ui.py"
+      - "app/admin.html"
+      - "app/src/app.js"
+      - "app/sw.js"
       - ".github/workflows/ai-job-url-intake.yml"
       - ".github/workflows/admin-intake-validation.yml"
   pull_request:
