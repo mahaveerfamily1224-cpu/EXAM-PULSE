@@ -26,6 +26,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install app dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build browser app bundle
+        run: npm run build:app
+      - name: Verify complete static app shell
+        run: test -s app/index.html && test -s app/app.bundle.js && test -s app/admin.html && test -s app/privacy.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload app and privacy policy
