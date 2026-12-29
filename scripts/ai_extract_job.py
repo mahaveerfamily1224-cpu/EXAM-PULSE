@@ -242,11 +242,11 @@ def load_pending_registry(path):
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise ValueError(
-            f"Invalid JSON in {path.relative_to(ROOT)} at line {exc.lineno}, "
+            f"Invalid JSON in {path.name} at line {exc.lineno}, "
             f"column {exc.colno}: {exc.msg}. Repair this registry before extraction."
         ) from exc
     if not isinstance(data, dict) or not isinstance(data.get("sources"), list):
-        raise ValueError(f"{path.relative_to(ROOT)} must be a JSON object containing a sources array.")
+        raise ValueError(f"{path.name} must be a JSON object containing a sources array.")
     return data
 
 
