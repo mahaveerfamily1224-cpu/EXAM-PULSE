@@ -266,6 +266,150 @@ def extract_local_pdf(path, source_url):
              "title": path.name, "text": text, "sha256": hashlib.sha256(raw).hexdigest(), "links": []}], text[:MAX_TEXT]
 
 
+
+def _normalise_evidence_text(value):
+    import unicodedata
+    return re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", str(value or ""))).strip().casefold()
+
+
+def _find_exact_quote(material, quote):
+    quote_norm = _normalise_evidence_text(quote)
+    return bool(quote_norm and quote_norm in _normalise_evidence_text(material))
+
+
+def validate_extraction(extracted, material, documents, source, source_verified, submitted_url):
+    """Replace model confidence with deterministic source/evidence checks."""
+    text = material or ""
+    pages = {}
+    current_page = None
+    for line in text.splitlines():
+        page_match = re.match(r"\\[PDF page (\\d+)\\]", line.strip())
+        if page_match:
+            current_page = int(page_match.group(1))
+        if current_page is not None:
+            pages[current_page] = pages.get(current_page, "") + line + "\\n"
+
+    verified_docs = {d.get("final_url", d.get("requested_url")) for d in documents if d.get("kind") in ("pdf", "html")}
+    evidence = []
+    for item in extracted.get("field_evidence") or []:
+        quote = item.get("value", "")
+        if not _find_exact_quote(text, quote):
+            continue
+        page = item.get("pdf_page")
+        if page is None:
+            for page_no, page_text in pages.items():
+                if _find_exact_quote(page_text, quote):
+                    page = page_no
+                    break
+        evidence.append({
+            "field": str(item.get("field", "source excerpt"))[:100],
+            "value": str(quote)[:1200],
+            "evidence": str(quote)[:1200],
+            "source_url": item.get("source_url") if item.get("source_url") in verified_docs else submitted_url,
+            "pdf_page": page if isinstance(page, int) else None
+        })
+
+    # Derive notification number only from an explicit notice/advertisement label.
+    notice_match = re.search(
+        r"(?:Advt\\.?|Advertisement\\s*(?:No\\.?|Number)|Notification\\s*(?:No\\.?|Number))\\s*[:#-]?\\s*([A-Z0-9][A-Z0-9./_-]{1,30})",
+        text, re.IGNORECASE
+    )
+    if notice_match:
+        extracted["notification_number"] = notice_match.group(1).rstrip(".,;)")
+        excerpt = text[max(0, notice_match.start()-50):min(len(text), notice_match.end()+50)].strip()
+        evidence.append({"field":"notification_number","value":excerpt,"evidence":excerpt,
+                         "source_url":submitted_url,"pdf_page":None})
+
+    # Vacancy numbers must be tied to vacancy/recruitment wording, never URL IDs or arbitrary numbers.
+    vacancy_patterns = [
+        r"(?:Recruitment\\s+of|recruiting)\\s+([0-9][0-9,]*)\\s*\\*?\\s+(?:Engineer|Executive|Supervisor|Management|Trainee|Post|Vacanc)",
+        r"(?:Total\\s+(?:No\\.?\\s+of\\s+)?Vacanc(?:ies|y)|Total\\s+Posts)\\s*[:：-]?\\s*([0-9][0-9,]*)"
+    ]
+    vacancy_match = next((m for pattern in vacancy_patterns for m in re.finditer(pattern, text, re.IGNORECASE)), None)
+    if vacancy_match:
+        extracted["vacancies"] = int(vacancy_match.group(1).replace(",", ""))
+        excerpt = text[max(0, vacancy_match.start()-40):min(len(text), vacancy_match.end()+50)].strip()
+        evidence.append({"field":"vacancies","value":excerpt,"evidence":excerpt,
+                         "source_url":submitted_url,"pdf_page":None})
+    else:
+        extracted["vacancies"] = None
+
+    # The notification URL is the official submitted document, not an LLM-selected substitute.
+    submitted_is_pdf = any(d.get("kind") == "pdf" for d in documents)
+    extracted["official_notification_url"] = submitted_url if source_verified and submitted_is_pdf else extracted.get("official_notification_url")
+
+    # Application destinations must be explicit URLs in the source text, on the official allowlist,
+    # and must not be the notification PDF or another document download.
+    app_candidates = []
+    for match in re.finditer(r"https?://[^\\s<>\\\"'()]+", text, re.IGNORECASE):
+        candidate_url = match.group(0).rstrip(".,;:]}")
+        parsed = urlparse(candidate_url)
+        if (parsed.scheme == "https" and host_matches(parsed.hostname, source.get("domain_allowlist", []))
+                and not parsed.path.lower().endswith(".pdf")
+                and candidate_url.rstrip("/") != submitted_url.rstrip("/")):
+            context = text[max(0, match.start()-180):min(len(text), match.end()+100)].casefold()
+            if any(word in context for word in ("apply", "application", "online", "registration", "website", "careers")):
+                app_candidates.append(candidate_url)
+    extracted["application_url"] = app_candidates[0] if app_candidates else None
+
+    # Keep only claims that have an exact supporting excerpt. Avoid broad age ranges and paraphrases
+    # being accepted merely because a nearby heading exists.
+    evidence_fields = " ".join(item["field"].casefold() for item in evidence)
+    field_rules = {
+        "qualification": ("qualification", "educational", "eligibility"),
+        "age_limit": ("age", "upper age"),
+        "application_start": ("application start", "opening date", "start date"),
+        "application_end": ("application end", "closing date", "last date"),
+        "selection_process": ("selection", "examination", "interview"),
+        "location": ("location", "place of posting", "posting"),
+        "post_title": ("recruitment", "position", "post"),
+        "organization": ("company profile", "organization", "organisation", "bhel")
+    }
+    for field, labels in field_rules.items():
+        value = extracted.get(field)
+        supported = any(any(label in item["field"].casefold() for label in labels)
+                        and _find_exact_quote(text, item["value"]) for item in evidence)
+        if value and not supported and field not in ("organization",):
+            # A title can also be retained when the exact title appears in the source text.
+            if not (field == "post_title" and _find_exact_quote(text, value)):
+                extracted[field] = None
+    if source_verified:
+        extracted["organization"] = source.get("name") or extracted.get("organization")
+
+    # Never let an AI confidence score override evidence. Recalculate a capped diagnostic score.
+    populated = [k for k in ("notification_number","vacancies","qualification","age_limit",
+                 "application_start","application_end","selection_process","location","application_url")
+                 if extracted.get(k) not in (None, "")]
+    supported_count = sum(1 for k in populated if (
+        k == "vacancies" and vacancy_match or
+        k == "notification_number" and notice_match or
+        k == "application_url" and bool(app_candidates) or
+        k not in ("vacancies","notification_number","application_url") and any(
+            any(alias in item["field"].casefold() for alias in field_rules.get(k, (k,)))
+            and _find_exact_quote(text, item["value"]) for item in evidence)))
+    extracted["confidence"] = min(90, round(100 * supported_count / max(1, len(populated))))
+
+    blockers = []
+    if not source_verified:
+        blockers.append("Source domain is not verified as an official recruitment source.")
+    if extracted.get("content_type") != "vacancy":
+        blockers.append("The source content is not classified as a vacancy.")
+    for field, label in (("notification_number","Notification/advertisement number"),
+                         ("vacancies","Vacancy count"),
+                         ("application_end","Application closing date"),
+                         ("official_notification_url","Official notification URL"),
+                         ("application_url","Official application destination")):
+        if extracted.get(field) in (None, ""):
+            blockers.append(label + " is missing or lacks sufficient verification.")
+    if extracted.get("application_url") and (
+        extracted["application_url"].lower().endswith(".pdf")
+        or extracted["application_url"].rstrip("/") == submitted_url.rstrip("/")
+        or not host_matches(urlparse(extracted["application_url"]).hostname, source.get("domain_allowlist", []))
+    ):
+        extracted["application_url"] = None
+        blockers.append("Application URL is a document link or is outside the verified official domain.")
+    return evidence, blockers
+
 def make_draft(url, source_id="", local_pdf_path=""):
     source_id = (source_id or "").strip().lower()
     registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
@@ -282,19 +426,14 @@ def make_draft(url, source_id="", local_pdf_path=""):
     if not material.strip():
         raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
     extracted = call_ollama(material, source.get("name", source["id"]), url)
-    warnings = []
-    if not source_verified:
-        warnings.append("New source saved as pending and unverified. Verify the organisation and domain before adding it to active sources.")
-    if extracted.get("content_type") != "vacancy":
-        warnings.append("This does not appear to be a vacancy notice; do not add it to the vacancy feed.")
-    if not extracted.get("application_end"):
-        warnings.append("Application closing date was not extracted.")
-    if not extracted.get("official_notification_url"):
-        warnings.append("Official notification URL was not identified.")
-    if not extracted.get("application_url"):
-        warnings.append("Official application destination was not identified.")
-    if not extracted.get("field_evidence"):
-        warnings.append("No field-level evidence was returned by the model.")
+    evidence, blockers = validate_extraction(extracted, material, documents, source, source_verified, url)
+    warnings = list(blockers)
+    if not extracted.get("application_start"):
+        warnings.append("Application opening date was not verified from an exact source excerpt.")
+    if not extracted.get("age_limit"):
+        warnings.append("Age limit was not retained because post/category-specific evidence was insufficient.")
+    if not evidence:
+        warnings.append("No exact field-level source excerpts passed evidence validation.")
     return {
         "schema_version": "1.0.0", "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "awaiting_human_approval", "publication_enabled": False,
