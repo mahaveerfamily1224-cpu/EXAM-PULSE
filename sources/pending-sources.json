@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "pending-cdn-digialm-com",
+      "name": "cdn.digialm.com",
+      "category": "unverified",
+      "source_type": "unverified_candidate",
+      "enabled": false,
+      "domain_allowlist": [
+        "cdn.digialm.com"
+      ],
+      "verification_status": "pending",
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "submitted_urls": [
+        "https://cdn.digialm.com/EForms/configuredHtml/33192/103379/HHccs0RNZAobMPyMcO/Index.html"
+      ],
+      "submission_count": 1
+    }
+  ]
+}\n
