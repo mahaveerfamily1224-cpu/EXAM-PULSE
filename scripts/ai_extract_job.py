@@ -341,7 +341,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     # Application destinations must be explicit URLs in the source text, on the official allowlist,
     # and must not be the notification PDF or another document download.
     app_candidates = []
-    for match in re.finditer(r"https?://[^\s<>\\"'()]+", text, re.IGNORECASE):
+    for match in re.finditer(r'https?://[^\\s<>"()]+', text, re.IGNORECASE):
         candidate_url = match.group(0).rstrip(".,;:]}")
         parsed = urlparse(candidate_url)
         if (parsed.scheme == "https" and host_matches(parsed.hostname, source.get("domain_allowlist", []))
