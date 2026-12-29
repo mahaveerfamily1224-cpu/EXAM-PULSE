@@ -1,0 +1,123 @@
+name: EXAM PULSE - AI Job URL Intake
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: exam-pulse-ai-intake
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    if: github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.title, '[AI Intake] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install extraction dependencies
+        run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
+
+      - name: Validate and read submitted URL
+        id: intake
+        run: python scripts/parse_issue_intake.py --event "$GITHUB_EVENT_PATH" --github-output "$GITHUB_OUTPUT"
+
+      - name: Install local Ollama runtime
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+
+      - name: Download extraction model
+        run: ollama pull qwen2.5:3b
+
+      - name: Extract official notice into review-only draft
+        env:
+          OFFICIAL_URL: ${{ steps.intake.outputs.official_url }}
+          SOURCE_ID: ${{ steps.intake.outputs.source_id }}
+          OLLAMA_MODEL: qwen2.5:3b
+        run: python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
+
+      - name: Persist newly discovered unverified source candidate
+        if: always()
+        run: |
+          if [ -f sources/pending-sources.json ]; then
+            git add sources/pending-sources.json
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "Register URL intake source candidate"
+              git push
+            fi
+          fi
+
+      - name: Upload full evidence-backed draft
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-pulse-ai-draft-issue-${{ github.event.issue.number }}
+          path: ai-draft.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Post extraction preview to the intake issue
+        if: always() && hashFiles('ai-draft.json') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const d = JSON.parse(fs.readFileSync('ai-draft.json', 'utf8'));
+            const x = d.extracted || {};
+            const v = d.validation || {};
+            const rows = [
+              ['Content type', x.content_type], ['Organisation', x.organization],
+              ['Post title', x.post_title], ['Notification number', x.notification_number],
+              ['Vacancies', x.vacancies], ['Qualification', x.qualification], ['Age limit', x.age_limit],
+              ['Application start', x.application_start], ['Application end', x.application_end],
+              ['Selection process', x.selection_process], ['Location', x.location],
+              ['Official notification', x.official_notification_url], ['Official Apply URL', x.application_url],
+              ['Evidence confidence', (x.confidence ?? 0) + '/100']
+            ];
+            const clean = value => String(value ?? 'Not verified').replace(/[\r\n|]/g, ' ').slice(0, 500);
+            const table = rows.map(([k,val]) => '| ' + k + ' | ' + clean(val) + ' |').join('\n');
+            const warnings = (v.warnings || []).map(w => '- ' + clean(w)).join('\n') || '- None';
+            const evidence = (x.field_evidence || []).slice(0, 12).map(e =>
+              '- **' + clean(e.field) + '**: "' + clean(e.evidence) + '" (' + clean(e.source_url) +
+              (e.pdf_page ? ', PDF page ' + e.pdf_page : '') + ')'
+            ).join('\n') || '- No field evidence passed validation.';
+            const runUrl = context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
+            const body = [
+              '## EXAM PULSE AI extraction preview',
+              '',
+              '**Status: Awaiting your review. This draft has NOT been published.**',
+              '',
+              '| Field | Extracted value |', '|---|---|', table,
+              '', '### Validation warnings', warnings,
+              '', '### Source evidence (first 12)', evidence,
+              '', '### Full draft',
+              'Download ai-draft.json from the workflow artifact in the [workflow run](' + runUrl + ').',
+              '',
+              'Do not approve if the notification number, vacancy count, closing date or official Apply URL is wrong or missing.',
+              'A missing/incorrect Apply URL is a hard blocker; never substitute an unrelated portal.',
+              '',
+              'This workflow only creates a review draft. No vacancy has been added to the public app.'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body
+            });

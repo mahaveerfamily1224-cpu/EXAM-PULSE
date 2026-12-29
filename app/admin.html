@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243a"><title>EXAM PULSE · Admin URL Intake</title><link rel="stylesheet" href="./styles/main.css"><style>
+.admin-wrap{max-width:760px;margin:40px auto;padding:24px}.admin-panel{background:var(--panel,#fff);border:1px solid var(--line,#dce4ed);border-radius:20px;padding:28px;box-shadow:0 12px 34px #10243a12}.admin-kicker{color:#168b83;font-weight:700;letter-spacing:.12em;font-size:12px}.admin-panel h1{font-size:clamp(28px,5vw,40px);margin:10px 0}.admin-panel p{line-height:1.65;color:var(--muted,#64748b)}.admin-panel label{display:block;font-weight:650;margin:20px 0 8px}.admin-panel input{width:100%;box-sizing:border-box;padding:15px;border:1px solid var(--line,#dce4ed);border-radius:12px;font:inherit}.admin-panel button{margin-top:18px;background:#10243a;color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;font-weight:700;cursor:pointer;width:100%}.admin-note{background:#eef7f6;border-radius:12px;padding:14px;color:#174c49!important;font-size:14px}.admin-error{color:#b42318!important}.admin-back{display:inline-block;margin-bottom:18px;color:inherit}
+</style></head><body><main class="admin-wrap"><a class="admin-back" href="./index.html#profile">← Back to EXAM PULSE</a><section class="admin-panel">
+<div class="admin-kicker">EXAM PULSE · ADMIN</div><h1>Submit an official job URL</h1>
+<p>Paste the recruiting authority's official vacancy page or notification PDF. EXAM PULSE will fetch the page, inspect linked official documents and prepare an evidence-backed draft for your review.</p>
+<div class="admin-note">Nothing is published automatically. The AI draft is posted back to the review workflow. You must check the evidence and approve it separately.</div>
+<form id="intake-form"><label for="job-url">Official job notification URL</label><input id="job-url" type="url" placeholder="https://recruitment.example.gov.in/notification" required autocomplete="url"><label for="source-id">Registered source ID (optional)</label><input id="source-id" type="text" placeholder="Example: tnpsc, bhel, ibps"><button type="submit">Continue to secure submission ↗</button><p id="form-error" class="admin-error" role="alert" aria-live="polite"></p></form>
+<p>For security, final submission opens GitHub sign-in. Only the repository owner can trigger extraction. No GitHub token is stored in this app.</p></section></main>
+<script>
+document.getElementById('intake-form').addEventListener('submit',function(event){
+ event.preventDefault();const error=document.getElementById('form-error');error.textContent='';
+ const raw=document.getElementById('job-url').value.trim();let parsed;
+ try{parsed=new URL(raw)}catch{error.textContent='Enter a valid official URL.';return}
+ if(parsed.protocol!=='https:'||!parsed.hostname){error.textContent='Only public HTTPS URLs are accepted.';return}
+ const source=document.getElementById('source-id').value.trim();
+ const body='### Official job URL\n\n'+raw+'\n\n### Source ID (optional)\n\n'+(source||'Leave blank for automatic source matching')+'\n';
+ const params=new URLSearchParams({template:'ai-job-intake.md',title:'[AI Intake] '+parsed.hostname+' recruitment notice',body});
+ window.location.href='https://github.com/mahaveerfamily1224-cpu/EXAM-PULSE/issues/new?'+params.toString();
+});
+</script></body></html>
