@@ -57,7 +57,7 @@ jobs:
         if: steps.tamilanguide.outcome == 'success'
         run: python scripts/import_discovery_results.py
       - name: Install official notice PDF text extractor
-        run: python -m pip install --disable-pip-version-check --quiet pypdf
+        run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
       - name: Discover notice links and extract official detail-page/PDF deadlines
         run: python scripts/discover_official_portals.py
       - name: Merge official-source notice candidates into the automatic queue
