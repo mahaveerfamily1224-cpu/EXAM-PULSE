@@ -1,12 +1,10 @@
 name: Deploy EXAM PULSE web app and privacy page
 
+# Manual only until GitHub Pages is enabled in repository Settings → Pages
+# (Source: GitHub Actions). Auto-push deploys failed because the pages
+# environment was not configured; re-enable the push trigger after setup.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - ".github/workflows/deploy-pages.yml"
 
 permissions:
   contents: read
