@@ -22,10 +22,37 @@ class AiExtractJobTests(unittest.TestCase):
             source = module.identify_source("https://www.tnpsc.gov.in/notifications", self.sources)
         self.assertEqual(source["id"], "tnpsc")
 
-    def test_rejects_unregistered_domain(self):
+    def test_unregistered_domain_becomes_pending_candidate(self):
         with patch.object(module, "safe_public_url", return_value=True):
-            with self.assertRaisesRegex(ValueError, "does not match"):
-                module.identify_source("https://fake-tnpsc.gov.in/notice", self.sources)
+            candidate, verified = module.identify_source(
+                "https://new-recruitment.example/notice", self.sources)
+        self.assertFalse(verified)
+        self.assertEqual(candidate["source_type"], "unverified_candidate")
+        self.assertEqual(candidate["verification_status"], "pending")
+        self.assertEqual(candidate["domain_allowlist"], ["new-recruitment.example"])
+
+    def test_existing_pending_domain_can_be_reused_but_not_trusted(self):
+        pending = [{
+            "id": "pending-careers-example-org", "name": "careers.example.org",
+            "source_type": "unverified_candidate", "domain_allowlist": ["careers.example.org"]
+        }]
+        with patch.object(module, "safe_public_url", return_value=True):
+            candidate, verified = module.identify_source(
+                "https://careers.example.org/jobs", self.sources, pending_sources=pending)
+        self.assertFalse(verified)
+        self.assertEqual(candidate["id"], "pending-careers-example-org")
+
+    def test_pending_registry_records_new_urls_without_trusting_them(self):
+        pending = {"schema_version": "1.0.0", "sources": []}
+        candidate = {
+            "id": "pending-careers-example-org", "domain_allowlist": ["careers.example.org"],
+            "submitted_urls": ["https://careers.example.org/notice"], "submission_count": 1
+        }
+        module.update_pending_registry(candidate, pending, "https://careers.example.org/notice")
+        module.update_pending_registry(candidate, pending, "https://careers.example.org/notice-2")
+        self.assertEqual(len(pending["sources"]), 1)
+        self.assertEqual(pending["sources"][0]["submission_count"], 2)
+        self.assertEqual(pending["sources"][0]["verification_status"], "pending")
 
     def test_rejects_wrong_explicit_source(self):
         with patch.object(module, "safe_public_url", return_value=True):
