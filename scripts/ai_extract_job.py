@@ -351,6 +351,14 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             if any(word in context for word in ("apply", "application", "online", "registration", "website", "careers")):
                 app_candidates.append(candidate_url)
     extracted["application_url"] = app_candidates[0] if app_candidates else None
+    if app_candidates:
+        app_match = re.search(re.escape(app_candidates[0]), text, re.IGNORECASE)
+        if app_match:
+            excerpt = text[max(0, app_match.start()-90):min(len(text), app_match.end()+90)].strip()
+            app_page = next((page_no for page_no, page_text in pages.items()
+                             if _find_exact_quote(page_text, app_candidates[0])), None)
+            evidence.append({"field":"application_url","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":app_page})
 
     # Keep only claims that have an exact supporting excerpt. Avoid broad age ranges and paraphrases
     # being accepted merely because a nearby heading exists.
@@ -427,6 +435,19 @@ def make_draft(url, source_id="", local_pdf_path=""):
         raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
     extracted = call_ollama(material, source.get("name", source["id"]), url)
     evidence, blockers = validate_extraction(extracted, material, documents, source, source_verified, url)
+    if extracted.get("content_type") == "vacancy":
+        parts = []
+        if extracted.get("organization"):
+            parts.append(str(extracted["organization"]))
+        if extracted.get("post_title"):
+            parts.append(str(extracted["post_title"]))
+        if extracted.get("vacancies") is not None:
+            parts.append(f"{extracted['vacancies']} vacancies")
+        extracted["summary"] = ". ".join(parts) + "."
+        if extracted.get("application_end") is None:
+            extracted["summary"] += " Application closing date has not been verified from the submitted official document."
+        if extracted.get("application_url") is None:
+            extracted["summary"] += " Official application destination still needs verification."
     warnings = list(blockers)
     if not extracted.get("application_start"):
         warnings.append("Application opening date was not verified from an exact source excerpt.")
