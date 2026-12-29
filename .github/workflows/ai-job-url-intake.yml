@@ -53,17 +53,24 @@ jobs:
           OLLAMA_MODEL: qwen2.5:3b
         run: python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
 
-      - name: Persist newly discovered unverified source candidate
+      - name: Persist review draft and newly discovered source candidate
         if: always()
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
+          if [ -f ai-draft.json ]; then
+            mkdir -p data/pending-ai-drafts
+            cp ai-draft.json "data/pending-ai-drafts/issue-${ISSUE_NUMBER}.json"
+            git add "data/pending-ai-drafts/issue-${ISSUE_NUMBER}.json"
+          fi
           if [ -f sources/pending-sources.json ]; then
             git add sources/pending-sources.json
-            if ! git diff --cached --quiet; then
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git commit -m "Register URL intake source candidate"
-              git push
-            fi
+          fi
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Save AI review draft for issue #${ISSUE_NUMBER}"
+            git push
           fi
 
       - name: Upload full evidence-backed draft
