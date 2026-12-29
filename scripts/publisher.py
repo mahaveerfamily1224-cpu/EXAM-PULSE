@@ -70,7 +70,7 @@ def split_current_jobs(jobs,today=None):
         except (TypeError,ValueError): start_date=None
         if start_date and start_date>today:
             job["status"]="upcoming"; skipped_ids.append(job.get("id","<unknown>")); continue
-        job["status"]="published"; job["publication_mode"]="automatic"; published.append({**job})
+        job["status"]="published"; job["publication_mode"]=job.get("publication_mode") or "automatic"; published.append({**job})
     return published,expired_ids,skipped_ids
 
 def main():
