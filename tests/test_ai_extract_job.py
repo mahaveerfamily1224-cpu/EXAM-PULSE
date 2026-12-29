@@ -102,7 +102,7 @@ class AiExtractJobTests(unittest.TestCase):
         import tempfile, json
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pending-sources.json"
-            path.write_text(json.dumps({"schema_version": "1.0.0", "sources": []}) + "\n", encoding="utf-8")
+            path.write_text(json.dumps({"schema_version": "1.0.0", "sources": []}), encoding="utf-8")
             self.assertEqual(module.load_pending_registry(path)["sources"], [])
 
 if __name__ == "__main__":
