@@ -152,7 +152,7 @@ def extract_page(url, domains):
             context_node = a.find_parent(["article", "li", "section"])
             if context_node is None:
                 context_node = a.parent
-            context = re.sub(r"\\s+", " ", context_node.get_text(" ", strip=True))[:900]
+            context = re.sub(r"\s+", " ", context_node.get_text(" ", strip=True))[:900]
             links.append({"label": label, "url": href, "context": context})
     return {"requested_url": url, "final_url": final_url, "kind": "html",
             "title": title[:300], "text": page_text[:MAX_TEXT],
@@ -190,7 +190,7 @@ def build_source_material(url, source):
                 label = re.sub(r"\s+", " ", link.get("label", "")).strip()
                 href = link.get("url", "")
                 if label and href:
-                    context = re.sub(r"\\s+", " ", link.get("context", "")).strip()
+                    context = re.sub(r"\s+", " ", link.get("context", "")).strip()
                     blocks.append(f"OFFICIAL LINK label={label[:180]} context={context[:900]} URL={href}")
     return documents, "\n\n--- DOCUMENT BREAK ---\n\n".join(blocks)[:MAX_TEXT]
 
