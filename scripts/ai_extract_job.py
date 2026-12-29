@@ -269,7 +269,7 @@ def extract_local_pdf(path, source_url):
 
 def _normalise_evidence_text(value):
     import unicodedata
-    return re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", str(value or ""))).strip().casefold()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(value or ""))).strip().casefold()
 
 
 def _find_exact_quote(material, quote):
@@ -283,11 +283,11 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     pages = {}
     current_page = None
     for line in text.splitlines():
-        page_match = re.match(r"\\[PDF page (\\d+)\\]", line.strip())
+        page_match = re.match(r"\[PDF page (\d+)\]", line.strip())
         if page_match:
             current_page = int(page_match.group(1))
         if current_page is not None:
-            pages[current_page] = pages.get(current_page, "") + line + "\\n"
+            pages[current_page] = pages.get(current_page, "") + line + "\n"
 
     verified_docs = {d.get("final_url", d.get("requested_url")) for d in documents if d.get("kind") in ("pdf", "html")}
     evidence = []
@@ -311,7 +311,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
     # Derive notification number only from an explicit notice/advertisement label.
     notice_match = re.search(
-        r"(?:Advt\\.?|Advertisement\\s*(?:No\\.?|Number)|Notification\\s*(?:No\\.?|Number))\\s*[:#-]?\\s*([A-Z0-9][A-Z0-9./_-]{1,30})",
+        r"(?:Advt\.?|Advertisement\s*(?:No\.?|Number)|Notification\s*(?:No\.?|Number))\s*[:#-]?\s*([A-Z0-9][A-Z0-9./_-]{1,30})",
         text, re.IGNORECASE
     )
     if notice_match:
@@ -322,8 +322,8 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
     # Vacancy numbers must be tied to vacancy/recruitment wording, never URL IDs or arbitrary numbers.
     vacancy_patterns = [
-        r"(?:Recruitment\\s+of|recruiting)\\s+([0-9][0-9,]*)\\s*\\*?\\s+(?:Engineer|Executive|Supervisor|Management|Trainee|Post|Vacanc)",
-        r"(?:Total\\s+(?:No\\.?\\s+of\\s+)?Vacanc(?:ies|y)|Total\\s+Posts)\\s*[:：-]?\\s*([0-9][0-9,]*)"
+        r"(?:Recruitment\s+of|recruiting)\s+([0-9][0-9,]*)\s*\*?\s+(?:Engineer|Executive|Supervisor|Management|Trainee|Post|Vacanc)",
+        r"(?:Total\s+(?:No\.?\s+of\s+)?Vacanc(?:ies|y)|Total\s+Posts)\s*[:：-]?\s*([0-9][0-9,]*)"
     ]
     vacancy_match = next((m for pattern in vacancy_patterns for m in re.finditer(pattern, text, re.IGNORECASE)), None)
     if vacancy_match:
@@ -341,7 +341,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     # Application destinations must be explicit URLs in the source text, on the official allowlist,
     # and must not be the notification PDF or another document download.
     app_candidates = []
-    for match in re.finditer(r"https?://[^\\s<>\\\"'()]+", text, re.IGNORECASE):
+    for match in re.finditer(r"https?://[^\s<>\\"'()]+", text, re.IGNORECASE):
         candidate_url = match.group(0).rstrip(".,;:]}")
         parsed = urlparse(candidate_url)
         if (parsed.scheme == "https" and host_matches(parsed.hostname, source.get("domain_allowlist", []))
