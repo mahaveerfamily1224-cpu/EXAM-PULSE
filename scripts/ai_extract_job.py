@@ -526,7 +526,7 @@ def make_draft(url, source_id="", local_pdf_path=""):
         "status": "awaiting_human_approval", "publication_enabled": False,
         "source": {"id": source["id"], "name": source.get("name"), "category": source.get("category"),
                    "verification_status": "verified_official" if source_verified else "pending_unverified",
-                   "trusted_for_automatic_scanning": bool(source_verified)},
+                   "trusted_for_automatic_scanning": bool(source_verified and source.get("verification_mode") == "automatic_publication")},
         "submitted_url": url,
         "documents": [{"url": d.get("final_url", d.get("requested_url")), "kind": d["kind"],
                        "title": d.get("title"), "sha256": d.get("sha256"), "error": d.get("error")}
