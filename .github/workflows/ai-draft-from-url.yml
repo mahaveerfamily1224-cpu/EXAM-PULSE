@@ -49,8 +49,8 @@ jobs:
         run: ollama pull "$OLLAMA_MODEL"
       - name: Fetch official URL and generate evidence-backed draft
         env:
-          OFFICIAL_URL: \${{ inputs.official_url }}
-          SOURCE_ID: \${{ inputs.source_id }}
+          OFFICIAL_URL: ${{ inputs.official_url }}
+          SOURCE_ID: ${{ inputs.source_id }}
           OLLAMA_MODEL: qwen2.5:3b
         run: |
           python scripts/ai_extract_job.py \
