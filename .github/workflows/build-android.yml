@@ -10,6 +10,12 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/build-android.yml"
+      - "app/**"
+      - "data/published-jobs.json"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.json"
+      - "scripts/configure_android_native.py"
 permissions:
   contents: read
 concurrency:
