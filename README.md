@@ -20,6 +20,8 @@ EXAM PULSE is an Android-first government recruitment discovery app for India-wi
 - Phase 3 — recruitment data schema, official-source registry, discovery, review queue, duplicate checks, validation and publication gate.
 - Phase 4 — verified-only feed integration, search and filters, job details, preliminary eligibility matching, saved jobs, application tracker, exam calendar, local reminders and backup import/export.
 - Phase 5 — Android-safe layout, reduced tap highlight, offline typography, accessible focus states, app icon metadata and reduced-motion support.\n- Phase 6 — Daily official-portal reachability monitoring with domain allowlists and manual vacancy verification; no automatic vacancy publishing.\n- Phase 7 — Improved preliminary eligibility ranking with conservative review outcomes for uncertain age relaxations and notification-specific rules.\n- Phase 8 — Offline source-health status, local reminder improvements, and Android back navigation. Reminders display while the app is open; guaranteed background delivery is not claimed.\n- Phase 9 — Release checklist, versioned app metadata, debug APK build and release-security guidance.\n- Android packaging — Capacitor Android project generation and debug APK build through GitHub Actions.
+- Phase 10 — Admin-only URL intake with AI extraction of official HTML pages and linked PDFs, evidence preview and review-only drafts.
+- Phase 11 — Explicit repository-owner approval and deterministic publication gates for AI-extracted vacancies.
 
 ## Build Android APK
 
@@ -36,6 +38,18 @@ To build:
 6. Extract the ZIP and install `app-debug.apk` on an Android device. Allow installation from that source if Android asks.
 
 The debug APK is for testing and direct installation. It is not a signed Google Play release. The current candidate version is 0.8.3 (Android versionCode 3). A production release requires a protected signing key and release configuration; never commit signing credentials to this public repository.
+
+## Submit a job URL and publish it
+
+1. Open EXAM PULSE and go to **Profile & settings → Admin tools → Submit job URL**.
+2. Paste the official recruiting-authority vacancy page or notification PDF URL. HTTPS is required.
+3. Continue to GitHub and submit the prefilled **AI Intake** issue while signed in as the repository owner.
+4. Wait for the **EXAM PULSE - AI Job URL Intake** workflow. It fetches the page and linked official PDFs, then posts an extraction preview with source evidence and warnings to the issue. The complete JSON draft is available as a workflow artifact and is also saved in the repository's private review queue path.
+5. Check the notification number, vacancy count, qualification, dates, official notification PDF and official Apply destination against the source. Never approve an unrelated Apply URL or missing required detail.
+6. If every required field and evidence item is correct, add the exact issue comment `/approve` as the repository owner. The approval workflow validates duplicates, source allowlist, evidence, dates and application destination before rebuilding the public feed.
+7. If validation fails, the public feed remains unchanged. Read the workflow error, correct the source details and submit a new intake issue.
+
+The Android app contains no GitHub access token. GitHub sign-in is required for secure intake, and only the repository owner can trigger extraction or approve publication. A submitted URL alone never publishes a vacancy. Unverified domains remain pending, and expired vacancies are not published as open applications.
 
 ## Recruitment data status
 
