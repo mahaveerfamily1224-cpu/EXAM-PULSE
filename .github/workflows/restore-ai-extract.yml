@@ -1,6 +1,13 @@
 name: Restore AI extract script
+
 on:
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type restore to run"
+        required: false
+        default: "restore"
+
 jobs:
   restore:
     runs-on: ubuntu-latest
@@ -75,5 +82,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scripts/ai_extract_job.py
+          git status
           git commit -m "Restore full AI extract script with resilient fetch retries"
           git push
