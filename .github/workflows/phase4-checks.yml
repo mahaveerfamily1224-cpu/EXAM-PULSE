@@ -16,6 +16,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Python extraction dependencies
+        run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
