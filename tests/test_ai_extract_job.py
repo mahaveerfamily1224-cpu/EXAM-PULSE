@@ -167,14 +167,14 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(any("Vacancy count" in x for x in blockers))
 
     def test_pdf_is_never_accepted_as_application_destination(self):
-        material = "Apply online at https://careers.example.gov.in/apply"
+        material = "General footer: Apply online at https://careers.example.gov.in/apply"
         extracted = {"content_type":"vacancy","field_evidence":[],"application_url":"https://careers.example.gov.in/notice.pdf"}
         docs=[]
         evidence, blockers = module.validate_extraction(
             extracted, material, docs,
             {"name":"Example","domain_allowlist":["careers.example.gov.in"]}, True,
             "https://careers.example.gov.in/notice.pdf")
-        self.assertEqual(extracted["application_url"],"https://careers.example.gov.in/apply")
+        self.assertIsNone(extracted["application_url"])
 
 
     def test_bank_of_baroda_summary_fields_are_extracted_from_official_page(self):
@@ -218,6 +218,33 @@ class AiExtractJobTests(unittest.TestCase):
             {"domain_allowlist":["bankofbaroda.bank.in"]}, True,
             "https://bankofbaroda.bank.in/career/example")
         self.assertEqual(extracted["official_notification_url"],"https://bankofbaroda.bank.in/career/notice.pdf")
+
+
+    def test_unrelated_external_apply_link_is_rejected(self):
+        material = (
+            "OFFICIAL LINK label=Apply Now context=Bank of Baroda personal banking product "
+            "Apply Now URL=https://pmsuryaghar.gov.in/#/"
+        )
+        extracted = {"content_type":"vacancy","field_evidence":[],"application_url":"https://pmsuryaghar.gov.in/#/"}
+        evidence, blockers = module.validate_extraction(extracted, material,
+            [{"kind":"html","final_url":"https://bankofbaroda.bank.in/career/example"}],
+            {"name":"Bank of Baroda","domain_allowlist":["bankofbaroda.bank.in"]}, True,
+            "https://bankofbaroda.bank.in/career/example")
+        self.assertIsNone(extracted["application_url"])
+        self.assertTrue(any("application destination" in x for x in blockers))
+
+    def test_recruitment_card_apply_link_is_accepted_from_contextual_anchor(self):
+        material = (
+            "OFFICIAL LINK label=Apply Now context=RECRUITMENT OF PROFESSIONALS "
+            "BOB/HRM/REC/ADVT/2026/22 Vacancies 105 Last Date to apply 28 Dec 2026 "
+            "URL=https://ibpsonline.ibps.in/bobdec26/"
+        )
+        extracted = {"content_type":"vacancy","field_evidence":[],"application_url":None}
+        module.validate_extraction(extracted, material,
+            [{"kind":"html","final_url":"https://bankofbaroda.bank.in/career/example"}],
+            {"name":"Bank of Baroda","domain_allowlist":["bankofbaroda.bank.in"]}, True,
+            "https://bankofbaroda.bank.in/career/example")
+        self.assertEqual(extracted["application_url"],"https://ibpsonline.ibps.in/bobdec26/")
 
 if __name__ == "__main__":
     unittest.main()
