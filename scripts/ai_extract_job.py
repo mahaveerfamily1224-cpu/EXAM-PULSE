@@ -177,6 +177,13 @@ def build_source_material(url, source):
     for doc in documents:
         if doc.get("text"):
             blocks.append(f"DOCUMENT: {doc.get('title','')}\nURL: {doc['final_url']}\n{doc['text']}")
+        if doc.get("kind") == "html":
+            # Preserve official-page anchor labels and destinations for deterministic Apply Now extraction.
+            for link in doc.get("links", []):
+                label = re.sub(r"\s+", " ", link.get("label", "")).strip()
+                href = link.get("url", "")
+                if label and href:
+                    blocks.append(f"OFFICIAL LINK label={label[:180]} URL={href}")
     return documents, "\n\n--- DOCUMENT BREAK ---\n\n".join(blocks)[:MAX_TEXT]
 
 
@@ -309,12 +316,53 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             "pdf_page": page if isinstance(page, int) else None
         })
 
+    # Deterministic extraction for common official career-page summary fields.
+    bob_notice = re.search(r"\bBOB/HRM/REC/ADVT/\d{4}/\d+\b", text, re.IGNORECASE)
+    if bob_notice:
+        extracted["notification_number"] = bob_notice.group(0).upper()
+        excerpt = text[max(0, bob_notice.start()-90):min(len(text), bob_notice.end()+90)].strip()
+        evidence.append({"field":"notification_number","value":excerpt,"evidence":excerpt,
+                         "source_url":submitted_url,"pdf_page":None})
+
+    labelled_vacancy = re.search(r"\bVacancies?\s*[:：-]\s*([0-9][0-9,]*)\b", text, re.IGNORECASE)
+    if labelled_vacancy:
+        extracted["vacancies"] = int(labelled_vacancy.group(1).replace(",", ""))
+        excerpt = text[max(0, labelled_vacancy.start()-70):min(len(text), labelled_vacancy.end()+70)].strip()
+        evidence.append({"field":"vacancies","value":excerpt,"evidence":excerpt,
+                         "source_url":submitted_url,"pdf_page":None})
+
+    date_match = re.search(
+        r"(?:Last\s+Date\s+to\s+apply|Last\s+date\s+for\s+application|Application\s+closing\s+date|Closing\s+date)\s*[:：-]\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}|\d{1,2}[/-]\d{1,2}[/-]\d{4})",
+        text, re.IGNORECASE
+    )
+    if date_match:
+        raw_date = date_match.group(1).strip()
+        parsed_date = None
+        for fmt in ("%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y"):
+            try:
+                parsed_date = datetime.strptime(raw_date, fmt).date().isoformat()
+                break
+            except ValueError:
+                pass
+        if parsed_date:
+            extracted["application_end"] = parsed_date
+            excerpt = text[max(0, date_match.start()-60):min(len(text), date_match.end()+60)].strip()
+            evidence.append({"field":"application_end","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":None})
+
+    location_match = re.search(r"\bLocation\s*[:：-]\s*(Pan\s+India|[A-Za-z][A-Za-z ,&()/-]{1,80})", text, re.IGNORECASE)
+    if location_match:
+        extracted["location"] = re.sub(r"\s+", " ", location_match.group(1)).strip()
+        excerpt = text[max(0, location_match.start()-40):min(len(text), location_match.end()+60)].strip()
+        evidence.append({"field":"location","value":excerpt,"evidence":excerpt,
+                         "source_url":submitted_url,"pdf_page":None})
+
     # Derive notification number only from an explicit notice/advertisement label.
     notice_match = re.search(
         r"(?:Advt\.?|Advertisement\s*(?:No\.?|Number)|Notification\s*(?:No\.?|Number))\s*[:#-]?\s*([A-Z0-9][A-Z0-9./_-]{1,30})",
         text, re.IGNORECASE
     )
-    if notice_match:
+    if notice_match and not bob_notice:
         extracted["notification_number"] = notice_match.group(1).rstrip(".,;)")
         excerpt = text[max(0, notice_match.start()-50):min(len(text), notice_match.end()+50)].strip()
         evidence.append({"field":"notification_number","value":excerpt,"evidence":excerpt,
@@ -326,29 +374,41 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         r"(?:Total\s+(?:No\.?\s+of\s+)?Vacanc(?:ies|y)|Total\s+Posts)\s*[:：-]?\s*([0-9][0-9,]*)"
     ]
     vacancy_match = next((m for pattern in vacancy_patterns for m in re.finditer(pattern, text, re.IGNORECASE)), None)
-    if vacancy_match:
+    if vacancy_match and not labelled_vacancy:
         extracted["vacancies"] = int(vacancy_match.group(1).replace(",", ""))
         excerpt = text[max(0, vacancy_match.start()-40):min(len(text), vacancy_match.end()+50)].strip()
         evidence.append({"field":"vacancies","value":excerpt,"evidence":excerpt,
                          "source_url":submitted_url,"pdf_page":None})
-    else:
+    elif not vacancy_match and not labelled_vacancy:
         extracted["vacancies"] = None
 
     # The notification URL is the official submitted document, not an LLM-selected substitute.
     submitted_is_pdf = any(d.get("kind") == "pdf" for d in documents)
-    extracted["official_notification_url"] = submitted_url if source_verified and submitted_is_pdf else extracted.get("official_notification_url")
+    official_pdfs = [d.get("final_url") for d in documents if d.get("kind") == "pdf" and d.get("final_url")]
+    if source_verified and submitted_is_pdf:
+        extracted["official_notification_url"] = submitted_url
+    elif source_verified and official_pdfs:
+        extracted["official_notification_url"] = official_pdfs[0]
 
     # Application destinations must be explicit URLs in the source text, on the official allowlist,
     # and must not be the notification PDF or another document download.
     app_candidates = []
-    for match in re.finditer(r'https?://[^\s<>"()]+', text, re.IGNORECASE):
-        candidate_url = match.group(0).rstrip(".,;:]}")
+    for match in re.finditer(r"OFFICIAL LINK label=([^\n]{1,180}?) URL=(https://[^\s]+)", text, re.IGNORECASE):
+        label = match.group(1).strip().casefold()
+        candidate_url = match.group(2).rstrip(".,;:]}")
         parsed = urlparse(candidate_url)
-        if (parsed.scheme == "https" and host_matches(parsed.hostname, source.get("domain_allowlist", []))
-                and not parsed.path.lower().endswith(".pdf")
-                and candidate_url.rstrip("/") != submitted_url.rstrip("/")):
+        if ("apply" in label or "registration" in label or "application" in label) and not parsed.path.lower().endswith(".pdf"):
+            if source_verified and host_matches(urlparse(submitted_url).hostname, source.get("domain_allowlist", [])):
+                app_candidates.append(candidate_url)
+    if not app_candidates:
+        for match in re.finditer(r'https?://[^\s<>"()]+', text, re.IGNORECASE):
+            candidate_url = match.group(0).rstrip(".,;:]}")
+            parsed = urlparse(candidate_url)
             context = text[max(0, match.start()-180):min(len(text), match.end()+100)].casefold()
-            if any(word in context for word in ("apply", "application", "online", "registration", "website", "careers")):
+            if (parsed.scheme == "https" and host_matches(parsed.hostname, source.get("domain_allowlist", []))
+                    and not parsed.path.lower().endswith(".pdf")
+                    and candidate_url.rstrip("/") != submitted_url.rstrip("/")
+                    and any(word in context for word in ("apply", "application", "online", "registration"))):
                 app_candidates.append(candidate_url)
     extracted["application_url"] = app_candidates[0] if app_candidates else None
     if app_candidates:
