@@ -104,20 +104,30 @@ class AllowlistedRedirectHandler(HTTPRedirectHandler):
 
 
 def fetch_url(url, domains, attempts=3):
-    """Fetch an allowlisted official URL with short retries for transient network resets."""
+    """Fetch an allowlisted official URL with urllib retries and a browser-like curl fallback."""
+    import subprocess
+    import tempfile
     import time
     import urllib.error
+
     if not safe_public_url(url) or not host_matches(urlparse(url).hostname, domains):
         raise ValueError("Fetch URL is outside the selected official source allowlist.")
+
     opener = build_opener(AllowlistedRedirectHandler(domains))
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/pdf,application/octet-stream,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Cache-Control": "no-cache",
+    }
     last_error = None
     for attempt in range(1, attempts + 1):
         try:
+            req = Request(url, headers=headers)
             with opener.open(req, timeout=25) as response:
                 final_url = response.geturl()
                 if not safe_public_url(final_url) or not host_matches(urlparse(final_url).hostname, domains):
-                    raise ValueError("Final URL is outside the selected official source allowlist.")
+                    raise ValueError("Final URL is outside the selected official source domain allowlist.")
                 raw = response.read(MAX_BYTES + 1)
                 if len(raw) > MAX_BYTES:
                     raise ValueError("Source document exceeds the 12 MB safety limit.")
@@ -130,13 +140,46 @@ def fetch_url(url, domains, attempts=3):
                 "connection refused", "broken pipe", "errno 104", "errno 110"
             ))
             if not transient or attempt >= attempts:
-                raise ValueError(
-                    f"Could not fetch official URL after {attempt} attempt(s): {reason}. "
-                    "Many government portals block or reset cloud/CI IP ranges. "
-                    "Retry later, or submit a direct official notification PDF URL that is publicly reachable."
-                ) from exc
+                break
             time.sleep(2 * attempt)
-    raise ValueError(f"Could not fetch official URL: {last_error}")
+
+    # Some recruitment portals reject Python's urllib user-agent but serve normal browsers.
+    # curl still follows HTTPS-only redirects and the final host is checked again below.
+    try:
+        with tempfile.NamedTemporaryFile(prefix="exam-pulse-", suffix=".download") as output:
+            command = [
+                "curl", "--silent", "--show-error", "--fail", "--location",
+                "--max-redirs", "5", "--proto", "=https", "--proto-redir", "=https",
+                "--connect-timeout", "15", "--max-time", "60", "--max-filesize", str(MAX_BYTES),
+                "--user-agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+                "--header", "Accept: text/html,application/pdf,application/octet-stream,*/*",
+                "--output", output.name, "--write-out", "%{url_effective}\\n%{content_type}", url
+            ]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=70, check=False)
+            if result.returncode == 0:
+                metadata = result.stdout.strip().splitlines()
+                final_url = metadata[0] if metadata else ""
+                content_type = metadata[1] if len(metadata) > 1 else ""
+                if not safe_public_url(final_url) or not host_matches(urlparse(final_url).hostname, domains):
+                    raise ValueError("Final curl URL is outside the selected official source domain allowlist.")
+                output.seek(0)
+                raw = output.read(MAX_BYTES + 1)
+                if len(raw) > MAX_BYTES:
+                    raise ValueError("Source document exceeds the 12 MB safety limit.")
+                if not raw:
+                    raise ValueError("Official source returned an empty response.")
+                return raw, content_type, final_url
+            curl_error = (result.stderr or result.stdout or "curl could not download the official URL").strip()
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        curl_error = str(exc)
+
+    reason = str(getattr(last_error, "reason", last_error or "unknown network error"))
+    raise ValueError(
+        "Could not download the official URL using urllib retries or the browser-like curl fallback. "
+        f"urllib: {reason}. curl: {curl_error}. "
+        "The portal may block GitHub-hosted/cloud IP ranges. Submit the direct official PDF URL; "
+        "if that is also blocked, attach the PDF for manual evidence review. No job was published."
+    )
 
 
 def pdf_text(raw):
