@@ -121,5 +121,60 @@ class AiExtractJobTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inside the checked-out repository"):
             module.extract_local_pdf("../outside.pdf", "https://careers.bhel.in/notice.pdf")
 
+
+    def test_deterministic_validation_derives_bhel_notice_and_blocks_missing_dates(self):
+        material = (
+            "[PDF page 1]\\nAdvt. 02/2026\\n"
+            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\\n"
+            "[PDF page 7]\\nThe submission of applications will be ONLINE only through our website https://careers.bhel.in."
+        )
+        source = {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]}
+        extracted = {
+            "content_type":"vacancy","organization":"BHEL",
+            "post_title":"Engineer/Executive Trainee - 2027 Recruitment",
+            "notification_number":None,"vacancies":103379,"qualification":"Unsupported qualification",
+            "age_limit":"27-29 years","application_start":None,"application_end":None,
+            "selection_process":"Unsupported selection","location":None,
+            "official_notification_url":"https://careers.bhel.in/notice.pdf",
+            "application_url":"https://careers.bhel.in/notice.pdf","summary":"Draft",
+            "confidence":100,"field_evidence":[
+                {"field":"RECRUITMENT OF ENGINEER/EXECUTIVE TRAINEES",
+                 "value":"Recruitment of 200* Engineer/Executive Trainees as per break up below:",
+                 "source_url":"https://careers.bhel.in/notice.pdf","pdf_page":1}
+            ],"uncertainties":[]
+        }
+        documents=[{"kind":"pdf","final_url":"https://careers.bhel.in/notice.pdf"}]
+        evidence, blockers = module.validate_extraction(
+            extracted, material, documents, source, True, "https://careers.bhel.in/notice.pdf")
+        self.assertEqual(extracted["notification_number"],"02/2026")
+        self.assertEqual(extracted["vacancies"],200)
+        self.assertEqual(extracted["application_url"],"https://careers.bhel.in")
+        self.assertIsNone(extracted["age_limit"])
+        self.assertIsNone(extracted["application_end"])
+        self.assertTrue(any("closing date" in x for x in blockers))
+        self.assertLessEqual(extracted["confidence"],90)
+        self.assertTrue(any(x["field"]=="vacancies" for x in evidence))
+
+    def test_form_or_url_identifier_is_never_a_vacancy_count(self):
+        material = "https://example.gov.in/forms/103379/Index.html\\nRegistration ID 103379"
+        extracted = {"content_type":"vacancy","vacancies":103379,"field_evidence":[]}
+        docs=[]
+        evidence, blockers = module.validate_extraction(
+            extracted, material, docs,
+            {"name":"Example","domain_allowlist":["example.gov.in"]}, True,
+            "https://example.gov.in/forms/103379/Index.html")
+        self.assertIsNone(extracted["vacancies"])
+        self.assertTrue(any("Vacancy count" in x for x in blockers))
+
+    def test_pdf_is_never_accepted_as_application_destination(self):
+        material = "Apply online at https://careers.example.gov.in/apply"
+        extracted = {"content_type":"vacancy","field_evidence":[],"application_url":"https://careers.example.gov.in/notice.pdf"}
+        docs=[]
+        evidence, blockers = module.validate_extraction(
+            extracted, material, docs,
+            {"name":"Example","domain_allowlist":["careers.example.gov.in"]}, True,
+            "https://careers.example.gov.in/notice.pdf")
+        self.assertEqual(extracted["application_url"],"https://careers.example.gov.in/apply")
+
 if __name__ == "__main__":
     unittest.main()
