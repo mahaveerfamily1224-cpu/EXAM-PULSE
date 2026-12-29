@@ -390,8 +390,10 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     elif source_verified and official_pdfs:
         extracted["official_notification_url"] = official_pdfs[0]
 
-    # Application destinations must be explicit URLs in the source text, on the official allowlist,
-    # and must not be the notification PDF or another document download.
+    # Application destinations must be HTTPS links explicitly labelled Apply/Registration on a
+    # verified official source page. A linked third-party application portal is allowed only because
+    # the verified recruiting authority itself supplied that exact hyperlink; arbitrary external URLs
+    # and document downloads remain rejected.
     app_candidates = []
     for match in re.finditer(r"OFFICIAL LINK label=([^\n]{1,180}?) URL=(https://[^\s]+)", text, re.IGNORECASE):
         label = match.group(1).strip().casefold()
