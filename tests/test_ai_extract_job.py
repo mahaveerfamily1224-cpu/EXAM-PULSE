@@ -176,5 +176,43 @@ class AiExtractJobTests(unittest.TestCase):
             "https://careers.example.gov.in/notice.pdf")
         self.assertEqual(extracted["application_url"],"https://careers.example.gov.in/apply")
 
+
+    def test_bank_of_baroda_summary_fields_are_extracted_from_official_page(self):
+        material = (
+            "RECRUITMENT OF PROFESSIONALS ON REGULAR BASIS IN VARIOUS DEPARTMENTS: "
+            "BOB/HRM/REC/ADVT/2026/22\nLocation: Pan India\nVacancies: 105\n"
+            "Last Date to apply: 28 Dec 2026\n"
+            "OFFICIAL LINK label=Apply Now URL=https://ibpsonline.ibps.in/bobdec26/"
+        )
+        extracted = {"content_type":"vacancy","organization":"Bank of Baroda",
+            "post_title":"Recruitment of Professionals on Regular Basis in Various Departments",
+            "notification_number":"No","vacancies":None,"qualification":None,"age_limit":None,
+            "application_start":None,"application_end":None,"selection_process":None,
+            "location":None,"official_notification_url":None,"application_url":None,
+            "summary":"Draft","confidence":90,"field_evidence":[],"uncertainties":[]}
+        source = {"name":"Bank of Baroda – Careers","domain_allowlist":["bankofbaroda.bank.in"]}
+        docs = [{"kind":"html","final_url":"https://bankofbaroda.bank.in/career/current-opportunities/example"}]
+        evidence, blockers = module.validate_extraction(extracted, material, docs, source, True,
+            "https://bankofbaroda.bank.in/career/current-opportunities/example")
+        self.assertEqual(extracted["notification_number"],"BOB/HRM/REC/ADVT/2026/22")
+        self.assertEqual(extracted["vacancies"],105)
+        self.assertEqual(extracted["application_end"],"2026-12-28")
+        self.assertEqual(extracted["location"],"Pan India")
+        self.assertEqual(extracted["application_url"],"https://ibpsonline.ibps.in/bobdec26/")
+        self.assertTrue(any(x["field"]=="application_end" for x in evidence))
+        self.assertTrue(any("official notification URL" in x for x in blockers))
+
+    def test_bank_of_baroda_pdf_is_selected_as_official_notification(self):
+        extracted = {"content_type":"vacancy","field_evidence":[],"notification_number":None,
+                     "vacancies":None,"application_url":None,"application_end":None,
+                     "official_notification_url":None}
+        material = "Vacancies: 105"
+        docs = [{"kind":"html","final_url":"https://bankofbaroda.bank.in/career/example"},
+                {"kind":"pdf","final_url":"https://bankofbaroda.bank.in/career/notice.pdf"}]
+        module.validate_extraction(extracted, material, docs,
+            {"domain_allowlist":["bankofbaroda.bank.in"]}, True,
+            "https://bankofbaroda.bank.in/career/example")
+        self.assertEqual(extracted["official_notification_url"],"https://bankofbaroda.bank.in/career/notice.pdf")
+
 if __name__ == "__main__":
     unittest.main()
