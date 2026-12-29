@@ -332,13 +332,13 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                          "source_url":submitted_url,"pdf_page":None})
 
     date_match = re.search(
-        r"(?:Last\s+Date\s+to\s+apply|Last\s+date\s+for\s+application|Application\s+closing\s+date|Closing\s+date)\s*[:：-]\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}|\d{1,2}[/-]\d{1,2}[/-]\d{4})",
+        r"(?:Last\s+Date\s+to\s+apply|Last\s+date\s+for\s+(?:Submission\s+of\s+)?Application(?:\s*&\s*Payment\s+of\s+fees)?|Application\s+closing\s+date|Closing\s+date)\s*[:：-]\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}|\d{1,2}[./-]\d{1,2}[./-]\d{4})",
         text, re.IGNORECASE
     )
     if date_match:
         raw_date = date_match.group(1).strip()
         parsed_date = None
-        for fmt in ("%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y"):
+        for fmt in ("%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"):
             try:
                 parsed_date = datetime.strptime(raw_date, fmt).date().isoformat()
                 break
@@ -348,6 +348,25 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             extracted["application_end"] = parsed_date
             excerpt = text[max(0, date_match.start()-60):min(len(text), date_match.end()+60)].strip()
             evidence.append({"field":"application_end","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":None})
+
+    start_match = re.search(
+        r"(?:Online\s+Registration\s+of\s+Application\s+starts\s+from|Application\s+Start\s+Date|Registration\s+starts\s+from)\s*[:：-]\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})",
+        text, re.IGNORECASE
+    )
+    if start_match:
+        raw_start = start_match.group(1).strip()
+        parsed_start = None
+        for fmt in ("%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"):
+            try:
+                parsed_start = datetime.strptime(raw_start, fmt).date().isoformat()
+                break
+            except ValueError:
+                pass
+        if parsed_start:
+            extracted["application_start"] = parsed_start
+            excerpt = text[max(0, start_match.start()-60):min(len(text), start_match.end()+60)].strip()
+            evidence.append({"field":"application_start","value":excerpt,"evidence":excerpt,
                              "source_url":submitted_url,"pdf_page":None})
 
     location_match = re.search(r"\bLocation\s*[:：-]\s*(Pan\s+India|[A-Za-z][A-Za-z ,&()/-]{1,80})", text, re.IGNORECASE)
@@ -428,7 +447,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     field_rules = {
         "qualification": ("qualification", "educational", "eligibility"),
         "age_limit": ("age", "upper age"),
-        "application_start": ("application start", "opening date", "start date"),
+        "application_start": ("application_start", "application start", "opening date", "start date"),
         "application_end": ("application_end", "application end", "closing date", "last date"),
         "selection_process": ("selection", "examination", "interview"),
         "location": ("location", "place of posting", "posting"),
