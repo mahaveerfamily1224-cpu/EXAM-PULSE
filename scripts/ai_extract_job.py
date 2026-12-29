@@ -250,7 +250,23 @@ def load_pending_registry(path):
     return data
 
 
-def make_draft(url, source_id=""):
+def extract_local_pdf(path, source_url):
+    path = (ROOT / path).resolve()
+    if not path.is_relative_to(ROOT) or not path.is_file():
+        raise ValueError("local_pdf_path must point to an existing file inside the checked-out repository.")
+    raw = path.read_bytes()
+    if len(raw) > MAX_BYTES:
+        raise ValueError("Uploaded PDF exceeds the 12 MB safety limit.")
+    if raw[:4] != b"%PDF":
+        raise ValueError("The supplied local file is not a valid PDF.")
+    text = pdf_text(raw)
+    if not text.strip():
+        raise ValueError("No selectable text found in PDF. Scanned-image OCR is not supported yet.")
+    return [{"requested_url": source_url, "final_url": source_url, "kind": "pdf",
+             "title": path.name, "text": text, "sha256": hashlib.sha256(raw).hexdigest(), "links": []}], text[:MAX_TEXT]
+
+
+def make_draft(url, source_id="", local_pdf_path=""):
     source_id = (source_id or "").strip().lower()
     registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
     pending_path = ROOT / "sources/pending-sources.json"
@@ -262,7 +278,7 @@ def make_draft(url, source_id=""):
         pending_path.parent.mkdir(parents=True, exist_ok=True)
         pending_path.write_text(json.dumps(pending_registry, indent=2, ensure_ascii=False) + "\n",
                                 encoding="utf-8")
-    documents, material = build_source_material(url, source)
+    documents, material = extract_local_pdf(local_pdf_path, url) if local_pdf_path else build_source_material(url, source)
     if not material.strip():
         raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
     extracted = call_ollama(material, source.get("name", source["id"]), url)
@@ -300,9 +316,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", required=True)
     parser.add_argument("--source-id", default="")
+    parser.add_argument("--local-pdf", default="", help="Repository-relative path to an uploaded official PDF")
     parser.add_argument("--out", default="ai-draft.json")
     args = parser.parse_args()
-    draft = make_draft(args.url.strip(), args.source_id.strip())
+    draft = make_draft(args.url.strip(), args.source_id.strip(), args.local_pdf.strip())
     dest = Path(args.out)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
