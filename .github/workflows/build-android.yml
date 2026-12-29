@@ -55,6 +55,8 @@ jobs:
             echo 'window.EXAM_PULSE_FCM_ENABLED = false;' > app/src/firebase-config.js
             echo "Firebase config not set; push notifications remain disabled."
           fi
+      - name: Verify admin URL intake files
+        run: test -s app/admin.html && test -s .github/workflows/ai-job-url-intake.yml && test -s .github/workflows/ai-publish-approved-draft.yml
       - name: Bundle app
         run: npm run build:app
       - name: Sync web assets and plugins
