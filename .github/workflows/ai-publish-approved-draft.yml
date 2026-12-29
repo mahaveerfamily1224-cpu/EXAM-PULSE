@@ -1,0 +1,93 @@
+name: EXAM PULSE - Approve AI Vacancy Draft
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: exam-pulse-ai-approval
+  cancel-in-progress: false
+
+jobs:
+  approve-and-publish:
+    if: github.event.comment.body == '/approve' && github.event.comment.author_association == 'OWNER' && github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.title, '[AI Intake] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install extraction dependencies
+        run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
+
+      - name: Convert approved evidence-backed draft into a recruitment record
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GITHUB_ACTOR: ${{ github.actor }}
+        run: |
+          DRAFT="data/pending-ai-drafts/issue-${ISSUE_NUMBER}.json"
+          test -f "$DRAFT" || { echo "No saved AI draft exists for this issue."; exit 1; }
+          python scripts/publish_ai_draft.py --draft "$DRAFT" --issue-number "$ISSUE_NUMBER" --actor "$GITHUB_ACTOR"
+
+      - name: Validate recruitment records
+        run: python scripts/validator.py
+
+      - name: Build the public vacancy feed from validated records
+        run: python scripts/publisher.py
+
+      - name: Run all Python data and extraction tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Commit approved vacancy and published feeds
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json data/published-jobs.json app/data/published-jobs.json
+          git commit -m "Publish owner-approved AI vacancy from issue #${ISSUE_NUMBER}"
+          git push
+
+      - name: Confirm publication in the intake issue
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              '## EXAM PULSE publication complete',
+              '',
+              'Your approved AI vacancy passed the deterministic checks and was added to the recruitment feed.',
+              'The Android app reads the published feed automatically when it refreshes.',
+              '',
+              'Please open the app and refresh the vacancy list. The recruiting authority remains the final source of truth.'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+
+      - name: Explain blocked approval
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const runUrl = context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'The approval command was received, but publication was blocked by validation or a workflow error. No vacancy was published. Check the [workflow run](' + runUrl + ') and correct the source details before trying again.'
+            });
