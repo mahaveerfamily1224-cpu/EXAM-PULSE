@@ -149,7 +149,7 @@ def extract_page(url, domains):
         href = urljoin(final_url, a["href"])
         if urlparse(href).scheme in ("http", "https"):
             label = a.get_text(" ", strip=True)[:180]
-            context_node = a.find_parent(["article", "li", "section"])
+            context_node = a.find_parent(["article", "li", "section", "div"])
             if context_node is None:
                 context_node = a.parent
             context = re.sub(r"\s+", " ", context_node.get_text(" ", strip=True))[:900]
@@ -383,6 +383,64 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         excerpt = text[max(0, location_match.start()-40):min(len(text), location_match.end()+60)].strip()
         evidence.append({"field":"location","value":excerpt,"evidence":excerpt,
                          "source_url":submitted_url,"pdf_page":None})
+
+    # Bank of Baroda multi-position advertisement: preserve the post-wise eligibility
+    # instead of flattening three distinct roles into one age/qualification range.
+    if bob_notice:
+        page_one = pages.get(1, "")
+        ai_age = re.search(r"Manager\s*[-–]\s*AI\s*Engineer[\s\S]{0,180}?Min\.\s*:\s*23[\s\S]{0,50}?Max\.\s*:\s*33", page_one, re.IGNORECASE)
+        officer_age = re.search(r"Company\s+Secretariat[\s\S]{0,180}?Min\.\s*:\s*24[\s\S]{0,50}?Max\.\s*:\s*36", page_one, re.IGNORECASE)
+        manager_age = re.search(r"MMG/S-II[\s\S]{0,70}?Min\.\s*:\s*25[\s\S]{0,50}?Max\.\s*:\s*37", page_one, re.IGNORECASE)
+        if ai_age and officer_age and manager_age:
+            extracted["age_limit"] = (
+                "Manager – AI Engineer: 23–33 years; Officer in Company Secretariat: "
+                "24–36 years; Manager in Company Secretariat: 25–37 years "
+                "(as on 01.12.2026; category relaxations apply)."
+            )
+            for label, match in (("age_limit", ai_age), ("age_limit", officer_age), ("age_limit", manager_age)):
+                excerpt = match.group(0).strip()
+                evidence.append({"field":label,"value":excerpt,"evidence":excerpt,
+                                 "source_url":next((d["final_url"] for d in documents if d.get("kind")=="pdf"),submitted_url),
+                                 "pdf_page":1})
+
+        qualification_phrases = (
+            "Full-time B.E. / B.Tech. / M.Tech. / M.E. in",
+            "Computer Science / Information Technology",
+            "Associate Member of Institute of Company",
+            "Minimum -03- years of work",
+            "Minimum -2- Years of Experience",
+            "Minimum -3- Years of Experience"
+        )
+        if all(phrase.casefold() in page_one.casefold() for phrase in qualification_phrases):
+            extracted["qualification"] = (
+                "Manager – AI Engineer (103): full-time B.E./B.Tech./M.E./M.Tech. in "
+                "Computer Science, IT, AI, Data Science or Data Engineering, or MCA; "
+                "minimum 3 years of relevant experience. Officer in Company Secretariat (1): "
+                "ACS-ICSI; minimum 2 years' experience in a listed bank/company. "
+                "Manager in Company Secretariat (1): ACS-ICSI; minimum 3 years' experience "
+                "in a listed bank/company. Preferred qualifications are not mandatory."
+            )
+            for phrase in qualification_phrases:
+                pos = page_one.casefold().find(phrase.casefold())
+                if pos >= 0:
+                    excerpt = page_one[max(0,pos-100):min(len(page_one),pos+len(phrase)+140)].strip()
+                    evidence.append({"field":"qualification","value":excerpt,"evidence":excerpt,
+                                     "source_url":next((d["final_url"] for d in documents if d.get("kind")=="pdf"),submitted_url),
+                                     "pdf_page":1})
+
+        selection_match = re.search(
+            r"selection process may comprise[\s\S]{0,420}?(?:interview|Interviews)",
+            text, re.IGNORECASE
+        )
+        if selection_match:
+            excerpt = selection_match.group(0).strip()
+            extracted["selection_process"] = (
+                "Application scrutiny; online test (if conducted); psychometric test or other "
+                "assessment; group discussion and/or personal interview, as applicable."
+            )
+            evidence.append({"field":"selection_process","value":excerpt,"evidence":excerpt,
+                             "source_url":next((d["final_url"] for d in documents if d.get("kind")=="pdf"),submitted_url),
+                             "pdf_page":next((p for p,pt in pages.items() if _find_exact_quote(pt,excerpt)),None)})
 
     # Derive notification number only from an explicit notice/advertisement label.
     notice_match = re.search(
