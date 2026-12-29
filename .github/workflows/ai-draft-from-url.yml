@@ -1,0 +1,66 @@
+name: EXAM PULSE AI draft from official URL
+
+on:
+  workflow_dispatch:
+    inputs:
+      official_url:
+        description: Paste the official recruitment notification page or PDF URL
+        required: true
+        type: string
+      source_id:
+        description: Optional source ID; leave blank to identify from the official domain
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exam-pulse-ai-draft
+  cancel-in-progress: false
+
+jobs:
+  create-draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install extraction dependencies
+        run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
+      - name: Install local Ollama runtime
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+      - name: Download extraction model
+        env:
+          OLLAMA_MODEL: qwen2.5:3b
+        run: ollama pull "$OLLAMA_MODEL"
+      - name: Fetch official URL and generate evidence-backed draft
+        env:
+          OFFICIAL_URL: \${{ inputs.official_url }}
+          SOURCE_ID: \${{ inputs.source_id }}
+          OLLAMA_MODEL: qwen2.5:3b
+        run: |
+          python scripts/ai_extract_job.py \
+            --url "$OFFICIAL_URL" \
+            --source-id "$SOURCE_ID" \
+            --out ai-draft.json
+      - name: Upload review-only draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-pulse-ai-draft
+          path: ai-draft.json
+          if-no-files-found: error
+          retention-days: 14
