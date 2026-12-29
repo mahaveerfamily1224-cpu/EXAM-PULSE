@@ -44,7 +44,7 @@ The debug APK is for testing and direct installation. It is not a signed Google 
 1. Open EXAM PULSE and go to **Profile & settings → Admin tools → Submit job URL**.
 2. Paste the official recruiting-authority vacancy page or notification PDF URL. HTTPS is required.
 3. Continue to GitHub and submit the prefilled **AI Intake** issue while signed in as the repository owner.
-4. Wait for the **EXAM PULSE - AI Job URL Intake** workflow. It fetches the page and linked official PDFs, then posts an extraction preview with source evidence and warnings to the issue. The complete JSON draft is available as a workflow artifact and is also saved in the repository's private review queue path.
+4. Wait for the **EXAM PULSE - AI Job URL Intake** workflow. It fetches the page and linked official PDFs, then posts an extraction preview with source evidence and warnings to the issue. The complete JSON draft is available as a workflow artifact and is also saved in the repository review queue path. The repository is public, so submitted URLs, extracted drafts and issue comments are visible to repository visitors.
 5. Check the notification number, vacancy count, qualification, dates, official notification PDF and official Apply destination against the source. Never approve an unrelated Apply URL or missing required detail.
 6. If every required field and evidence item is correct, add the exact issue comment `/approve` as the repository owner. The approval workflow validates duplicates, source allowlist, evidence, dates and application destination before rebuilding the public feed.
 7. If validation fails, the public feed remains unchanged. Read the workflow error, correct the source details and submit a new intake issue.
