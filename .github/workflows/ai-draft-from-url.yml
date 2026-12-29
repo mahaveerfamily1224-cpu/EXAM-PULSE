@@ -13,7 +13,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: exam-pulse-ai-draft
@@ -57,7 +57,20 @@ jobs:
             --url "$OFFICIAL_URL" \
             --source-id "$SOURCE_ID" \
             --out ai-draft.json
+      - name: Save newly discovered pending source
+        if: always()
+        run: |
+          if [ -f sources/pending-sources.json ]; then
+            git add sources/pending-sources.json
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "Register newly discovered pending source"
+              git push
+            fi
+          fi
       - name: Upload review-only draft
+        if: always() && hashFiles('ai-draft.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: exam-pulse-ai-draft
