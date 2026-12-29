@@ -260,7 +260,7 @@ def make_draft(url, source_id=""):
     if not source_verified:
         update_pending_registry(source, pending_registry, url)
         pending_path.parent.mkdir(parents=True, exist_ok=True)
-        pending_path.write_text(json.dumps(pending_registry, indent=2, ensure_ascii=False) + "\\n",
+        pending_path.write_text(json.dumps(pending_registry, indent=2, ensure_ascii=False) + "\n",
                                 encoding="utf-8")
     documents, material = build_source_material(url, source)
     if not material.strip():
