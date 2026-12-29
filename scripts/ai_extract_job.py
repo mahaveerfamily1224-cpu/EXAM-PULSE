@@ -427,7 +427,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         "qualification": ("qualification", "educational", "eligibility"),
         "age_limit": ("age", "upper age"),
         "application_start": ("application start", "opening date", "start date"),
-        "application_end": ("application end", "closing date", "last date"),
+        "application_end": ("application_end", "application end", "closing date", "last date"),
         "selection_process": ("selection", "examination", "interview"),
         "location": ("location", "place of posting", "posting"),
         "post_title": ("recruitment", "position", "post"),
@@ -472,7 +472,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     if extracted.get("application_url") and (
         extracted["application_url"].lower().endswith(".pdf")
         or extracted["application_url"].rstrip("/") == submitted_url.rstrip("/")
-        or not host_matches(urlparse(extracted["application_url"]).hostname, source.get("domain_allowlist", []))
+        or (not app_candidates and not host_matches(urlparse(extracted["application_url"]).hostname, source.get("domain_allowlist", [])))
     ):
         extracted["application_url"] = None
         blockers.append("Application URL is a document link or is outside the verified official domain.")
@@ -513,6 +513,12 @@ def make_draft(url, source_id="", local_pdf_path=""):
         warnings.append("Application opening date was not verified from an exact source excerpt.")
     if not extracted.get("age_limit"):
         warnings.append("Age limit was not retained because post/category-specific evidence was insufficient.")
+    if extracted.get("application_end"):
+        try:
+            if datetime.strptime(extracted["application_end"], "%Y-%m-%d").date() < datetime.now(timezone.utc).date():
+                warnings.append("Application deadline has passed; this vacancy must be published as closed, never as active.")
+        except ValueError:
+            warnings.append("Application end date has an invalid format and requires manual review.")
     if not evidence:
         warnings.append("No exact field-level source excerpts passed evidence validation.")
     return {
