@@ -246,5 +246,41 @@ class AiExtractJobTests(unittest.TestCase):
             "https://bankofbaroda.bank.in/career/example")
         self.assertEqual(extracted["application_url"],"https://ibpsonline.ibps.in/bobdec26/")
 
+
+    def test_bob_post_specific_eligibility_and_selection_are_extracted(self):
+        page_one = (
+            "Manager – AI Engineer MMG/S-II 103 Min.: 23 Max.: 33 "
+            "Full-time B.E. / B.Tech. / M.Tech. / M.E. in Computer Science / Information Technology "
+            "Associate Member of Institute of Company Secretaries of India (ACS-ICSI) "
+            "Minimum -03- years of work experience "
+            "Minimum -2- Years of Experience Minimum -3- Years of Experience "
+            "Company Secretariat JMG/S-I 1 Min.: 24 Max.: 36 "
+            "MMG/S-II 1 Min.: 25 Max.: 37"
+        )
+        page_four = (
+            "The selection process may comprise Application Scrutiny, Online Test, "
+            "Psychometric Test or any other test deemed suitable for further selection "
+            "process followed by Group Discussion and/or Interview / Multiple rounds of Interviews"
+        )
+        material = ("[PDF page 1]\\n" + page_one + "\\n[PDF page 4]\\n" + page_four +
+                    "\\nBOB/HRM/REC/ADVT/2026/22")
+        extracted = {"content_type":"vacancy","field_evidence":[],"notification_number":None,
+                     "vacancies":None,"qualification":None,"age_limit":None,
+                     "application_start":None,"application_end":None,"selection_process":None,
+                     "location":None,"official_notification_url":None,"application_url":None,
+                     "confidence":0}
+        docs=[{"kind":"pdf","final_url":"https://bankofbaroda.bank.in/career/notice.pdf"}]
+        evidence, blockers = module.validate_extraction(extracted,material,docs,
+            {"name":"Bank of Baroda","domain_allowlist":["bankofbaroda.bank.in"]},True,
+            "https://bankofbaroda.bank.in/career/notice.pdf")
+        self.assertIn("23–33 years",extracted["age_limit"])
+        self.assertIn("24–36 years",extracted["age_limit"])
+        self.assertIn("25–37 years",extracted["age_limit"])
+        self.assertIn("ACS-ICSI",extracted["qualification"])
+        self.assertIn("Application scrutiny",extracted["selection_process"])
+        self.assertTrue(any(x["field"]=="qualification" for x in evidence))
+        self.assertTrue(any(x["field"]=="age_limit" for x in evidence))
+        self.assertTrue(any(x["field"]=="selection_process" for x in evidence))
+
 if __name__ == "__main__":
     unittest.main()
