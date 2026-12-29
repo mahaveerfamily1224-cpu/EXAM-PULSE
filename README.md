@@ -90,3 +90,32 @@ The current workflow produces a **debug APK for testing**, not a Play Store-read
 ## Public web app and privacy policy
 
 The static app and privacy policy can be published from the app directory with the GitHub Pages workflow. In repository Settings → Pages, set the build/deployment source to GitHub Actions, then run the “Deploy EXAM PULSE web app and privacy page” workflow manually. The expected privacy URL is https://mahaveerfamily1224-cpu.github.io/EXAM-PULSE/privacy.html after the first successful deployment. Add that exact public HTTPS URL to the Play Console privacy-policy field.
+
+
+## Same-day Play Store release preparation
+
+A protected workflow is available at `.github/workflows/release-aab.yml`. It builds a signed Play Store Android App Bundle only after the following GitHub Actions secrets are configured:
+- `ANDROID_KEYSTORE_BASE64`
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+
+Create an upload keystore locally and keep the original file in a safe offline backup. Never commit it to this repository. Example (run locally, not in GitHub Actions):
+```bash
+keytool -genkeypair -v -keystore exam-pulse-upload.jks -alias exam-pulse-upload -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 exam-pulse-upload.jks
+```
+On Windows PowerShell, encode it with:
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("exam-pulse-upload.jks"))
+```
+Save the base64 output as `ANDROID_KEYSTORE_BASE64`, and save the password and alias values in the other three Actions secrets. Then run **Build signed EXAM PULSE Play Store AAB** from the Actions tab. The workflow deliberately stops if any signing secret is missing.
+
+## GitHub Pages setup
+
+The workflow `.github/workflows/deploy-pages.yml` deploys the app and `privacy.html`. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source. After a successful deployment, verify:
+`https://mahaveerfamily1224-cpu.github.io/EXAM-PULSE/privacy.html`
+
+## Play Console submission gate
+
+Before production submission, verify the signed AAB on a clean Android device, complete the Play Console store listing and app-content declarations (including Data safety, target audience, content rating and app access), enter the public privacy-policy URL, and complete the required testing track/review steps shown by Play Console. The app currently has no advertising SDK; do not claim ads are present or add advertising disclosures until an ad SDK is actually integrated.
