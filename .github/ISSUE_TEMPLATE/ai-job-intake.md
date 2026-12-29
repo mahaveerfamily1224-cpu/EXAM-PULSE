@@ -2,8 +2,6 @@
 name: AI job URL intake
 about: Submit an official recruitment URL for EXAM PULSE AI extraction
 title: "[AI Intake] "
-labels: ""
-assignees: ""
 ---
 
 ### Official job URL
