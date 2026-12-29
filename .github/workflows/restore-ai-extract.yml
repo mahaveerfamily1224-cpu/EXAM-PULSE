@@ -1,12 +1,10 @@
 name: Restore AI extract script
 
 on:
+  push:
+    paths:
+      - "scripts/.restore-ai-extract"
   workflow_dispatch:
-    inputs:
-      confirm:
-        description: "Type restore to run"
-        required: false
-        default: "restore"
 
 jobs:
   restore:
@@ -73,15 +71,20 @@ jobs:
     raise ValueError(f"Could not fetch official URL: {last_error}")
 '''
           if old not in text:
-              raise SystemExit("pattern not found")
+              raise SystemExit("pattern not found in restored base file")
           Path("scripts/ai_extract_job.py").write_text(text.replace(old, new, 1))
-          print("patched", Path("scripts/ai_extract_job.py").stat().st_size)
+          size = Path("scripts/ai_extract_job.py").stat().st_size
+          print("patched size", size)
+          if size < 30000:
+              raise SystemExit("restored file too small")
           PY
       - name: Commit restore
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f scripts/.restore-ai-extract
           git add scripts/ai_extract_job.py
+          git add -u scripts/.restore-ai-extract || true
           git status
           git commit -m "Restore full AI extract script with resilient fetch retries"
           git push
