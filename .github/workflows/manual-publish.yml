@@ -1,0 +1,130 @@
+name: EXAM PULSE manual vacancy publishing
+
+on:
+  workflow_dispatch:
+    inputs:
+      organization:
+        description: Recruiting organization name (as shown in the official notice)
+        required: true
+        type: string
+      post_title:
+        description: Job / post title
+        required: true
+        type: string
+      source_id:
+        description: Official source ID from sources/sources.json (example tnpsc, ibps, rrb-chennai)
+        required: true
+        type: string
+      notification_number:
+        description: Advertisement / notification number (optional)
+        required: false
+        type: string
+      region:
+        description: TN for Tamil Nadu, IN for All India, or state code
+        required: true
+        type: string
+        default: IN
+      application_start:
+        description: Application opening date (YYYY-MM-DD; optional)
+        required: false
+        type: string
+      application_end:
+        description: Last date to apply (YYYY-MM-DD)
+        required: true
+        type: string
+      vacancies:
+        description: Total vacancies (leave blank if not stated in the notice)
+        required: false
+        type: string
+      qualification_summary:
+        description: Eligibility / qualification summary from official notice
+        required: true
+        type: string
+      qualification_level:
+        description: Simple level such as 10th, 12th, diploma, graduate (optional)
+        required: false
+        type: string
+      location:
+        description: Posting location (optional)
+        required: false
+        type: string
+      selection_process:
+        description: Selection process (optional)
+        required: false
+        type: string
+      official_notification_url:
+        description: Direct official notification / recruitment notice URL
+        required: true
+        type: string
+      application_url:
+        description: Official application portal URL (not a PDF or notice page)
+        required: true
+        type: string
+      summary_en:
+        description: Short app description (optional)
+        required: false
+        type: string
+      confirmed_official_notice:
+        description: I checked the details against the official notification
+        required: true
+        type: boolean
+        default: false
+      confirmed_application_url:
+        description: I opened the Apply link and confirmed it reaches the application portal
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exam-pulse-manual-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add manually verified vacancy
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          INPUT_ORGANIZATION: ${{ inputs.organization }}
+          INPUT_POST_TITLE: ${{ inputs.post_title }}
+          INPUT_SOURCE_ID: ${{ inputs.source_id }}
+          INPUT_NOTIFICATION_NUMBER: ${{ inputs.notification_number }}
+          INPUT_REGION: ${{ inputs.region }}
+          INPUT_APPLICATION_START: ${{ inputs.application_start }}
+          INPUT_APPLICATION_END: ${{ inputs.application_end }}
+          INPUT_VACANCIES: ${{ inputs.vacancies }}
+          INPUT_QUALIFICATION_SUMMARY: ${{ inputs.qualification_summary }}
+          INPUT_QUALIFICATION_LEVEL: ${{ inputs.qualification_level }}
+          INPUT_LOCATION: ${{ inputs.location }}
+          INPUT_SELECTION_PROCESS: ${{ inputs.selection_process }}
+          INPUT_OFFICIAL_NOTIFICATION_URL: ${{ inputs.official_notification_url }}
+          INPUT_APPLICATION_URL: ${{ inputs.application_url }}
+          INPUT_SUMMARY_EN: ${{ inputs.summary_en }}
+          INPUT_CONFIRMED_OFFICIAL_NOTICE: ${{ inputs.confirmed_official_notice }}
+          INPUT_CONFIRMED_APPLICATION_URL: ${{ inputs.confirmed_application_url }}
+        run: python scripts/publish_manual_job.py
+      - name: Validate recruitment records
+        run: python scripts/validator.py
+      - name: Publish validated feed and preserve manual attribution
+        run: python scripts/publisher.py
+      - name: Run data-engine tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Commit published feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json data/published-jobs.json app/data/published-jobs.json
+          git commit -m "Manually publish verified vacancy"
+          git push
