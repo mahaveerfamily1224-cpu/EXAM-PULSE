@@ -8,7 +8,11 @@ on:
         required: true
         type: string
       source_id:
-        description: Optional source ID; leave blank to identify from the official domain
+        description: Optional source ID; for BHEL use bhel
+        required: false
+        type: string
+      local_pdf_path:
+        description: Optional repository path to a PDF uploaded under incoming/ when the official server blocks downloads
         required: false
         type: string
 
@@ -47,16 +51,18 @@ jobs:
         env:
           OLLAMA_MODEL: qwen2.5:3b
         run: ollama pull "$OLLAMA_MODEL"
-      - name: Fetch official URL and generate evidence-backed draft
+      - name: Fetch official URL or read uploaded PDF and generate evidence-backed draft
         env:
           OFFICIAL_URL: ${{ inputs.official_url }}
           SOURCE_ID: ${{ inputs.source_id }}
+          LOCAL_PDF_PATH: ${{ inputs.local_pdf_path }}
           OLLAMA_MODEL: qwen2.5:3b
         run: |
-          python scripts/ai_extract_job.py \
-            --url "$OFFICIAL_URL" \
-            --source-id "$SOURCE_ID" \
-            --out ai-draft.json
+          if [ -n "$LOCAL_PDF_PATH" ]; then
+            python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --local-pdf "$LOCAL_PDF_PATH" --out ai-draft.json
+          else
+            python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
+          fi
       - name: Save newly discovered pending source
         if: always()
         run: |
