@@ -200,7 +200,7 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertEqual(extracted["location"],"Pan India")
         self.assertEqual(extracted["application_url"],"https://ibpsonline.ibps.in/bobdec26/")
         self.assertTrue(any(x["field"]=="application_end" for x in evidence))
-        self.assertTrue(any("official notification URL" in x for x in blockers))
+        self.assertEqual(extracted["official_notification_url"], "https://bankofbaroda.bank.in/career/notice.pdf")
 
     def test_bank_of_baroda_pdf_is_selected_as_official_notification(self):
         extracted = {"content_type":"vacancy","field_evidence":[],"notification_number":None,
