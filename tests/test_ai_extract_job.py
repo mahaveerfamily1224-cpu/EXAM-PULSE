@@ -105,5 +105,21 @@ class AiExtractJobTests(unittest.TestCase):
             path.write_text(json.dumps({"schema_version": "1.0.0", "sources": []}), encoding="utf-8")
             self.assertEqual(module.load_pending_registry(path)["sources"], [])
 
+    def test_local_pdf_is_read_without_network_fetch(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:
+            root = Path(directory)
+            (root / "notice.pdf").write_bytes(b"%PDF-test-content")
+            relative = (root / "notice.pdf").relative_to(module.ROOT)
+            with patch.object(module, "pdf_text", return_value="Official vacancy notification text"):
+                documents, material = module.extract_local_pdf(str(relative), "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf")
+            self.assertEqual(documents[0]["kind"], "pdf")
+            self.assertIn("Official vacancy notification text", material)
+            self.assertTrue(documents[0]["sha256"])
+
+    def test_local_pdf_rejects_path_outside_repository(self):
+        with self.assertRaisesRegex(ValueError, "inside the checked-out repository"):
+            module.extract_local_pdf("../outside.pdf", "https://careers.bhel.in/notice.pdf")
+
 if __name__ == "__main__":
     unittest.main()
