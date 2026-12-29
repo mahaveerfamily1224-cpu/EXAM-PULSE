@@ -83,6 +83,28 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(verified)
         self.assertEqual(source["id"], "tnpsc")
 
+    def test_source_id_is_case_insensitive(self):
+        with patch.object(module, "safe_public_url", return_value=True):
+            source, verified = module.identify_source(
+                "https://www.tnpsc.gov.in/notifications", self.sources, "TNPSC")
+        self.assertTrue(verified)
+        self.assertEqual(source["id"], "tnpsc")
+
+    def test_pending_registry_rejects_invalid_json_with_clear_error(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pending-sources.json"
+            path.write_text('{"sources": []}\\\\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid JSON in"):
+                module.load_pending_registry(path)
+
+    def test_pending_registry_loads_valid_json(self):
+        import tempfile, json
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pending-sources.json"
+            path.write_text(json.dumps({"schema_version": "1.0.0", "sources": []}) + "\\n", encoding="utf-8")
+            self.assertEqual(module.load_pending_registry(path)["sources"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
