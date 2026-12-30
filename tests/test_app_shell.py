@@ -53,6 +53,12 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(len(tnpsc), 1)
         self.assertEqual(tnpsc[0]["status"], "published")
 
+    def test_mobile_bottom_navigation_has_five_primary_destinations(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("['home','⌂','home'],['explore','⌕','explore'],['results','▣','updates'],['saved','☆','saved'],['more','⋯','more']", app)
+        self.assertIn("function more()", app)
+        self.assertIn("more,eligibility,calendar", app)
+
     def test_closed_vacancies_use_the_separate_archive_feed(self):
         feed_path = APP / "data/closed-jobs.json"
         self.assertTrue(feed_path.is_file(), "Closed vacancy archive must be bundled")
