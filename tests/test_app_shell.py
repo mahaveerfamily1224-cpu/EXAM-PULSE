@@ -164,6 +164,16 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("Open GitHub Issues", html)
         self.assertNotIn("Authorization:", html)
 
+    def test_signed_aab_workflow_uses_protected_secrets(self):
+        workflow = (ROOT / ".github/workflows/build-android-release.yml").read_text(encoding="utf-8")
+        script = (ROOT / "scripts/configure_android_release.py").read_text(encoding="utf-8")
+        for name in ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"):
+            with self.subTest(secret=name):
+                self.assertIn(name, workflow)
+                self.assertIn(name, script)
+        self.assertIn("bundleRelease", workflow)
+        self.assertIn("EXAM-PULSE-Android-release-AAB", workflow)
+
     def test_service_worker_caches_admin_review_and_new_shell_version(self):
         sw = (APP / "sw.js").read_text(encoding="utf-8")
         self.assertIn("exam-pulse-shell-v4", sw)
