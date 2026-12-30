@@ -266,3 +266,5 @@ function checkDueReminders(){
  });
  persist();
 }
+
+window.addEventListener('examPulseNativeBack',()=>{if(state.page==='home'){window.ExamPulseSync?.exitApp?.().catch(()=>{});}else history.back();});
