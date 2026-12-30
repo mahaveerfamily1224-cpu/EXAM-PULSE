@@ -45,7 +45,7 @@ def main():
     if not match:
         raise SystemExit("Could not locate Android buildTypes block.")
     text = text[:match.start()] + block + text[match.start():]
-    release = re.search(r"(?m)^(\s*)release\s*\{", text)
+    release = re.search(r"(?m)^(\s*)release\s*\{", text, match.end())
     if not release:
         raise SystemExit("Could not locate Android release build type.")
     indent = release.group(1) + "    "
