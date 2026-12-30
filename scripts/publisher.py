@@ -30,12 +30,23 @@ def valid_apply_url(job):
 def normalize(value):
     return re.sub(r"[^a-z0-9]+"," ",str(value or "").lower()).strip()
 
+
+def clean_public_text(value):
+    return SCRIPT_NOISE.sub("", " ".join(str(value or "").split())).strip()
+
 def deduplicate_jobs(jobs):
     """Deduplicate by exact official notice URL, then notification number/title identity."""
     result=[]; index={}
     for original in jobs:
         job={**original}
         job["post_title"]=clean_public_title(job.get("post_title"))
+        for field in ("summary_en","summary_ta","data_note"):
+            if job.get(field):
+                job[field]=clean_public_text(job[field])
+        raw_id=str(job.get("id") or "")
+        cleaned_id=re.sub(r"(?i)-(?:function-(?:mypopup|popup)|window-open|document-write).*","",raw_id).rstrip("-")
+        if cleaned_id and cleaned_id!=raw_id:
+            job["id"]=cleaned_id
         notice=str(job.get("official_notification_url") or "").split("#",1)[0].rstrip("/")
         if notice: key=("notice",notice)
         elif job.get("notification_number"): key=("number",normalize(job.get("organization")),normalize(job.get("notification_number")))
@@ -57,6 +68,8 @@ def split_current_jobs(jobs,today=None):
         if job.get("status") in TERMINAL: continue
         title=clean_public_title(job.get("post_title"))
         if not title or not valid_apply_url(job):
+            if job.get("status") in {"published","auto_published"}:
+                job["status"]="needs_review"
             skipped_ids.append(job.get("id","<unknown>")); continue
         job["post_title"]=title
         raw_end=job.get("application_end") or job.get("last_date")

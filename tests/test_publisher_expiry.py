@@ -75,6 +75,33 @@ class PublisherExpiryTests(unittest.TestCase):
     def test_popup_javascript_is_removed_from_title(self):
         self.assertEqual(publisher.clean_public_title("Recruitment of Officer function mypopup(url) { window.open(url); }"),"Recruitment of Officer")
 
+    def test_deduplicate_cleans_script_noise_from_ids_and_summaries(self):
+        rows = [{
+            "id": "official-ibps-recruitment-officer-function-mypopup-url-width",
+            "post_title": "Recruitment of Officer",
+            "summary_en": "Recruitment of Officer function mypopup(url) { window.open(url); }",
+            "summary_ta": "அறிவிப்பு function mypopup(url) { window.open(url); }",
+            "data_note": "Official notice function popup(url) { document.write(url); }",
+            "official_notification_url": "https://ibps.in/notice.pdf",
+        }]
+        cleaned = publisher.deduplicate_jobs(rows)[0]
+        self.assertEqual(cleaned["id"], "official-ibps-recruitment-officer")
+        self.assertNotIn("mypopup", cleaned["summary_en"])
+        self.assertNotIn("mypopup", cleaned["summary_ta"])
+        self.assertNotIn("function popup", cleaned["data_note"])
+
+    def test_invalid_apply_link_moves_stale_published_record_to_review(self):
+        jobs = [{
+            "id": "stale", "status": "published", "post_title": "Recruitment of Officer",
+            "application_end": "2027-01-20",
+            "application_url": "https://ibpsreg.ibps.in/x/uploads/loadpdf.php?file=notice",
+            "official_notification_url": "https://ibpsreg.ibps.in/x/uploads/loadpdf.php?file=notice",
+        }]
+        published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 30))
+        self.assertEqual(published, [])
+        self.assertEqual(jobs[0]["status"], "needs_review")
+        self.assertEqual(skipped, ["stale"])
+
     def test_same_notice_is_deduplicated(self):
         rows=[{"id":"a","organization":"IBPS","post_title":"Officer Recruitment","official_notification_url":"https://ibps.in/notice.pdf"},
               {"id":"b","organization":"IBPS","post_title":"Officer Recruitment","official_notification_url":"https://ibps.in/notice.pdf"}]
