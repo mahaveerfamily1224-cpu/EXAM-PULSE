@@ -36,6 +36,33 @@ class PublisherExpiryTests(unittest.TestCase):
         self.assertEqual(expired, [])
         self.assertEqual(skipped, [])
 
+    def test_future_application_start_is_kept_in_public_feed_as_upcoming(self):
+        jobs = [{"id": "upcoming", "status": "detected", "post_title": "Recruitment of Junior Assistant",
+                 "application_start": "2026-12-12", "application_end": "2026-12-28",
+                 "application_url": "https://recruit.example/apply"}]
+        published, expired, skipped = publisher.split_current_jobs(jobs, today=date(2026, 12, 7))
+        self.assertEqual([job["id"] for job in published], ["upcoming"])
+        self.assertEqual(published[0]["status"], "upcoming")
+        self.assertEqual(expired, [])
+        self.assertEqual(skipped, [])
+
+    def test_closed_archive_keeps_expired_jobs_with_official_notice(self):
+        jobs = [{"id": "old", "status": "expired", "post_title": "Recruitment of Junior Assistant",
+                 "application_end": "2026-12-05", "application_url": "https://recruit.example/apply",
+                 "official_notification_url": "https://recruit.example/notice.pdf"}]
+        archived = publisher.split_closed_jobs(jobs, today=date(2026, 12, 7))
+        self.assertEqual([job["id"] for job in archived], ["old"])
+        self.assertEqual(archived[0]["status"], "expired")
+
+    def test_closed_archive_excludes_rejected_and_records_without_official_notice(self):
+        jobs = [
+            {"id": "rejected", "status": "rejected", "post_title": "Recruitment of Junior Assistant",
+             "application_end": "2026-12-05", "official_notification_url": "https://recruit.example/notice.pdf"},
+            {"id": "no-notice", "status": "expired", "post_title": "Recruitment of Junior Assistant",
+             "application_end": "2026-12-05"},
+        ]
+        self.assertEqual(publisher.split_closed_jobs(jobs, today=date(2026, 12, 7)), [])
+
     def test_notification_pdf_is_not_an_application_destination(self):
         job={"id":"bad-link","status":"detected","application_end":"2027-01-10",
              "application_url":"https://ibpsreg.ibps.in/x/uploads/loadpdf.php?file=a",

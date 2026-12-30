@@ -25,7 +25,7 @@ concurrency:
 jobs:
   discover-verify-publish:
     # Ignore the bot's own feed commits to prevent an infinite push-trigger loop.
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Daily recruitment discovery and automatic feed refresh')
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Daily recruitment discovery and verified feed refresh')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
