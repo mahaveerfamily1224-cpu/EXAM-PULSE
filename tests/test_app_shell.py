@@ -53,6 +53,42 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(len(tnpsc), 1)
         self.assertEqual(tnpsc[0]["status"], "published")
 
+    def test_home_view_all_label_and_category_filter_are_localized(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("viewAll:'View all'", app)
+        self.assertIn("viewAll:'அனைத்தையும் பார்'", app)
+        self.assertIn("state.lang==='ta'?c.name_ta:c.name_en", app)
+
+    def test_mobile_bottom_navigation_has_five_primary_destinations(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("['home','⌂','home'],['explore','⌕','explore'],['results','▣','updates'],['saved','☆','saved'],['more','⋯','more']", app)
+        self.assertIn("function more()", app)
+        self.assertIn("more,sourceHealth,eligibility,calendar", app)
+
+    def test_results_loader_has_bundled_offline_fallback(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("'./data/published-results.json'", app)
+        self.assertIn("for(const url of urls)", app)
+        sw = (APP / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("./data/published-results.json", sw)
+
+    def test_closed_vacancies_use_the_separate_archive_feed(self):
+        feed_path = APP / "data/closed-jobs.json"
+        self.assertTrue(feed_path.is_file(), "Closed vacancy archive must be bundled")
+        feed = json.loads(feed_path.read_text(encoding="utf-8"))
+        self.assertTrue(all(job.get("status") in {"expired", "closed"} for job in feed["jobs"]))
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("state.closedJobs.filter(isClosed)", app)
+        self.assertIn("state.closedJobs=feed.jobs.filter", app)
+        self.assertIn("function allJobs()", app)
+
+    def test_job_details_include_missing_notification_fields(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        for field in ("Notification number", "Application starts", "Location", "Data note"):
+            with self.subTest(field=field):
+                self.assertIn(field, app)
+        self.assertNotIn('<span class="chip amber">'+'</span>', app)
+
     def test_loader_validates_feed_and_has_fallback_and_timeout(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
         self.assertIn("async function fetchJsonWithTimeout", app)
@@ -63,9 +99,12 @@ class AppShellQualityTests(unittest.TestCase):
 
     def test_service_worker_cache_version_is_bumped_and_bundled(self):
         sw = (APP / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("exam-pulse-shell-v2", sw)
-        self.assertIn("exam-pulse-data-v2", sw)
+        self.assertIn("exam-pulse-shell-v4", sw)
+        self.assertIn("exam-pulse-data-v4", sw)
         self.assertIn("./app.bundle.js", sw)
+        self.assertIn("./data/closed-jobs.json", sw)
+        self.assertIn("./data/published-results.json", sw)
+        self.assertIn("./privacy.html", sw)
         self.assertIn("ignoreSearch:true", sw)
 
     def test_launcher_icon_uses_the_user_provided_artwork(self):
@@ -106,6 +145,39 @@ class AppShellQualityTests(unittest.TestCase):
             if job.get("region") == "TN" and job.get("status") in lifecycle_statuses
         ]
         self.assertTrue(tn_jobs, "At least one Tamil Nadu recruitment record should exist in the master data")
+
+    def test_source_health_and_update_categories_are_available(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("function sourceHealth()", app)
+        self.assertIn("error_kind", app)
+        self.assertIn("data-update-filter", app)
+        self.assertIn("admit_card", app)
+        self.assertIn("answer_key", app)
+        self.assertIn("sourceHealth,eligibility", app)
+
+    def test_admin_review_dashboard_is_bundled_and_read_only(self):
+        page = APP / "admin-review.html"
+        self.assertTrue(page.is_file())
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("data/pending-ai-drafts/issue-", html)
+        self.assertIn("comment exactly", html)
+        self.assertIn("Open GitHub Issues", html)
+        self.assertNotIn("Authorization:", html)
+
+    def test_signed_aab_workflow_uses_protected_secrets(self):
+        workflow = (ROOT / ".github/workflows/build-android-release.yml").read_text(encoding="utf-8")
+        script = (ROOT / "scripts/configure_android_release.py").read_text(encoding="utf-8")
+        for name in ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"):
+            with self.subTest(secret=name):
+                self.assertIn(name, workflow)
+                self.assertIn(name, script)
+        self.assertIn("bundleRelease", workflow)
+        self.assertIn("EXAM-PULSE-Android-release-AAB", workflow)
+
+    def test_service_worker_caches_admin_review_and_new_shell_version(self):
+        sw = (APP / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("exam-pulse-shell-v4", sw)
+        self.assertIn("./admin-review.html", sw)
 
 if __name__ == "__main__":
     unittest.main()

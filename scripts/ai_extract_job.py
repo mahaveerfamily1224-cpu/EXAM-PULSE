@@ -143,8 +143,8 @@ def fetch_url(url, domains, attempts=3):
                 break
             time.sleep(2 * attempt)
 
-    # Some recruitment portals reject Python's urllib user-agent but serve normal browsers.
-    # curl still follows HTTPS-only redirects and the final host is checked again below.
+    # Some recruitment portals reject Python's urllib user-agent or have stricter HTTP/TLS negotiation.
+    # curl still enforces TLS verification and HTTPS-only redirects; final host is checked again below.
     try:
         with tempfile.NamedTemporaryFile(prefix="exam-pulse-", suffix=".download") as output:
             command = [
@@ -153,15 +153,17 @@ def fetch_url(url, domains, attempts=3):
                 "--connect-timeout", "15", "--max-time", "60", "--max-filesize", str(MAX_BYTES),
                 "--user-agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
                 "--header", "Accept: text/html,application/pdf,application/octet-stream,*/*",
-                "--output", output.name, "--write-out", "%{url_effective}\\n%{content_type}", url
+                "--output", output.name, "--write-out", "%{url_effective}\n%{content_type}", url
             ]
             result = subprocess.run(command, capture_output=True, text=True, timeout=70, check=False)
             if result.returncode == 0:
                 metadata = result.stdout.strip().splitlines()
-                final_url = metadata[0] if metadata else ""
-                content_type = metadata[1] if len(metadata) > 1 else ""
+                final_url = metadata[0].strip() if metadata else ""
+                content_type = metadata[1].strip() if len(metadata) > 1 else ""
                 if not safe_public_url(final_url) or not host_matches(urlparse(final_url).hostname, domains):
-                    raise ValueError("Final curl URL is outside the selected official source domain allowlist.")
+                    raise ValueError(
+                        f"Final curl URL ({final_url or 'unknown'}) is outside the selected official source domain allowlist."
+                    )
                 output.seek(0)
                 raw = output.read(MAX_BYTES + 1)
                 if len(raw) > MAX_BYTES:
@@ -174,11 +176,30 @@ def fetch_url(url, domains, attempts=3):
         curl_error = str(exc)
 
     reason = str(getattr(last_error, "reason", last_error or "unknown network error"))
+    combined_lower = (reason + " " + curl_error).lower()
+    if any(token in combined_lower for token in ("certificate", "ssl", "tls")):
+        hint = (
+            "The official portal failed TLS/SSL certificate verification "
+            "(missing intermediate CA, expired certificate, or hostname mismatch). "
+            "EXAM PULSE does not disable TLS verification. Attach the official PDF for manual review."
+        )
+    elif "redirect" in combined_lower:
+        hint = (
+            "The official portal redirected outside its allowlisted domain or exceeded the redirect limit. "
+            "Update the source registry domain allowlist only after verifying the new official domain."
+        )
+    elif any(token in combined_lower for token in ("403", "forbidden")):
+        hint = "The portal returned HTTP 403 to automated requests. Attach the official PDF for manual review."
+    elif any(token in combined_lower for token in ("404", "not found")):
+        hint = "The submitted URL returned HTTP 404. Verify the latest link on the official portal."
+    else:
+        hint = (
+            "The portal may block GitHub-hosted/cloud IP ranges. Submit the direct official PDF URL; "
+            "if that is also blocked, attach the PDF for manual evidence review."
+        )
     raise ValueError(
         "Could not download the official URL using urllib retries or the browser-like curl fallback. "
-        f"urllib: {reason}. curl: {curl_error}. "
-        "The portal may block GitHub-hosted/cloud IP ranges. Submit the direct official PDF URL; "
-        "if that is also blocked, attach the PDF for manual evidence review. No job was published."
+        f"urllib: {reason}. curl: {curl_error}. {hint} No job was published."
     )
 
 
@@ -640,6 +661,20 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         blockers.append("Application URL is a document link or is outside the verified official domain.")
     return evidence, blockers
 
+def preflight_source(url, source_id=""):
+    """Fetch and parse the submitted official URL before installing the optional local LLM."""
+    registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
+    pending_path = ROOT / "sources/pending-sources.json"
+    pending_registry = load_pending_registry(pending_path)
+    source, source_verified = identify_source(url, registry.get("sources", []), source_id,
+                                               pending_registry.get("sources", []))
+    documents, material = build_source_material(url, source)
+    if not material.strip():
+        raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
+    return {"source_id": source["id"], "source_verified": source_verified,
+            "document_count": len(documents), "text_characters": len(material)}
+
+
 def make_draft(url, source_id="", local_pdf_path=""):
     source_id = (source_id or "").strip().lower()
     registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
@@ -706,7 +741,15 @@ def main():
     parser.add_argument("--source-id", default="")
     parser.add_argument("--local-pdf", default="", help="Repository-relative path to an uploaded official PDF")
     parser.add_argument("--out", default="ai-draft.json")
+    parser.add_argument("--preflight-only", action="store_true",
+                        help="Fetch and parse the official URL without installing or calling Ollama")
     args = parser.parse_args()
+    if args.preflight_only:
+        report = preflight_source(args.url.strip(), args.source_id.strip())
+        print("Official URL preflight succeeded: "
+              f"source={report['source_id']}, verified={report['source_verified']}, "
+              f"documents={report['document_count']}, extracted_text={report['text_characters']} characters.")
+        return
     draft = make_draft(args.url.strip(), args.source_id.strip(), args.local_pdf.strip())
     dest = Path(args.out)
     dest.parent.mkdir(parents=True, exist_ok=True)

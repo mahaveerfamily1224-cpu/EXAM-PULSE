@@ -8,6 +8,10 @@ class ResultMonitorTests(unittest.TestCase):
   self.assertEqual(result_monitor.classify("Download Score Card"),"scorecard")
   self.assertEqual(result_monitor.classify("Final Merit List"),"merit_list")
   self.assertEqual(result_monitor.classify("Provisional Answer Key"),"answer_key")
+  self.assertEqual(result_monitor.classify("Final Answer Key Result"),"answer_key")
+  self.assertEqual(result_monitor.classify("Download Admit Card"),"admit_card")
+  self.assertEqual(result_monitor.classify("Hall Ticket Released"),"admit_card")
+  self.assertEqual(result_monitor.classify("Interview Call Letter"),"admit_card")
   self.assertEqual(result_monitor.classify("Cut-off Marks"),"cutoff")
   self.assertEqual(result_monitor.classify("Final Result"),"result")
  def test_only_official_https_links_are_collected(self):

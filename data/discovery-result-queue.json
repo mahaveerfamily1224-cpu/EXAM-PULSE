@@ -47,7 +47,7 @@
     {
       "id": "discovery-result-official-f42412dbd7901726f62d",
       "exam_name_hint": "Merit List of Candidates who appeared for Skill Test conducted by Department of Information Technology Andaman Nicobar Administration on 14-03-2026",
-      "result_type": "result",
+      "result_type": "merit_list",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/112_a31f1520-cfef-4890-9704-185c0ad78195.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -117,7 +117,7 @@
     {
       "id": "discovery-result-official-ed6110b7d21e764d32a0",
       "exam_name_hint": "Recruitment Notifications Exam Schedule Interview Schedule Postwise Syllabus Physical Efficiency Tests Practical Test Status of Posts OTV Schedule and Driving Test Results Short Lists Ranked",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://www.keralapsc.gov.in/",
       "additional_official_urls": [
         "https://www.keralapsc.gov.in/index.php/search/node",
@@ -360,7 +360,7 @@
     {
       "id": "discovery-result-official-e289c574e28e3d9118b7",
       "exam_name_hint": "The Merit List, Selection List and Wait List for the post of Nursing Officer under Health Department",
-      "result_type": "result",
+      "result_type": "merit_list",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/40_4c3c8155-09d9-4644-a3e5-29189f1c20ab.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -412,7 +412,7 @@
     {
       "id": "discovery-result-official-d4f9d41dd2d832d18867",
       "exam_name_hint": "14-03-2019 Revised Result: Final selection of Neha Singh for the post of Fireman Driver in Bihar Fire Services.",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Revised-Result-01-2018.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -477,7 +477,7 @@
     {
       "id": "discovery-result-official-d0744fce8ce3f9210614",
       "exam_name_hint": "14-11-2024 Results: Written Examination Result for Shortlisting of Candidates for PET",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-01-2023-Written-Exam-for-PET.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -516,7 +516,7 @@
     {
       "id": "discovery-result-official-cbe22f57654b16fc22e5",
       "exam_name_hint": "09-05-2025 Results: Final Selection List of Candidates for the Post of Constable in Bihar Police.",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-01-2023-Final-09-05-2025.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -789,7 +789,7 @@
     {
       "id": "discovery-result-official-abcb3004eba55c19ad61",
       "exam_name_hint": "Merit list and Select list for recruitment to the post of Librarian (Group C) of Directorate of Industries, Port Blair",
-      "result_type": "result",
+      "result_type": "merit_list",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/39_b0b0fa37-f704-497c-8c2e-7dd4ef549527.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -906,7 +906,7 @@
     {
       "id": "discovery-result-official-9b15559a1016b67df74c",
       "exam_name_hint": "30-12-2025 Results: Written Examination Results for Shortlisting of Candidates for PET for Post of Driver Constable in Bihar Police.",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-02-2025-Written-Exam-for-PET.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -945,7 +945,7 @@
     {
       "id": "discovery-result-official-980017f701f3998ede11",
       "exam_name_hint": "NOTIFICATION NUMBER : ( 02-2025 ) ASSISTANTS/JUNIOR ASSISTANTS IN APEX COOPERATIVE INSTITUTIONS Provisional Selection List Know Your Status",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://tncoopsrb.in/marksrb.php",
       "additional_official_urls": [],
       "discovery_page": "https://tncoopsrb.in/",
@@ -1150,7 +1150,7 @@
     {
       "id": "discovery-result-official-89ccf6e68fdb13b4041f",
       "exam_name_hint": "The Merit List, Selection List and Wait List for the post of Health Educator under Health Department",
-      "result_type": "result",
+      "result_type": "merit_list",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/42_92eb7b13-5f7e-4b5d-a497-22b61e2e06a7.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -1189,7 +1189,7 @@
     {
       "id": "discovery-result-official-853f7c1361ce34651d54",
       "exam_name_hint": "27-05-2026 Results: Final Selection List of Candidates for the Post of Constable in Bihar Police.",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-01-2025-Final-27-05-2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -1306,7 +1306,7 @@
     {
       "id": "discovery-result-official-7cd0b57aa4f9227b1336",
       "exam_name_hint": "26-09-2025 Results: Written Examination Results for Shortlisting of Candidates for PET for Post of Constable in Bihar Police & Bihar Special Armed Police",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-01-2025-Written-Exam-for-PET.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -1475,7 +1475,7 @@
     {
       "id": "discovery-result-official-62a84900945fa5a18bac",
       "exam_name_hint": "Recruitment Notifications Exam Schedule Interview Schedule Postwise Syllabus Physical Efficiency Tests Practical Test Status of Posts OTV Schedule and Driving Test Results Short Lists Ranked",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://www.keralapsc.gov.in/",
       "additional_official_urls": [
         "https://www.keralapsc.gov.in/index.php/search/node",
@@ -1608,7 +1608,7 @@
     {
       "id": "discovery-result-official-61ac39f5da9053e39529",
       "exam_name_hint": "NOTIFICATION NUMBER : ( 02-2025 ) ASSISTANTS/JUNIOR ASSISTANTS IN APEX COOPERATIVE INSTITUTIONS Provisional Selection List",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://tncoopsrb.in/doc_pdf/SRB 02-2025-FINAL RESULT LIST 21.05.2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://tncoopsrb.in/",
@@ -1673,7 +1673,7 @@
     {
       "id": "discovery-result-official-589e1c7212aeb9f6fdaf",
       "exam_name_hint": "18-08-2026 Results: Written Examination Results for Shortlisting of Candidates for PET for the Post of Constable (Operator) in Bihar Police.",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-02-2026-PET-18-08-2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -1738,7 +1738,7 @@
     {
       "id": "discovery-result-official-520b500646b3abeb91bc",
       "exam_name_hint": "Notice regarding uploading the provisional list of candidates for document verification for the post of Senior Investigator / Assistant Statistical Officer",
-      "result_type": "result",
+      "result_type": "document_verification",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/49_c4f339fb-87a0-46e0-ab97-263e589709eb.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -1872,7 +1872,7 @@
     {
       "id": "discovery-result-official-3fb9e183bc20ada5580c",
       "exam_name_hint": "NOTIFICATION NUMBER : ( 01-2025 ) ASSISTANTS/JUNIOR ASSISTANTS IN APEX COOPERATIVE INSTITUTIONS Provisional Selection List",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://tncoopsrb.in/doc_pdf/SRB 01-2025-FINAL RESULT LIST 21.05.2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://tncoopsrb.in/",
@@ -1898,7 +1898,7 @@
     {
       "id": "discovery-result-official-363254d6cc357e9d5364",
       "exam_name_hint": "04-07-2026 Important Notice: Regarding Applications Received from Candidates, Placed Below the Merit List, for the Preparation of a Waiting List or Reconsideration of Their Selection. (Advt. No. 01/2025).",
-      "result_type": "result",
+      "result_type": "merit_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Notice-01-2025-BM&WL-04-07-2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -1950,7 +1950,7 @@
     {
       "id": "discovery-result-official-3087e9dbf3e723de7e9b",
       "exam_name_hint": "18-08-2026 Results: Written Examination Results for Shortlisting of Candidates for PST for the Post of Constable (General Duty Close Cadre) in Special Branch of Bihar Police .",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-01-2026-PST-18-08-2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -1976,7 +1976,7 @@
     {
       "id": "discovery-result-official-29fa1195e891b4134b2e",
       "exam_name_hint": "Merit List, Selection List and Wait List for the post of ANM, Health Worker(Male) and Junior Radiographer cum-Receptionist under Health Department",
-      "result_type": "result",
+      "result_type": "merit_list",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/36_db3c2fc5-b755-4cce-b669-3b003c0b3c3c.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -2183,7 +2183,7 @@
     {
       "id": "discovery-result-official-142b245f1f08f88408a9",
       "exam_name_hint": "Merit Result/Selection List for the Group C Post of (Industrial) Mazdoor in Middle Andaman Forest Division",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/41_c6002ce7-f89f-43b4-bce1-189916e43c73.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
@@ -2196,7 +2196,7 @@
     {
       "id": "discovery-result-official-13005250ad41bdfd22ef",
       "exam_name_hint": "09-10-2026 Results: Final Selection List of Candidates for the Post of Constable (General Duty Close Cadre) in Special Branch of Bihar Police .",
-      "result_type": "result",
+      "result_type": "selection_list",
       "official_url": "https://csbc.bihar.gov.in/Advt/Results-01-2026-Final-09-10-2026.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
@@ -2287,7 +2287,7 @@
     {
       "id": "discovery-result-official-005c96e2278cbe2b5f8b",
       "exam_name_hint": "Notice regarding uploading the provisional list of candidates for document verification for the post of Junior Investigator of Directorate of Economics & Statistics and Directorate of Animal Husbandry & Veterinary Services",
-      "result_type": "result",
+      "result_type": "document_verification",
       "official_url": "https://erecruitment.andamannicobar.gov.in/Notice/50_9ddbcc7a-9b49-4cd2-a48b-30d290e9a5dc.pdf",
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",

@@ -14,20 +14,32 @@ NOISE=re.compile(r"result|admit.?card|call.?letter|answer.?key|short.?listed|sel
 DATE=r"(?:\d{1,2}[-/. ](?:[A-Za-z]{3,9}|\d{1,2})[-/. ,]+\d{2,4}|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
 
 class Parser(HTMLParser):
+    IGNORED_TAGS = {"script", "style", "noscript"}
+
     def __init__(self):
-        super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]; self.row_anchors=[]; self.all_text=[]
+        super().__init__(); self.items=[]; self.current=None; self.row_depth=0; self.row_text=[]; self.row_anchors=[]; self.all_text=[]; self.ignored_depth=0
     def handle_starttag(self,tag,attrs):
+        tag=tag.lower()
+        if tag in self.IGNORED_TAGS:
+            self.ignored_depth+=1; return
+        if self.ignored_depth: return
         if tag=="tr":
             self.row_depth=1; self.row_text=[]; self.row_anchors=[]
         if tag=="a":
             self.current={"href":dict(attrs).get("href"),"text":[]}
     def handle_data(self,data):
+        if self.ignored_depth: return
         value=" ".join(data.split())
         if not value: return
         self.all_text.append(value)
         if self.current: self.current["text"].append(value)
         if self.row_depth: self.row_text.append(value)
     def handle_endtag(self,tag):
+        tag=tag.lower()
+        if tag in self.IGNORED_TAGS:
+            if self.ignored_depth: self.ignored_depth-=1
+            return
+        if self.ignored_depth: return
         if tag=="a" and self.current is not None:
             anchor={"href":self.current["href"],"text":" ".join(self.current["text"]).strip()}
             if anchor["href"]:

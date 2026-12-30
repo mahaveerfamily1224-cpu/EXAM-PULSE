@@ -10,13 +10,14 @@ from urllib.error import HTTPError, URLError
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BYTES=3000000
-TERMS=re.compile(r"\b(result|results|score.?card|merit.?list|selection.?list|provisional.?select|final.?select|cut.?off|cutoff|answer.?key|response.?sheet|document.?verification|short.?list|shortlisted|exam.?outcome)\b",re.I)
+TERMS=re.compile(r"\b(result|results|score.?card|merit.?list|selection.?list|provisional.?select|final.?select|cut.?off|cutoff|answer.?key|response.?sheet|admit.?card|hall.?ticket|call.?letter|document.?verification|short.?list|shortlisted|exam.?outcome)\b",re.I)
 RULES=[
+ ("admit_card",re.compile(r"admit.?card|hall.?ticket|call.?letter",re.I)),
+ ("answer_key",re.compile(r"answer.?key|response.?sheet",re.I)),
  ("scorecard",re.compile(r"score.?card|marks.?card",re.I)),
  ("cutoff",re.compile(r"cut.?off|cutoff",re.I)),
  ("merit_list",re.compile(r"merit.?list|rank.?list",re.I)),
  ("selection_list",re.compile(r"selection.?list|provisional.?select|final.?select|short.?list|shortlisted",re.I)),
- ("answer_key",re.compile(r"answer.?key|response.?sheet",re.I)),
  ("document_verification",re.compile(r"document.?verification",re.I)),
  ("result",re.compile(r"result|exam.?outcome",re.I)),
 ]

@@ -105,6 +105,25 @@ class AiExtractJobTests(unittest.TestCase):
             path.write_text(json.dumps({"schema_version": "1.0.0", "sources": []}), encoding="utf-8")
             self.assertEqual(module.load_pending_registry(path)["sources"], [])
 
+    def test_preflight_fetches_source_before_llm_installation(self):
+        source = {"id": "tnpsc", "name": "TNPSC", "domain_allowlist": ["tnpsc.gov.in"]}
+        with patch.object(module, "ROOT", ROOT), \
+             patch.object(module, "identify_source", return_value=(source, True)), \
+             patch.object(module, "build_source_material", return_value=([{"kind": "html"}], "official notice text")) as fetch:
+            report = module.preflight_source("https://www.tnpsc.gov.in/notice", "tnpsc")
+        fetch.assert_called_once_with("https://www.tnpsc.gov.in/notice", source)
+        self.assertEqual(report["source_id"], "tnpsc")
+        self.assertTrue(report["source_verified"])
+        self.assertEqual(report["document_count"], 1)
+        self.assertEqual(report["text_characters"], len("official notice text"))
+
+    def test_preflight_rejects_empty_source_content(self):
+        source = {"id": "tnpsc", "name": "TNPSC", "domain_allowlist": ["tnpsc.gov.in"]}
+        with patch.object(module, "identify_source", return_value=(source, True)), \
+             patch.object(module, "build_source_material", return_value=([{"kind": "html"}], " ")):
+            with self.assertRaisesRegex(ValueError, "No readable text found"):
+                module.preflight_source("https://www.tnpsc.gov.in/notice", "tnpsc")
+
     def test_local_pdf_is_read_without_network_fetch(self):
         import tempfile
         with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:

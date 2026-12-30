@@ -31,6 +31,13 @@ class ParseIssueIntakeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_issue(payload(body=body))
 
+    def test_handles_crlf_angle_brackets_and_no_response_placeholder(self):
+        body = (
+            "### Official job URL\r\n\r\n<https://recruitment.example.gov.in/notice.pdf>\r\n\r\n"
+            "### Source ID (optional)\r\n\r\n_No response_\r\n"
+        )
+        self.assertEqual(parse_issue(payload(body=body)), ("https://recruitment.example.gov.in/notice.pdf", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

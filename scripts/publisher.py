@@ -30,12 +30,23 @@ def valid_apply_url(job):
 def normalize(value):
     return re.sub(r"[^a-z0-9]+"," ",str(value or "").lower()).strip()
 
+
+def clean_public_text(value):
+    return SCRIPT_NOISE.sub("", " ".join(str(value or "").split())).strip()
+
 def deduplicate_jobs(jobs):
     """Deduplicate by exact official notice URL, then notification number/title identity."""
     result=[]; index={}
     for original in jobs:
         job={**original}
         job["post_title"]=clean_public_title(job.get("post_title"))
+        for field in ("summary_en","summary_ta","data_note"):
+            if job.get(field):
+                job[field]=clean_public_text(job[field])
+        raw_id=str(job.get("id") or "")
+        cleaned_id=re.sub(r"(?i)-(?:function(?:-my\w*|-po\w*)?|window-open|document-write).*$","",raw_id).rstrip("-")
+        if cleaned_id and cleaned_id!=raw_id:
+            job["id"]=cleaned_id
         notice=str(job.get("official_notification_url") or "").split("#",1)[0].rstrip("/")
         if notice: key=("notice",notice)
         elif job.get("notification_number"): key=("number",normalize(job.get("organization")),normalize(job.get("notification_number")))
@@ -57,6 +68,8 @@ def split_current_jobs(jobs,today=None):
         if job.get("status") in TERMINAL: continue
         title=clean_public_title(job.get("post_title"))
         if not title or not valid_apply_url(job):
+            if job.get("status") in {"published","auto_published"}:
+                job["status"]="needs_review"
             skipped_ids.append(job.get("id","<unknown>")); continue
         job["post_title"]=title
         raw_end=job.get("application_end") or job.get("last_date")
@@ -69,9 +82,39 @@ def split_current_jobs(jobs,today=None):
         try: start_date=date.fromisoformat(raw_start) if raw_start else None
         except (TypeError,ValueError): start_date=None
         if start_date and start_date>today:
-            job["status"]="upcoming"; skipped_ids.append(job.get("id","<unknown>")); continue
+            job["status"]="upcoming"
+            job["publication_mode"]=job.get("publication_mode") or "automatic"
+            published.append({**job})
+            continue
         job["status"]="published"; job["publication_mode"]=job.get("publication_mode") or "automatic"; published.append({**job})
     return published,expired_ids,skipped_ids
+
+
+def split_closed_jobs(jobs,today=None,limit=200):
+    """Return a bounded archive of expired/closed jobs with a usable official notice URL."""
+    today=today or datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    archived=[]
+    for job in jobs:
+        status=str(job.get("status") or "").lower()
+        if status=="rejected":
+            continue
+        raw_end=job.get("application_end") or job.get("last_date")
+        try:
+            end_date=date.fromisoformat(raw_end)
+        except (TypeError,ValueError):
+            end_date=None
+        is_closed=status in {"expired","closed"} or (end_date is not None and end_date<today)
+        if not is_closed:
+            continue
+        title=clean_public_title(job.get("post_title"))
+        notice=urlparse(str(job.get("official_notification_url") or ""))
+        if not title or notice.scheme!="https" or not notice.hostname:
+            continue
+        item={**job,"post_title":title}
+        item["status"]="closed" if status=="closed" else "expired"
+        archived.append(item)
+    archived.sort(key=lambda item: str(item.get("application_end") or item.get("last_date") or ""),reverse=True)
+    return archived[:max(0,int(limit))]
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--input",default="data/jobs.json"); ap.add_argument("--out",default="data/published-jobs.json"); args=ap.parse_args()
@@ -90,6 +133,7 @@ def main():
             print(f'Blocked malformed source record {job.get("id","<unknown>")}: '+", ".join(issues))
             raise SystemExit(1)
     published,expired_ids,skipped_ids=split_current_jobs(deduped)
+    closed=split_closed_jobs(deduped)
     generated=datetime.now(ZoneInfo("Asia/Kolkata")).isoformat()
     payload["jobs"]=deduped; payload["generated_at"]=generated; payload["last_source_check_at"]=generated
     input_path.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -97,5 +141,9 @@ def main():
     rendered=json.dumps(out,indent=2,ensure_ascii=False)+"\n"
     dest=ROOT/args.out; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(rendered,encoding="utf-8")
     app_dest=ROOT/"app/data/published-jobs.json"; app_dest.parent.mkdir(parents=True,exist_ok=True); app_dest.write_text(rendered,encoding="utf-8")
-    print(f"Auto-published {len(published)} clean records; expired {len(expired_ids)}; skipped {len(skipped_ids)} with invalid title/apply link/deadline/start date; removed {len(payload.get('jobs',[]))-len(deduped)} duplicates.")
+    closed_payload={"schema_version":"1.0.0","generated_at":generated,"jobs":closed}
+    closed_rendered=json.dumps(closed_payload,indent=2,ensure_ascii=False)+"\n"
+    closed_dest=ROOT/"data/closed-jobs.json"; closed_dest.write_text(closed_rendered,encoding="utf-8")
+    closed_app_dest=ROOT/"app/data/closed-jobs.json"; closed_app_dest.write_text(closed_rendered,encoding="utf-8")
+    print(f"Auto-published {len(published)} active/upcoming records; archived {len(closed)} closed records; expired {len(expired_ids)}; skipped {len(skipped_ids)} with invalid title/apply link/deadline/start date; removed {len(payload.get('jobs',[]))-len(deduped)} duplicates.")
 if __name__=="__main__": main()

@@ -137,6 +137,15 @@ class SourceRegistryCoverageTests(unittest.TestCase):
                 self.assertTrue(source["domain_allowlist"])
                 self.assertEqual(source["verification_mode"], "automatic_publication")
 
+    def test_every_source_has_region_metadata(self):
+        for source_id, source in self.sources.items():
+            with self.subTest(source_id=source_id):
+                self.assertTrue(source.get("region"), f"Missing region for {source_id}")
+        self.assertEqual(self.sources["tnpsc"]["region"], "TN")
+        self.assertEqual(self.sources["tn-chennai-district-recruitment"]["region"], "TN")
+        self.assertEqual(self.sources["upsc"]["region"], "IN")
+        self.assertEqual(self.sources["bpsc"]["region"], "IN-BR")
+
 
 if __name__ == "__main__":
     unittest.main()

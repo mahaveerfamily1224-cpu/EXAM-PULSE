@@ -74,6 +74,33 @@ The workflow `.github/workflows/official-source-monitor.yml` checks enabled offi
 - The privacy page is included at app/privacy.html. Publish it at a public HTTPS URL and add the same URL to Play Console before submission.
 - The current workflow creates a debug APK only. Production needs a signed Android App Bundle, Play Console declarations and review.
 
+## Stage 6.3 app experience
+
+- The Updates screen separates verified result notices, admit cards and answer keys.
+- Source Health displays the latest portal reachability result, region, HTTP status and categorized diagnostic. Reachability is not proof of an active vacancy.
+- Profile → Admin tools → Review drafts opens a read-only AI intake queue. Draft approval still requires the repository owner to inspect evidence and comment `/approve` on the GitHub issue; the workflow independently validates the draft.
+- The admin review page is cached in the service-worker shell. It needs an internet connection to read the public GitHub issue queue and saved draft JSON.
+
+## Stage 6.4 Android behaviour
+
+- The Android debug build uses API 36 compile/target settings and WorkManager for best-effort background feed refresh.
+- Android periodic work is subject to OS scheduling and network/battery constraints; it is not an exact-time notification service.
+- Native status-bar safe-area spacing and app icon generation are included in the build script.
+- Physical-device verification is still required for hardware back, notification permission, offline behaviour and responsive layouts.
+
+## Signed Android App Bundle workflow
+
+A manual workflow is provided at `.github/workflows/build-android-release.yml`. Before running it, create a private Android upload/release keystore and configure these GitHub Actions repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` — base64-encoded keystore file.
+- `ANDROID_KEYSTORE_PASSWORD` — keystore password.
+- `ANDROID_KEY_ALIAS` — key alias.
+- `ANDROID_KEY_PASSWORD` — key password.
+
+Keep the original keystore and passwords in a secure offline backup. Never commit the keystore or put passwords in workflow files. The workflow writes the decoded key only to its temporary runner, builds version 0.8.4 (versionCode 4), and uploads the signed AAB as a short-retention artifact. Do not run the release workflow until the signing secrets are configured and the debug build has passed physical-device testing.
+
+The signed AAB is only a build artifact; it does not submit the app to Google Play. Play Console listing, privacy policy hosting, Data Safety declarations, target audience/content declarations, and any AdMob account/ad-unit configuration still require owner review and setup. Ads remain disabled unless a valid AdMob configuration is supplied.
+
 ## Release readiness
 
 Before a public release:
