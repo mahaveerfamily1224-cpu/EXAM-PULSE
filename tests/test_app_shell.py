@@ -99,8 +99,8 @@ class AppShellQualityTests(unittest.TestCase):
 
     def test_service_worker_cache_version_is_bumped_and_bundled(self):
         sw = (APP / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("exam-pulse-shell-v3", sw)
-        self.assertIn("exam-pulse-data-v3", sw)
+        self.assertIn("exam-pulse-shell-v4", sw)
+        self.assertIn("exam-pulse-data-v4", sw)
         self.assertIn("./app.bundle.js", sw)
         self.assertIn("./data/closed-jobs.json", sw)
         self.assertIn("./data/published-results.json", sw)
@@ -161,7 +161,7 @@ class AppShellQualityTests(unittest.TestCase):
         html = page.read_text(encoding="utf-8")
         self.assertIn("data/pending-ai-drafts/issue-", html)
         self.assertIn("comment exactly", html)
-        self.assertIn("github.com/mahaveerfamily1224-cpu/EXAM-PULSE/issues", html)
+        self.assertIn("Open GitHub Issues", html)
         self.assertNotIn("Authorization:", html)
 
     def test_service_worker_caches_admin_review_and_new_shell_version(self):
