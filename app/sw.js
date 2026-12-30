@@ -1,7 +1,7 @@
-const SHELL_CACHE='exam-pulse-shell-v2';
-const DATA_CACHE='exam-pulse-data-v2';
+const SHELL_CACHE='exam-pulse-shell-v3';
+const DATA_CACHE='exam-pulse-data-v3';
 const SHELL=['./','./index.html','./manifest.json','./styles/main.css','./app.bundle.js','./assets/exam-pulse-icon.svg','./admin.html','./sw.js'];
-const DATA=['./data/published-jobs.json','./data/categories.json','./data/exam-calendar.json','./data/sources.json'];
+const DATA=['./data/published-jobs.json','./data/closed-jobs.json','./data/published-results.json','./data/source-checks.json','./data/categories.json','./data/exam-calendar.json','./data/sources.json','./privacy.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(SHELL_CACHE).then(c=>c.addAll(SHELL)).then(()=>caches.open(DATA_CACHE)).then(c=>c.addAll(DATA)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>![SHELL_CACHE,DATA_CACHE].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

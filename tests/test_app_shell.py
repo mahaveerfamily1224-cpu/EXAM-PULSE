@@ -63,9 +63,12 @@ class AppShellQualityTests(unittest.TestCase):
 
     def test_service_worker_cache_version_is_bumped_and_bundled(self):
         sw = (APP / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("exam-pulse-shell-v2", sw)
-        self.assertIn("exam-pulse-data-v2", sw)
+        self.assertIn("exam-pulse-shell-v3", sw)
+        self.assertIn("exam-pulse-data-v3", sw)
         self.assertIn("./app.bundle.js", sw)
+        self.assertIn("./data/closed-jobs.json", sw)
+        self.assertIn("./data/published-results.json", sw)
+        self.assertIn("./privacy.html", sw)
         self.assertIn("ignoreSearch:true", sw)
 
     def test_launcher_icon_uses_the_user_provided_artwork(self):
