@@ -68,13 +68,18 @@ async function loadData(){
   try{const feed=await fetchJsonWithTimeout(url,7000);if(Array.isArray(feed.jobs)){state.closedJobs=feed.jobs.filter(j=>j&&j.status!=='rejected');break;}}
   catch(error){console.warn('Could not load closed vacancies from '+url,error);}
  }
- const paths=[['events','./data/exam-calendar.json'],['categories','./data/categories.json'],['sources','./data/sources.json'],['sourceChecks','./data/source-checks.json'],['results','https://raw.githubusercontent.com/mahaveerfamily1224-cpu/EXAM-PULSE/main/app/data/published-results.json?refresh='+Date.now()]];
- for(const [key,url] of paths){
-  try{
-   const data=await fetchJsonWithTimeout(url,7000);
-   const field={events:'events',categories:'categories',sources:'sources',sourceChecks:'checks',results:'results'}[key];
-   state[key]=Array.isArray(data[field])?data[field]:[];
-  }catch(error){console.warn('Could not load '+key,error);if(!Array.isArray(state[key]))state[key]=[];}
+ const paths=[['events',['./data/exam-calendar.json']],['categories',['./data/categories.json']],['sources',['./data/sources.json']],['sourceChecks',['./data/source-checks.json']],['results',['https://raw.githubusercontent.com/mahaveerfamily1224-cpu/EXAM-PULSE/main/app/data/published-results.json?refresh='+Date.now(),'./data/published-results.json']]];
+ for(const [key,urls] of paths){
+  let loaded=false;
+  const field={events:'events',categories:'categories',sources:'sources',sourceChecks:'checks',results:'results'}[key];
+  for(const url of urls){
+   try{
+    const data=await fetchJsonWithTimeout(url,7000);
+    if(!Array.isArray(data[field]))throw Error('Invalid '+key+' feed schema');
+    state[key]=data[field];loaded=true;break;
+   }catch(error){console.warn('Could not load '+key+' from '+url,error);}
+  }
+  if(!loaded&&!Array.isArray(state[key]))state[key]=[];
  }
 }
 function pageHead(title,sub,action=''){return '<div class="page-head"><div><div class="eyebrow">EXAM PULSE / '+esc(t(state.page))+'</div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}

@@ -65,6 +65,13 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn("function more()", app)
         self.assertIn("more,eligibility,calendar", app)
 
+    def test_results_loader_has_bundled_offline_fallback(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("'./data/published-results.json'", app)
+        self.assertIn("for(const url of urls)", app)
+        sw = (APP / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("./data/published-results.json", sw)
+
     def test_closed_vacancies_use_the_separate_archive_feed(self):
         feed_path = APP / "data/closed-jobs.json"
         self.assertTrue(feed_path.is_file(), "Closed vacancy archive must be bundled")
