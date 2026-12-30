@@ -7,11 +7,13 @@
       "category": "central",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://www.aai.aero/en/careers/recruitment",
+      "recruitment_url": "https://aai.aero.in/recruitment-notices",
       "domain_allowlist": [
-        "aai.aero"
+        "aai.aero",
+        "aai.aero.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "aavin",
@@ -23,7 +25,8 @@
       "domain_allowlist": [
         "aavin.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "aiims",
@@ -35,7 +38,8 @@
       "domain_allowlist": [
         "aiimsexams.ac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "aiims-madurai",
@@ -47,7 +51,8 @@
       "domain_allowlist": [
         "aiimsmadurai.edu.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "airforce-careers",
@@ -59,7 +64,8 @@
       "domain_allowlist": [
         "careerairforce.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "andaman-nicobar-erecruitment",
@@ -71,7 +77,8 @@
       "domain_allowlist": [
         "erecruitment.andamannicobar.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-AN"
     },
     {
       "id": "andaman-nicobar-vacancies",
@@ -83,7 +90,8 @@
       "domain_allowlist": [
         "andamannicobar.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-AN"
     },
     {
       "id": "ap-psc",
@@ -95,7 +103,8 @@
       "domain_allowlist": [
         "psc.ap.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-AP"
     },
     {
       "id": "appsc",
@@ -107,7 +116,8 @@
       "domain_allowlist": [
         "appsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-AR"
     },
     {
       "id": "apsc",
@@ -119,7 +129,8 @@
       "domain_allowlist": [
         "apsc.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-AS"
     },
     {
       "id": "army",
@@ -131,7 +142,8 @@
       "domain_allowlist": [
         "joinindianarmy.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "asrb",
@@ -143,7 +155,8 @@
       "domain_allowlist": [
         "asrb.org.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "assam-rifles",
@@ -155,7 +168,8 @@
       "domain_allowlist": [
         "assamrifles.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "bank-of-baroda",
@@ -168,7 +182,8 @@
         "bankofbaroda.bank.in"
       ],
       "verification_mode": "manual_review",
-      "verification_status": "official_domain_verified"
+      "verification_status": "official_domain_verified",
+      "region": "IN"
     },
     {
       "id": "barc",
@@ -180,7 +195,8 @@
       "domain_allowlist": [
         "recruit.barc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "bel",
@@ -192,7 +208,8 @@
       "domain_allowlist": [
         "bel-india.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "bhel",
@@ -204,7 +221,8 @@
       "domain_allowlist": [
         "careers.bhel.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "bihar-police",
@@ -216,7 +234,8 @@
       "domain_allowlist": [
         "csbc.bihar.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-BR"
     },
     {
       "id": "bpsc",
@@ -228,7 +247,8 @@
       "domain_allowlist": [
         "bpsc.bihar.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-BR"
     },
     {
       "id": "bsf",
@@ -240,7 +260,8 @@
       "domain_allowlist": [
         "rectt.bsf.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "cabinet-secretariat-vacancies",
@@ -252,7 +273,8 @@
       "domain_allowlist": [
         "cabsec.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "cag-recruitment",
@@ -260,11 +282,12 @@
       "category": "central",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://cag.gov.in/en/recruitment",
+      "recruitment_url": "https://cag.gov.in/en/recruitment-notices",
       "domain_allowlist": [
         "cag.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "cdfd-recruitment",
@@ -276,7 +299,8 @@
       "domain_allowlist": [
         "recruitment.cdfd.org.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "census-vacancies",
@@ -288,7 +312,8 @@
       "domain_allowlist": [
         "censusindia.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "cg-vyapam",
@@ -300,7 +325,8 @@
       "domain_allowlist": [
         "vyapam.cgstate.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-CG"
     },
     {
       "id": "cgpsc",
@@ -312,7 +338,8 @@
       "domain_allowlist": [
         "psc.cg.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-CG"
     },
     {
       "id": "chandigarh-public-notices-vacancies",
@@ -324,7 +351,8 @@
       "domain_allowlist": [
         "chandigarh.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-CH"
     },
     {
       "id": "chandigarh-recruitment",
@@ -336,7 +364,8 @@
       "domain_allowlist": [
         "chandigarh.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-CH"
     },
     {
       "id": "cisf",
@@ -348,7 +377,8 @@
       "domain_allowlist": [
         "cisfrectt.cisf.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "coastguard",
@@ -360,7 +390,8 @@
       "domain_allowlist": [
         "joinindiancoastguard.cdac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "crpf",
@@ -372,7 +403,8 @@
       "domain_allowlist": [
         "rect.crpf.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "csir",
@@ -384,7 +416,8 @@
       "domain_allowlist": [
         "csir.res.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "csir-igib-permanent",
@@ -396,7 +429,8 @@
       "domain_allowlist": [
         "igib.res.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "csir-nml-permanent",
@@ -408,7 +442,8 @@
       "domain_allowlist": [
         "nml.res.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "csir-nml-project",
@@ -420,7 +455,8 @@
       "domain_allowlist": [
         "nml.res.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "cutn-careers",
@@ -432,7 +468,8 @@
       "domain_allowlist": [
         "cutn.ac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "dae-vacancies",
@@ -444,7 +481,8 @@
       "domain_allowlist": [
         "dae.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dahd-recruitment",
@@ -456,7 +494,8 @@
       "domain_allowlist": [
         "dahd.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dghs",
@@ -464,11 +503,13 @@
       "category": "health",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://dghs.gov.in/",
+      "recruitment_url": "https://dghs.mohfw.gov.in/",
       "domain_allowlist": [
+        "dghs.mohfw.gov.in",
         "dghs.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dgma-vacancies",
@@ -480,7 +521,8 @@
       "domain_allowlist": [
         "dgma.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dhr-vacancies",
@@ -492,7 +534,8 @@
       "domain_allowlist": [
         "dhr.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dnh-ddd-recruitments",
@@ -504,7 +547,8 @@
       "domain_allowlist": [
         "ddd.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-DN"
     },
     {
       "id": "dnh-district-vacancies",
@@ -516,7 +560,8 @@
       "domain_allowlist": [
         "dnh.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-DN"
     },
     {
       "id": "dopt-vacancies",
@@ -528,7 +573,8 @@
       "domain_allowlist": [
         "dopt.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dot-vacancies",
@@ -540,7 +586,8 @@
       "domain_allowlist": [
         "dot.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "drdo",
@@ -552,7 +599,8 @@
       "domain_allowlist": [
         "drdo.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "dsssb",
@@ -564,7 +612,8 @@
       "domain_allowlist": [
         "dsssb.delhi.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-DL"
     },
     {
       "id": "dst-vacancies",
@@ -576,7 +625,8 @@
       "domain_allowlist": [
         "dst.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "employment-news",
@@ -588,7 +638,8 @@
       "domain_allowlist": [
         "employmentnews.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "emrs",
@@ -600,7 +651,8 @@
       "domain_allowlist": [
         "nests.tribal.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "epfo",
@@ -612,7 +664,8 @@
       "domain_allowlist": [
         "epfindia.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "esic",
@@ -624,7 +677,8 @@
       "domain_allowlist": [
         "esic.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "fci",
@@ -636,7 +690,8 @@
       "domain_allowlist": [
         "fci.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "fssai",
@@ -648,7 +703,8 @@
       "domain_allowlist": [
         "fssai.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "gcc-recruitment",
@@ -660,7 +716,8 @@
       "domain_allowlist": [
         "chennaicorporation.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "gpsc-goa",
@@ -672,7 +729,8 @@
       "domain_allowlist": [
         "gpsc.goa.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-GA"
     },
     {
       "id": "gpsc-gujarat",
@@ -684,7 +742,8 @@
       "domain_allowlist": [
         "gpsc.gujarat.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-GJ"
     },
     {
       "id": "gsssb",
@@ -696,7 +755,8 @@
       "domain_allowlist": [
         "gsssb.gujarat.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-GJ"
     },
     {
       "id": "hal",
@@ -708,7 +768,8 @@
       "domain_allowlist": [
         "hal-india.co.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "hppsc",
@@ -720,7 +781,8 @@
       "domain_allowlist": [
         "hppsc.hp.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-HP"
     },
     {
       "id": "hpsc",
@@ -732,7 +794,8 @@
       "domain_allowlist": [
         "hpsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-HR"
     },
     {
       "id": "hssc",
@@ -744,7 +807,8 @@
       "domain_allowlist": [
         "hssc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-HR"
     },
     {
       "id": "ibps",
@@ -756,7 +820,8 @@
       "domain_allowlist": [
         "ibps.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ibps-rbi-officers-2026",
@@ -768,7 +833,8 @@
       "domain_allowlist": [
         "ibps.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ibps-recruitment",
@@ -780,7 +846,8 @@
       "domain_allowlist": [
         "ibps.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "icar-careers",
@@ -792,7 +859,8 @@
       "domain_allowlist": [
         "icar.org.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "iit-madras-icsr",
@@ -804,7 +872,8 @@
       "domain_allowlist": [
         "icandsr.iitm.ac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "iit-madras-staff",
@@ -816,7 +885,8 @@
       "domain_allowlist": [
         "recruit.iitm.ac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "indiapost",
@@ -828,7 +898,8 @@
       "domain_allowlist": [
         "indiapostgdsonline.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "indiapost-vacancies",
@@ -840,7 +911,8 @@
       "domain_allowlist": [
         "indiapost.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "iocl",
@@ -852,7 +924,8 @@
       "domain_allowlist": [
         "iocl.com"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "iocl-apprenticeships",
@@ -864,7 +937,8 @@
       "domain_allowlist": [
         "iocl.com"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "irdai",
@@ -872,11 +946,12 @@
       "category": "banking",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://irdai.gov.in/recruitments",
+      "recruitment_url": "https://irdai.gov.in/notifications/vacancies",
       "domain_allowlist": [
         "irdai.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "isro",
@@ -888,7 +963,8 @@
       "domain_allowlist": [
         "isro.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "itbp",
@@ -900,7 +976,8 @@
       "domain_allowlist": [
         "recruitment.itbpolice.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "itpo-careers",
@@ -912,7 +989,8 @@
       "domain_allowlist": [
         "itpo.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "jipmer",
@@ -924,7 +1002,8 @@
       "domain_allowlist": [
         "jipmer.edu.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-PY"
     },
     {
       "id": "jkpsc",
@@ -936,7 +1015,8 @@
       "domain_allowlist": [
         "jkpsc.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-JK"
     },
     {
       "id": "jkssb",
@@ -948,7 +1028,8 @@
       "domain_allowlist": [
         "jkssb.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-JK"
     },
     {
       "id": "jpsc",
@@ -960,7 +1041,8 @@
       "domain_allowlist": [
         "jpsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-JH"
     },
     {
       "id": "jssc",
@@ -972,7 +1054,8 @@
       "domain_allowlist": [
         "jssc.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-JH"
     },
     {
       "id": "kerala-psc",
@@ -984,7 +1067,8 @@
       "domain_allowlist": [
         "keralapsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-KL"
     },
     {
       "id": "kpsc",
@@ -996,7 +1080,8 @@
       "domain_allowlist": [
         "kpsc.kar.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-KA"
     },
     {
       "id": "ksp-recruitment",
@@ -1008,7 +1093,8 @@
       "domain_allowlist": [
         "ksp-recruitment.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-KA"
     },
     {
       "id": "kvs",
@@ -1016,11 +1102,13 @@
       "category": "central",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://kvsangathan.nic.in/",
+      "recruitment_url": "https://kvs.gov.in/",
       "domain_allowlist": [
-        "kvsangathan.nic.in"
+        "kvsangathan.nic.in",
+        "kvs.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ladakh-administration",
@@ -1032,7 +1120,8 @@
       "domain_allowlist": [
         "ladakh.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-LA"
     },
     {
       "id": "lakshadweep-recruitment",
@@ -1044,7 +1133,8 @@
       "domain_allowlist": [
         "lakshadweep.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-LD"
     },
     {
       "id": "lic",
@@ -1056,7 +1146,8 @@
       "domain_allowlist": [
         "licindia.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "madras-hc",
@@ -1068,7 +1159,8 @@
       "domain_allowlist": [
         "mhc.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "manit",
@@ -1080,7 +1172,8 @@
       "domain_allowlist": [
         "manit.ac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "mayiladuthurai-district-recruitment",
@@ -1092,7 +1185,8 @@
       "domain_allowlist": [
         "mayiladuthurai.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "meity-vacancies",
@@ -1104,7 +1198,8 @@
       "domain_allowlist": [
         "meity.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "mha-vacancies",
@@ -1116,7 +1211,8 @@
       "domain_allowlist": [
         "mha.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "moes-recruitment",
@@ -1128,7 +1224,8 @@
       "domain_allowlist": [
         "moes.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "mohfw-vacancies",
@@ -1140,7 +1237,8 @@
       "domain_allowlist": [
         "mohfw.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "mpesb",
@@ -1152,7 +1250,8 @@
       "domain_allowlist": [
         "esb.mp.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-MP"
     },
     {
       "id": "mppsc",
@@ -1164,7 +1263,8 @@
       "domain_allowlist": [
         "mppsc.mp.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-MP"
     },
     {
       "id": "mpsc-maharashtra",
@@ -1176,7 +1276,8 @@
       "domain_allowlist": [
         "mpsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-MH"
     },
     {
       "id": "mpsc-manipur",
@@ -1188,7 +1289,8 @@
       "domain_allowlist": [
         "mpscmanipur.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-MN"
     },
     {
       "id": "mpsc-meghalaya",
@@ -1200,7 +1302,8 @@
       "domain_allowlist": [
         "mpsc.meghalaya.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-ML"
     },
     {
       "id": "mpsc-mizoram",
@@ -1212,7 +1315,8 @@
       "domain_allowlist": [
         "mpsc.mizoram.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-MZ"
     },
     {
       "id": "mrb",
@@ -1224,7 +1328,8 @@
       "domain_allowlist": [
         "mrb.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "nabard",
@@ -1236,7 +1341,8 @@
       "domain_allowlist": [
         "nabard.org"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "naco-jobs",
@@ -1248,7 +1354,8 @@
       "domain_allowlist": [
         "naco.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "navy",
@@ -1260,7 +1367,8 @@
       "domain_allowlist": [
         "joinindiannavy.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ncs",
@@ -1272,7 +1380,8 @@
       "domain_allowlist": [
         "ncs.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ncs-gov-jobs-directory",
@@ -1284,7 +1393,8 @@
       "domain_allowlist": [
         "ncs.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "nhm-india",
@@ -1296,7 +1406,8 @@
       "domain_allowlist": [
         "nhm.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "nia",
@@ -1308,7 +1419,8 @@
       "domain_allowlist": [
         "nia.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "niacl",
@@ -1320,7 +1432,8 @@
       "domain_allowlist": [
         "newindia.co.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "nielit",
@@ -1332,7 +1445,8 @@
       "domain_allowlist": [
         "nielit.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "nilgiris-district-recruitment",
@@ -1344,7 +1458,8 @@
       "domain_allowlist": [
         "nilgiris.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "niti-careers",
@@ -1352,11 +1467,12 @@
       "category": "teaching",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://niti.gov.in/career/recruitment",
+      "recruitment_url": "https://www.niti.gov.in/work-niti/vacancy-circular",
       "domain_allowlist": [
         "niti.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "nlc-india",
@@ -1368,7 +1484,8 @@
       "domain_allowlist": [
         "nlcindia.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "npcil",
@@ -1380,7 +1497,8 @@
       "domain_allowlist": [
         "npcilcareers.co.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "npsc",
@@ -1392,7 +1510,8 @@
       "domain_allowlist": [
         "npsc.nagaland.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-NL"
     },
     {
       "id": "nta",
@@ -1404,7 +1523,8 @@
       "domain_allowlist": [
         "nta.ac.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ntpc",
@@ -1416,7 +1536,8 @@
       "domain_allowlist": [
         "careers.ntpc.co.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "nvs",
@@ -1428,7 +1549,8 @@
       "domain_allowlist": [
         "navodaya.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "odisha-police",
@@ -1440,7 +1562,8 @@
       "domain_allowlist": [
         "odishapolice.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-OD"
     },
     {
       "id": "ongc",
@@ -1452,7 +1575,8 @@
       "domain_allowlist": [
         "ongcindia.com"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "opsc",
@@ -1464,7 +1588,8 @@
       "domain_allowlist": [
         "opsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-OD"
     },
     {
       "id": "pfrda",
@@ -1476,7 +1601,8 @@
       "domain_allowlist": [
         "pfrda.org.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "powergrid",
@@ -1488,7 +1614,8 @@
       "domain_allowlist": [
         "powergrid.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ppsc",
@@ -1500,7 +1627,8 @@
       "domain_allowlist": [
         "ppsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-PB"
     },
     {
       "id": "puducherry-recruitment",
@@ -1512,7 +1640,8 @@
       "domain_allowlist": [
         "py.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-PY"
     },
     {
       "id": "ranipet-district-recruitment",
@@ -1524,7 +1653,8 @@
       "domain_allowlist": [
         "ranipet.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "rbi-opportunities",
@@ -1536,7 +1666,8 @@
       "domain_allowlist": [
         "rbi.org.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "rpsc",
@@ -1548,7 +1679,8 @@
       "domain_allowlist": [
         "rpsc.rajasthan.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-RJ"
     },
     {
       "id": "rrb-central",
@@ -1560,7 +1692,8 @@
       "domain_allowlist": [
         "rrbcdg.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "rrb-chennai",
@@ -1572,7 +1705,8 @@
       "domain_allowlist": [
         "rrbchennai.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "rsmssb",
@@ -1584,7 +1718,8 @@
       "domain_allowlist": [
         "rssb.rajasthan.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-RJ"
     },
     {
       "id": "salem-district-recruitment",
@@ -1596,7 +1731,8 @@
       "domain_allowlist": [
         "salem.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "sbi-careers",
@@ -1608,7 +1744,8 @@
       "domain_allowlist": [
         "sbi.bank.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "sci",
@@ -1620,7 +1757,8 @@
       "domain_allowlist": [
         "sci.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "sebi",
@@ -1632,7 +1770,8 @@
       "domain_allowlist": [
         "sebi.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "sidbi",
@@ -1644,7 +1783,8 @@
       "domain_allowlist": [
         "sidbi.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "slprb-assam",
@@ -1656,7 +1796,8 @@
       "domain_allowlist": [
         "slprbassam.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-AS"
     },
     {
       "id": "spsc",
@@ -1668,7 +1809,8 @@
       "domain_allowlist": [
         "spsc.sikkim.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-SK"
     },
     {
       "id": "ssb-recruitment",
@@ -1676,11 +1818,13 @@
       "category": "police-uniformed",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://ssb.gov.in/",
+      "recruitment_url": "https://ssb.mha.gov.in/",
       "domain_allowlist": [
-        "ssb.gov.in"
+        "ssb.gov.in",
+        "ssb.mha.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ssc",
@@ -1692,7 +1836,8 @@
       "domain_allowlist": [
         "ssc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ssc-notice-board",
@@ -1704,7 +1849,8 @@
       "domain_allowlist": [
         "ssc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "sssb-punjab",
@@ -1716,7 +1862,8 @@
       "domain_allowlist": [
         "sssb.punjab.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-PB"
     },
     {
       "id": "survey-of-india-vacancies",
@@ -1728,7 +1875,8 @@
       "domain_allowlist": [
         "surveyofindia.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "tangedco",
@@ -1740,7 +1888,8 @@
       "domain_allowlist": [
         "tangedco.org"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tgprb",
@@ -1752,7 +1901,8 @@
       "domain_allowlist": [
         "tgprb.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-TG"
     },
     {
       "id": "tgpsc",
@@ -1764,7 +1914,8 @@
       "domain_allowlist": [
         "tgpsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-TG"
     },
     {
       "id": "tn-ariyalur-district-recruitment",
@@ -1776,7 +1927,8 @@
       "domain_allowlist": [
         "ariyalur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-career-services-live",
@@ -1788,7 +1940,8 @@
       "domain_allowlist": [
         "tamilnaducareerservices.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-careers",
@@ -1800,7 +1953,8 @@
       "domain_allowlist": [
         "tamilnaducareerservices.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-chengalpattu-district-recruitment",
@@ -1812,7 +1966,8 @@
       "domain_allowlist": [
         "chengalpattu.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-chennai-district-recruitment",
@@ -1824,7 +1979,8 @@
       "domain_allowlist": [
         "chennai.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-coimbatore-district-recruitment",
@@ -1836,7 +1992,8 @@
       "domain_allowlist": [
         "coimbatore.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-coop",
@@ -1848,7 +2005,8 @@
       "domain_allowlist": [
         "tncoopsrb.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-cuddalore-district-recruitment",
@@ -1860,7 +2018,8 @@
       "domain_allowlist": [
         "cuddalore.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-dharmapuri-district-recruitment",
@@ -1872,7 +2031,8 @@
       "domain_allowlist": [
         "dharmapuri.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-dindigul-district-recruitment",
@@ -1884,7 +2044,8 @@
       "domain_allowlist": [
         "dindigul.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-district-jobs",
@@ -1892,11 +2053,12 @@
       "category": "tamil-nadu-district",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "recruitment_url": "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
       "domain_allowlist": [
         "tiruvannamalai.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-employment-training",
@@ -1908,7 +2070,8 @@
       "domain_allowlist": [
         "employmentexchange.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-erode-district-recruitment",
@@ -1920,7 +2083,8 @@
       "domain_allowlist": [
         "erode.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-forest",
@@ -1932,7 +2096,8 @@
       "domain_allowlist": [
         "forests.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-government-portal",
@@ -1944,7 +2109,8 @@
       "domain_allowlist": [
         "tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-health",
@@ -1956,7 +2122,8 @@
       "domain_allowlist": [
         "tnhealth.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-hrce",
@@ -1968,7 +2135,8 @@
       "domain_allowlist": [
         "hrce.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-kallakurichi-district-recruitment",
@@ -1980,7 +2148,8 @@
       "domain_allowlist": [
         "kallakurichi.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-kancheepuram-district-recruitment",
@@ -1992,7 +2161,8 @@
       "domain_allowlist": [
         "kancheepuram.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-kanniyakumari-district-recruitment",
@@ -2004,7 +2174,8 @@
       "domain_allowlist": [
         "kanniyakumari.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-karur-district-recruitment",
@@ -2016,7 +2187,8 @@
       "domain_allowlist": [
         "karur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-krishnagiri-district-recruitment",
@@ -2028,7 +2200,8 @@
       "domain_allowlist": [
         "krishnagiri.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-madurai-district-recruitment",
@@ -2040,7 +2213,8 @@
       "domain_allowlist": [
         "madurai.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-nagapattinam-district-recruitment",
@@ -2052,7 +2226,8 @@
       "domain_allowlist": [
         "nagapattinam.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-namakkal-district-recruitment",
@@ -2064,7 +2239,8 @@
       "domain_allowlist": [
         "namakkal.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-nhm",
@@ -2076,7 +2252,8 @@
       "domain_allowlist": [
         "nhm.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-nhm-careers",
@@ -2088,7 +2265,8 @@
       "domain_allowlist": [
         "nhm.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-perambalur-district-recruitment",
@@ -2100,7 +2278,8 @@
       "domain_allowlist": [
         "perambalur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-pudukkottai-district-recruitment",
@@ -2112,7 +2291,8 @@
       "domain_allowlist": [
         "pudukkottai.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-ramanathapuram-district-recruitment",
@@ -2124,7 +2304,8 @@
       "domain_allowlist": [
         "ramanathapuram.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-sivaganga-district-recruitment",
@@ -2136,7 +2317,8 @@
       "domain_allowlist": [
         "sivaganga.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tenkasi-district-recruitment",
@@ -2148,7 +2330,8 @@
       "domain_allowlist": [
         "tenkasi.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-thanjavur-district-recruitment",
@@ -2160,7 +2343,8 @@
       "domain_allowlist": [
         "thanjavur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-theni-district-recruitment",
@@ -2172,7 +2356,8 @@
       "domain_allowlist": [
         "theni.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-thoothukudi-district-recruitment",
@@ -2184,7 +2369,8 @@
       "domain_allowlist": [
         "thoothukudi.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tiruchirappalli-district-recruitment",
@@ -2196,7 +2382,8 @@
       "domain_allowlist": [
         "tiruchirappalli.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tirunelveli-district-recruitment",
@@ -2208,7 +2395,8 @@
       "domain_allowlist": [
         "tirunelveli.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tirupathur-district-recruitment",
@@ -2220,7 +2408,8 @@
       "domain_allowlist": [
         "tirupathur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tiruppur-district-recruitment",
@@ -2232,7 +2421,8 @@
       "domain_allowlist": [
         "tiruppur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tiruvallur-district-recruitment",
@@ -2244,7 +2434,8 @@
       "domain_allowlist": [
         "tiruvallur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-tiruvarur-district-recruitment",
@@ -2256,7 +2447,8 @@
       "domain_allowlist": [
         "tiruvarur.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-vellore-district-recruitment",
@@ -2268,7 +2460,8 @@
       "domain_allowlist": [
         "vellore.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-viluppuram-district-recruitment",
@@ -2280,7 +2473,8 @@
       "domain_allowlist": [
         "viluppuram.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tn-virudhunagar-district-recruitment",
@@ -2292,7 +2486,8 @@
       "domain_allowlist": [
         "virudhunagar.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tnpsc",
@@ -2304,7 +2499,8 @@
       "domain_allowlist": [
         "tnpsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tnpsc-press-releases",
@@ -2316,7 +2512,8 @@
       "domain_allowlist": [
         "tnpsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tnrd",
@@ -2328,7 +2525,8 @@
       "domain_allowlist": [
         "tnrd.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tnusrb",
@@ -2340,7 +2538,8 @@
       "domain_allowlist": [
         "tnusrb.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "tpsc",
@@ -2352,7 +2551,8 @@
       "domain_allowlist": [
         "tpsc.tripura.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-TR"
     },
     {
       "id": "trb",
@@ -2364,7 +2564,8 @@
       "domain_allowlist": [
         "trb.tn.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "TN"
     },
     {
       "id": "ugc",
@@ -2376,7 +2577,8 @@
       "domain_allowlist": [
         "ugc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "uiic",
@@ -2388,7 +2590,8 @@
       "domain_allowlist": [
         "uiic.co.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "ukpsc",
@@ -2400,7 +2603,8 @@
       "domain_allowlist": [
         "psc.uk.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-UK"
     },
     {
       "id": "up-police",
@@ -2412,7 +2616,8 @@
       "domain_allowlist": [
         "uppbpb.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-UP"
     },
     {
       "id": "uppsc",
@@ -2424,7 +2629,8 @@
       "domain_allowlist": [
         "uppsc.up.nic.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-UP"
     },
     {
       "id": "upsc",
@@ -2436,7 +2642,8 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "upsc-active-examinations",
@@ -2448,7 +2655,8 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "upsc-advertisements",
@@ -2460,7 +2668,8 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "upsc-exam-notifications",
@@ -2472,7 +2681,8 @@
       "domain_allowlist": [
         "upsc.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN"
     },
     {
       "id": "wb-police",
@@ -2484,7 +2694,8 @@
       "domain_allowlist": [
         "prb.wb.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-WB"
     },
     {
       "id": "wbpsc",
@@ -2496,7 +2707,8 @@
       "domain_allowlist": [
         "psc.wb.gov.in"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "automatic_publication",
+      "region": "IN-WB"
     }
   ],
   "discovery_sources": [
@@ -2504,7 +2716,8 @@
       "id": "recruitment-discovery",
       "name": "Recruitment discovery feed",
       "url": "https://tamilanguide.in/",
-      "enabled": true
+      "enabled": true,
+      "region": "TN"
     }
   ]
 }

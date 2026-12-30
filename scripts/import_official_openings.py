@@ -59,20 +59,26 @@ def allowed(url, domains):
     return urlparse(url).scheme == "https" and any(host == d or host.endswith("." + d) for d in domains)
 
 
+SCRIPT_BLOCK = re.compile(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1>")
+SCRIPT_NOISE = re.compile(r"(?is)\s*(?:function\s+mypopup|function\s+popup|window\.open|document\.write|javascript:).*$")
+
+
 def parse_openings(html, source, today=None):
     import html as html_lib
     today = today or date.today()
     jobs = []
     rows = re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", html)
     for row_html in rows:
-        anchors = re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", row_html)
+        row_clean = SCRIPT_BLOCK.sub(" ", row_html)
+        anchors = re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", row_clean)
         if not anchors:
             continue
         href, raw_title = anchors[0]
         title = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()
+        title = SCRIPT_NOISE.sub("", title).strip(" :-|,.;")
         if not title or EXCLUDED.search(title):
             continue
-        row_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", row_html))
+        row_text = SCRIPT_NOISE.sub("", html_lib.unescape(re.sub(r"<[^>]+>", " ", row_clean)))
         dates = DATE_RE.findall(row_text)
         if len(dates) < 2:
             continue

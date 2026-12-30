@@ -5,12 +5,15 @@
     {
       "source_id": "aai",
       "name": "Airports Authority of India",
-      "url": "https://www.aai.aero/en/careers/recruitment",
-      "checked_at": "2026-12-29T16:09:37.180733+00:00",
-      "status": "blocked",
+      "region": "IN",
+      "url": "https://aai.aero.in/recruitment-notices",
+      "final_url": "https://aai.aero.in/recruitment-notices",
+      "checked_at": "2026-12-30T15:46:04.998447+00:00",
+      "status": "ok",
+      "error_kind": "ok",
       "http_status": 200,
-      "content_sha256": null,
-      "note": "Redirect left the configured official domain allowlist."
+      "content_sha256": "fa45a8467d310833d26978c8af9100ddd18b5b30c52cf653efa77b183e8fcbaa",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "aavin",
@@ -20,7 +23,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "aiims",
@@ -30,7 +36,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "342130279621e986f37f227aedb5dedb31d7accd6c0652df1b996dc7b575d8d7",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "aiims-madurai",
@@ -40,7 +49,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "47b6fcd330e38906831d68adab26875b7ed328003194c751297dc24e8ebf578e",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "airforce-careers",
@@ -50,7 +62,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "andaman-nicobar-erecruitment",
@@ -60,7 +75,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c82c382f07405e336a96cabf489eb51bb4bdbc26b45f907b020b212e42801b55",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-AN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "andaman-nicobar-vacancies",
@@ -70,7 +88,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d8b8fa44fe602af88775e19c4b55e20e46ccb0bbed561e30e9935636ed5cad15",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-AN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ap-psc",
@@ -80,7 +101,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-AP",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "appsc",
@@ -90,7 +114,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-AR",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "apsc",
@@ -100,7 +127,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-AS",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "army",
@@ -110,7 +140,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "asrb",
@@ -120,7 +153,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "assam-rifles",
@@ -130,7 +166,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "bank-of-baroda",
@@ -140,7 +179,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c7ac37e505cce601ba0a54793dcb179c779fde714736a9095621001b778671fa",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "barc",
@@ -150,7 +192,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "bel",
@@ -160,7 +205,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate chain is incomplete or untrusted.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ssl_missing_chain"
     },
     {
       "source_id": "bhel",
@@ -170,7 +218,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "bihar-police",
@@ -180,7 +231,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Remote server reset or closed the connection.",
+      "region": "IN-BR",
+      "final_url": null,
+      "error_kind": "connection_reset"
     },
     {
       "source_id": "bpsc",
@@ -190,7 +244,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Remote server reset or closed the connection.",
+      "region": "IN-BR",
+      "final_url": null,
+      "error_kind": "connection_reset"
     },
     {
       "source_id": "bsf",
@@ -200,7 +257,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "cabinet-secretariat-vacancies",
@@ -210,17 +270,23 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "7bdb88ae3651a8af3784a10e51d9c76af962c06ca05635ef7c8e68ad8a03f2c3",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "cag-recruitment",
       "name": "Comptroller and Auditor General of India Recruitment",
-      "url": "https://cag.gov.in/en/recruitment",
-      "checked_at": "2026-12-29T16:09:43.840829+00:00",
-      "status": "error",
-      "http_status": 404,
-      "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "region": "IN",
+      "url": "https://cag.gov.in/en/recruitment-notices",
+      "final_url": "https://cag.gov.in/en/recruitment-notices",
+      "checked_at": "2026-12-30T15:46:11.260057+00:00",
+      "status": "ok",
+      "error_kind": "ok",
+      "http_status": 200,
+      "content_sha256": "0a8c749dc3c2865098e3922f244728b19768fc9870fbc8802d8897c0c6690f17",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "cdfd-recruitment",
@@ -230,7 +296,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "9d0cf58fa6e54ec4701f05d4f68b0ec7dbda1c0b7f0f513f0a91fe69f73533c3",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "census-vacancies",
@@ -240,7 +309,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Remote server refused the connection.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "connection_refused"
     },
     {
       "source_id": "cg-vyapam",
@@ -250,7 +322,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-CG",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "cgpsc",
@@ -260,7 +335,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-CG",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "chandigarh-public-notices-vacancies",
@@ -270,7 +348,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate chain is incomplete or untrusted.",
+      "region": "IN-CH",
+      "final_url": null,
+      "error_kind": "ssl_missing_chain"
     },
     {
       "source_id": "chandigarh-recruitment",
@@ -280,7 +361,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate chain is incomplete or untrusted.",
+      "region": "IN-CH",
+      "final_url": null,
+      "error_kind": "ssl_missing_chain"
     },
     {
       "source_id": "cisf",
@@ -290,7 +374,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "coastguard",
@@ -300,7 +387,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Network route to the portal is unreachable from this runner.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "network_unreachable"
     },
     {
       "source_id": "crpf",
@@ -310,7 +400,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Remote server reset or closed the connection.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "connection_reset"
     },
     {
       "source_id": "csir",
@@ -320,7 +413,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "68136a41c68320f033e0da7710d15b6faf39ac1caff50de9817e707ca79c5954",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "csir-igib-permanent",
@@ -330,7 +426,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "f6e311da0ad7cec868c93e0839d40ecfa1e4b6ad73fd5baf924c32c10e227d6a",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "csir-nml-permanent",
@@ -340,7 +439,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d8b08f53b88528a6da76a4858545a0acd757e2b11200fa203e0f12b305d98a2e",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "csir-nml-project",
@@ -350,7 +452,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c616eb17bed77926fbedb2d0603de23261fd313b4a194f9be9aff5924a0c2323",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "cutn-careers",
@@ -360,7 +465,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "93fb4ebca0158fed3d5ce043a0c875acaedf498afeddcf2aa1a6abb72c8bc6a0",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dae-vacancies",
@@ -370,7 +478,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "9a51ee1bd25e99e850a6d4dd247497803ba5dda7e0c1e87d4271f71a32d3554e",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dahd-recruitment",
@@ -380,17 +491,23 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "85a20c157286cfbdf30106d38ac25e83f22ff473aedde7fd52c13e0f12c4d84a",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dghs",
       "name": "Directorate General of Health Services",
-      "url": "https://dghs.gov.in/",
-      "checked_at": "2026-12-29T16:10:11.699257+00:00",
-      "status": "error",
-      "http_status": null,
-      "content_sha256": null,
-      "note": "URLError"
+      "region": "IN",
+      "url": "https://dghs.mohfw.gov.in/",
+      "final_url": "https://dghs.mohfw.gov.in/",
+      "checked_at": "2026-12-30T15:46:17.548954+00:00",
+      "status": "ok",
+      "error_kind": "ok",
+      "http_status": 200,
+      "content_sha256": "9c62aa959bbb9bef850b50d3fd7a7c1057d68de9f502d4483db3dc5b0fdebffd",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "dgma-vacancies",
@@ -400,7 +517,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "55cc0445271555a0db5c1357bc8d04f7479f4b1d902143b385d7ed8cb91ec9f0",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dhr-vacancies",
@@ -410,7 +530,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "cec5b11f9cd5527571de544bcca66440e189ebffb2d83f5baf26c23daa08e976",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dnh-ddd-recruitments",
@@ -420,7 +543,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "cf9c10ac7a10d1e2d10beeedaa10275ded06e76086b0cfa068535ebe0612fae4",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-DN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dnh-district-vacancies",
@@ -430,7 +556,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "613668168a4b499af920afee849290e8172199b36328c38a039afeae47aaca4e",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-DN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dopt-vacancies",
@@ -440,7 +569,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "e527497a6f151d248126a86d061b25235c7d61f7cf32ddae74676cbd8bf29980",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dot-vacancies",
@@ -450,7 +582,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "4b1473b9b3e46d40172db40dc228ac88d530282adb15ad2b697e1bcbe67ae892",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "drdo",
@@ -460,7 +595,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Remote server refused the connection.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "connection_refused"
     },
     {
       "source_id": "dsssb",
@@ -470,7 +608,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "ef472e32f2a9504703e67089bb9f3a8f8d2e041bf1bcf5f139ba7d349531cc41",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-DL",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "dst-vacancies",
@@ -480,7 +621,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "3d84beb03ba46649e6506b6490b7ac2b27a7943308faf1cc0e086a1e94b1a275",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "employment-news",
@@ -490,7 +634,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c52d0b4610318d0cabbeac08161ddb58e86871f55f6d2aa53b5203f9c61c2b59",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "emrs",
@@ -500,7 +647,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "a666c9947e33859c96970c25a24ca4dc05b46dae28a0dc28d0e48d0ddde884c8",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "epfo",
@@ -510,7 +660,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "esic",
@@ -520,7 +673,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "fci",
@@ -530,7 +686,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "ea6b124510a9e763baebcb21b985ea618f5db11d74cd1a08ed07fc00fbfd5ef2",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "fssai",
@@ -540,7 +699,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "67c937084bbce23e9c1a1846b9e53344b16ddc89464f04b7105dc2d8a529496a",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "gcc-recruitment",
@@ -550,7 +712,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1bf1fca0e2659698d231bef24a656ebbfee4cbfb4abf7ab23a468dee0f6e2fa3",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "gpsc-goa",
@@ -560,7 +725,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN-GA",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "gpsc-gujarat",
@@ -570,7 +738,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Network route to the portal is unreachable from this runner.",
+      "region": "IN-GJ",
+      "final_url": null,
+      "error_kind": "network_unreachable"
     },
     {
       "source_id": "gsssb",
@@ -580,7 +751,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Network route to the portal is unreachable from this runner.",
+      "region": "IN-GJ",
+      "final_url": null,
+      "error_kind": "network_unreachable"
     },
     {
       "source_id": "hal",
@@ -590,7 +764,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "98ce3e01c0bc7047f4b1d069e8df01ca50b809ec87b7b655701aefa05ccadc59",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "hppsc",
@@ -600,7 +777,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "DNS resolution failed for the configured hostname.",
+      "region": "IN-HP",
+      "final_url": null,
+      "error_kind": "dns_failure"
     },
     {
       "source_id": "hpsc",
@@ -610,7 +790,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-HR",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "hssc",
@@ -620,7 +803,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "8626fb07d80f0960eb1039f979b0df3a4624aab7c94d5706df3bebb8a44bf906",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-HR",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ibps",
@@ -630,7 +816,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "a83c680bd7df57ccb2db8ab2eb9621c980c1094f0645486c9952be43be671663",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ibps-rbi-officers-2026",
@@ -640,7 +829,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "ibps-recruitment",
@@ -650,7 +842,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "624cbfbb196ca814f3a62f41379cbd1aeed3f9bdbfbbc7d70ac055a75b016ef3",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "icar-careers",
@@ -660,7 +855,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "10abbf65f2279f3d8e3fda1bc59c7fad420fdcf40b5ec9d9a240cbad5fa6b399",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "iit-madras-icsr",
@@ -670,7 +868,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "9ab74c47b33d1f31239d947b7ba5819a919756779b126fcad09f9a932c783900",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "iit-madras-staff",
@@ -680,7 +881,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "58d49ab41336669e391a3b1bbad67138927e6a5c608da170fb3c5c4ddf0fd5ed",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "indiapost",
@@ -690,7 +894,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "aa241e6d7b40aa886e184f394c257e3a372592d8cf50898b10525db734fbaa23",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "indiapost-vacancies",
@@ -700,7 +907,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "848b0ce25d5f9363977a93d111858ebe17dc3557db399b007086f881ec575231",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "iocl",
@@ -710,7 +920,10 @@
       "status": "error",
       "http_status": 307,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 307 redirect without completing.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_307"
     },
     {
       "source_id": "iocl-apprenticeships",
@@ -720,17 +933,23 @@
       "status": "error",
       "http_status": 307,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 307 redirect without completing.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_307"
     },
     {
       "source_id": "irdai",
       "name": "Insurance Regulatory and Development Authority of India",
-      "url": "https://irdai.gov.in/recruitments",
-      "checked_at": "2026-12-29T16:10:25.186837+00:00",
-      "status": "error",
-      "http_status": 404,
-      "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "region": "IN",
+      "url": "https://irdai.gov.in/notifications/vacancies",
+      "final_url": "https://irdai.gov.in/notifications/vacancies",
+      "checked_at": "2026-12-30T15:46:12.852396+00:00",
+      "status": "ok",
+      "error_kind": "ok",
+      "http_status": 200,
+      "content_sha256": "9aff2a14719f0bd11201ce1e544ddf30c708f58a22639cf88debd532237c5771",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "isro",
@@ -740,7 +959,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "db101fe401a13259358739b7ff0ab13c15ee0d0c809e07a5df8ae94acf9c9977",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "itbp",
@@ -750,7 +972,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "itpo-careers",
@@ -760,7 +985,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "84b558a4a815ba28d813021a3869925e5bcbb02716b7465278899132d1d17767",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "jipmer",
@@ -770,7 +998,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "34367ba9290c76eccc74337461d941c2bfa57f281eb975d9a18af3bfcf432bae",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-PY",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "jkpsc",
@@ -780,7 +1011,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Network route to the portal is unreachable from this runner.",
+      "region": "IN-JK",
+      "final_url": null,
+      "error_kind": "network_unreachable"
     },
     {
       "source_id": "jkssb",
@@ -790,7 +1024,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate chain is incomplete or untrusted.",
+      "region": "IN-JK",
+      "final_url": null,
+      "error_kind": "ssl_missing_chain"
     },
     {
       "source_id": "jpsc",
@@ -800,7 +1037,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "2c6d48b9e9978f3cabf03b1802000ef234b4488f57dda35209f79b870a05bc5c",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-JH",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "jssc",
@@ -810,7 +1050,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-JH",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "kerala-psc",
@@ -820,7 +1063,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN-KL",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "kpsc",
@@ -830,7 +1076,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate has expired.",
+      "region": "IN-KA",
+      "final_url": null,
+      "error_kind": "ssl_cert_expired"
     },
     {
       "source_id": "ksp-recruitment",
@@ -840,17 +1089,23 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "2e3f223fbfe2da5679dce71badf937c941778b08251f2197fdf9a340ffcdc94b",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-KA",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "kvs",
       "name": "Kendriya Vidyalaya Sangathan",
-      "url": "https://kvsangathan.nic.in/",
-      "checked_at": "2026-12-29T16:10:36.147117+00:00",
-      "status": "blocked",
+      "region": "IN",
+      "url": "https://kvs.gov.in/",
+      "final_url": "https://kvs.gov.in/",
+      "checked_at": "2026-12-30T15:46:06.120027+00:00",
+      "status": "ok",
+      "error_kind": "ok",
       "http_status": 200,
-      "content_sha256": null,
-      "note": "Redirect left the configured official domain allowlist."
+      "content_sha256": "d8069e80b1f8b4d00c00d0369f4b101497aed59814a93b63175d874ff70ace80",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "ladakh-administration",
@@ -860,7 +1115,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "DNS resolution failed for the configured hostname.",
+      "region": "IN-LA",
+      "final_url": null,
+      "error_kind": "dns_failure"
     },
     {
       "source_id": "lakshadweep-recruitment",
@@ -870,7 +1128,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d06077f7c2f2f5e843c9708a2bcd0388fa11921438a53b7d52b9ce2d9c85eaf6",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-LD",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "lic",
@@ -880,7 +1141,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c50b9d34760989312012c5fd720e13a50e2b8bcb776c892c6e765b0831787e01",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "madras-hc",
@@ -890,7 +1154,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate chain is incomplete or untrusted.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ssl_missing_chain"
     },
     {
       "source_id": "manit",
@@ -900,7 +1167,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "9b9f1f24acf5e53769ea6c5356003001295415a6cea8224386463d5d9375c723",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "mayiladuthurai-district-recruitment",
@@ -910,7 +1180,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "3d3ae2ffb0aa91289ccb80bd4afc15621f1bf0b7eb3cec3b40a3f053623d04d2",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "meity-vacancies",
@@ -920,7 +1193,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "046ab406c9a619e792f3cdf843b0ec356c82f90f976652600cbd6807d19bf6c0",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "mha-vacancies",
@@ -930,7 +1206,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "06d4c6bfd283418f18ccb420153548886e74ba9482e6e391a9aebac67bcf090b",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "moes-recruitment",
@@ -940,7 +1219,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "485df7f30eb8536c81d6dd32387153b09b1d39ad03b1667282d6b34c18905399",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "mohfw-vacancies",
@@ -950,7 +1232,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "5748f2b503ae772866c14996673310a009e49deadaebbe3aeb65ee8e9b45dfa2",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "mpesb",
@@ -960,7 +1245,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-MP",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "mppsc",
@@ -970,7 +1258,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-MP",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "mpsc-maharashtra",
@@ -980,7 +1271,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "8e3ace2edb83d802632b99e87c7a66596efa94af7f90f7140dfea7aa55f677c5",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-MH",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "mpsc-manipur",
@@ -990,7 +1284,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "435382a089ef61ccdbb3e29ee09528d2d71106cf1e00a8bd38d41582e20b92a0",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-MN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "mpsc-meghalaya",
@@ -1000,7 +1297,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-ML",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "mpsc-mizoram",
@@ -1010,7 +1310,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN-MZ",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "mrb",
@@ -1020,7 +1323,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "nabard",
@@ -1030,7 +1336,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "naco-jobs",
@@ -1040,7 +1349,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "navy",
@@ -1050,7 +1362,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "ncs",
@@ -1060,7 +1375,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1d4478159515538c6c4fa6f5c543b84350207988ba325af6bf89e1c791eb3b01",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ncs-gov-jobs-directory",
@@ -1070,7 +1388,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1d4478159515538c6c4fa6f5c543b84350207988ba325af6bf89e1c791eb3b01",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "nhm-india",
@@ -1080,7 +1401,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "12ab59e3662b382ea29f2eccf7e9902586a4aeaedf9d29cc4c03eb97da11e225",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "nia",
@@ -1090,7 +1414,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate hostname mismatch.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ssl_hostname_mismatch"
     },
     {
       "source_id": "niacl",
@@ -1100,7 +1427,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "e5dd49f82cd500ce3b47b5b4aedbcf1f7629b1f6cfd8c725c59534bec7898a9d",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "nielit",
@@ -1110,7 +1440,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "2eacb79f45e168921508e57c2759902ca2f103dc6c9c18be6a4fa4a1f04b1387",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "nilgiris-district-recruitment",
@@ -1120,17 +1453,23 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "5ab2f6b3729391297eb21d2ef19e59d7bdbe3ad2bc390b2042c5c14474b7f5d9",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "niti-careers",
       "name": "NITI Aayog Recruitment",
-      "url": "https://niti.gov.in/career/recruitment",
-      "checked_at": "2026-12-29T16:10:57.416699+00:00",
-      "status": "error",
-      "http_status": 404,
-      "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "region": "IN",
+      "url": "https://www.niti.gov.in/work-niti/vacancy-circular",
+      "final_url": "https://www.niti.gov.in/work-niti/vacancy-circular",
+      "checked_at": "2026-12-30T15:46:14.880857+00:00",
+      "status": "ok",
+      "error_kind": "ok",
+      "http_status": 200,
+      "content_sha256": "e1b71bd772b18fd8031411ff4e6739247e6906ebe1141c5af2fc3695fb7a4266",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "nlc-india",
@@ -1140,7 +1479,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "npcil",
@@ -1150,7 +1492,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "npsc",
@@ -1160,7 +1505,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "593192b7ff4143cd8435065407d4b5d292f09ca2b00dd479fc7f2ff75a9d6032",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-NL",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "nta",
@@ -1170,7 +1518,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "6f2d7d231adfdf67cac9d93cd8f5ce27d03379f7b520bd93ebb65dec977849af",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ntpc",
@@ -1180,7 +1531,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "nvs",
@@ -1190,7 +1544,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Network route to the portal is unreachable from this runner.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "network_unreachable"
     },
     {
       "source_id": "odisha-police",
@@ -1200,7 +1557,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-OD",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "ongc",
@@ -1210,7 +1570,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "44fd97f6460d6f4b49477996dcf8bb1aca956a23888bcda679b72b763a0bfe2b",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "opsc",
@@ -1220,7 +1583,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "ff9e74efeb9af8e142558d3a97854fea0db653bd17037ac646b97cd4ca7e7d43",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-OD",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "pfrda",
@@ -1230,7 +1596,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "7173e37019729d1e7d1b9f993fffb5372259cbfdb207f9d628d33a32f733953c",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "powergrid",
@@ -1240,7 +1609,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "f12eb9982a2bfd15477b6bb2fe2b07b07854379843a137dac54927a4ef175f1d",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ppsc",
@@ -1250,7 +1622,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-PB",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "puducherry-recruitment",
@@ -1260,7 +1635,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "a7a73b1272d2e05569003f25193caa39c6499f57ca55ef2d146cfb8001fbaa34",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-PY",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "ranipet-district-recruitment",
@@ -1270,7 +1648,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1bd578cd465e32b7274c3f72025790e51fc4f16efb94f4fd39422295a0e5bca1",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "rbi-opportunities",
@@ -1280,7 +1661,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "da008a3b3d514deaed4eb76b2394e465fb1f86384cfb4fed3fba3d4a2eaf9989",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "rpsc",
@@ -1290,7 +1674,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Network route to the portal is unreachable from this runner.",
+      "region": "IN-RJ",
+      "final_url": null,
+      "error_kind": "network_unreachable"
     },
     {
       "source_id": "rrb-central",
@@ -1300,7 +1687,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "rrb-chennai",
@@ -1310,7 +1700,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "rsmssb",
@@ -1320,7 +1713,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-RJ",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "salem-district-recruitment",
@@ -1330,7 +1726,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "e3075d991f967cc1f92e91068b8b9cba3d35351e4612a4fe6137d2db9e73b2a7",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "sbi-careers",
@@ -1340,7 +1739,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "988ce70c3372d9dd05f6ffe7508090cae2606ec1cb23042b0c45be24c3b89a0d",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "sci",
@@ -1350,7 +1752,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d5173aa3f6e22b575da93245b7286f8bb409a6001f13ec0d3af9452285883e22",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "sebi",
@@ -1360,7 +1765,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "ce7cd7883bf98130638acf8ee984bb3477b3d506dc732a498e2086b0beeeb1e2",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "sidbi",
@@ -1370,7 +1778,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "3235c2d19490ed4ba1f0a7dfd26c8500bd8561130bbd191d80c090879dc210ea",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "slprb-assam",
@@ -1380,7 +1791,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "TLS certificate chain is incomplete or untrusted.",
+      "region": "IN-AS",
+      "final_url": null,
+      "error_kind": "ssl_missing_chain"
     },
     {
       "source_id": "spsc",
@@ -1390,17 +1804,23 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-SK",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "ssb-recruitment",
       "name": "Sashastra Seema Bal Recruitment",
-      "url": "https://ssb.gov.in/",
-      "checked_at": "2026-12-29T16:11:26.311430+00:00",
-      "status": "blocked",
+      "region": "IN",
+      "url": "https://ssb.mha.gov.in/",
+      "final_url": "https://ssb.mha.gov.in/",
+      "checked_at": "2026-12-30T15:46:09.015846+00:00",
+      "status": "ok",
+      "error_kind": "ok",
       "http_status": 200,
-      "content_sha256": null,
-      "note": "Redirect left the configured official domain allowlist."
+      "content_sha256": "3bce3ce4a2f63627acaeb2f265e866d11eb7dd727780724bc8a9f612a91c5ae4",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "ssc",
@@ -1410,7 +1830,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "ssc-notice-board",
@@ -1420,7 +1843,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "sssb-punjab",
@@ -1430,7 +1856,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-PB",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "survey-of-india-vacancies",
@@ -1440,7 +1869,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "167385911a38577d4fa1ecdb63cb7398166efac58dff63a7ae16973832f0e5b5",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tangedco",
@@ -1450,7 +1882,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "458ea412e377d90f99666e29e1a8146d42769e30c3c2cae669413f808e832b4e",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tgprb",
@@ -1460,7 +1895,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "81b7158f7683e2a9ae6c269e8782d83e8a22dc607f909b038bb34f021ded2fe4",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-TG",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tgpsc",
@@ -1470,7 +1908,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN-TG",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "tn-ariyalur-district-recruitment",
@@ -1480,7 +1921,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "b6e65b0ef9d7972b7450474e75b1c6e56f0cb94e41fcba00e0845a374ba53aa1",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-career-services-live",
@@ -1490,7 +1934,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1630a64ca88c27b2584533a928f6fc3769ede93051e0710fd0cd64c6a5615562",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-careers",
@@ -1500,7 +1947,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "2bfb788b729bfb8d9b951f20f26b59ab6fa8d444ce48aaa6e8b7d7ab35df8478",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-chengalpattu-district-recruitment",
@@ -1510,7 +1960,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "3172ff6b5fc2e2410b7046a81536bae30df333f78614ce41e445b06dce0e2ab5",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-chennai-district-recruitment",
@@ -1520,7 +1973,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "229611087ded4ef8e68e91dd97a54b80c3cbf1eb256fba0b61d2caf6e2d7ae61",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-coimbatore-district-recruitment",
@@ -1530,7 +1986,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c28f1ee2922db2ec8d8c4c25deeaa631b4fcc0f1ca8776081613c51441256e50",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-coop",
@@ -1540,7 +1999,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "f151a6a2ecdad9bfa7e120d961bb1e6306f38de0ce4fea772c7497eacd4b6ed6",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-cuddalore-district-recruitment",
@@ -1550,7 +2012,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "025144fae07e9f1f492569e37168cde5a5f5678f87fc7aa2ea984fce66dabcaf",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-dharmapuri-district-recruitment",
@@ -1560,7 +2025,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d2493af8d40911d459b7891ce884a87c22da934022e8ad62a5e48bdc0d994caf",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-dindigul-district-recruitment",
@@ -1570,17 +2038,23 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "0d3ac0738880e5b8107a561e78aab1f8c4746d7c8eb4040728973f3d14f70f8c",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-district-jobs",
       "name": "Tiruvannamalai District Recruitment Notices",
-      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
-      "checked_at": "2026-12-29T16:11:47.774647+00:00",
-      "status": "error",
-      "http_status": 404,
-      "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "region": "TN",
+      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
+      "final_url": "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
+      "checked_at": "2026-12-30T15:46:15.660524+00:00",
+      "status": "ok",
+      "error_kind": "ok",
+      "http_status": 200,
+      "content_sha256": "33644b91920350b348a6c9eaded3e519f69cf01ae6b587f894044ac830a5851c",
+      "note": "Reachability only; vacancy details require manual official-notification review."
     },
     {
       "source_id": "tn-employment-training",
@@ -1590,7 +2064,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tn-erode-district-recruitment",
@@ -1600,7 +2077,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "5a466f84e497f859a4258b1d1049611b6ca65945b6d8f2168e0ee03fcddac9db",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-forest",
@@ -1610,7 +2090,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tn-government-portal",
@@ -1620,7 +2103,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tn-health",
@@ -1630,7 +2116,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tn-hrce",
@@ -1640,7 +2129,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tn-kallakurichi-district-recruitment",
@@ -1650,7 +2142,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "327ef5636dacc57c297f81ea5575576da66293d35a1124acf28509d5299915a4",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-kancheepuram-district-recruitment",
@@ -1660,7 +2155,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "e57eb2aa8c12ae6f2f94e7b05ede92d4356953052472c0608776e3593db040b6",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-kanniyakumari-district-recruitment",
@@ -1670,7 +2168,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "ede4dcb2f14b878f271557154fded0f0bef24972d465dbc3e65432e5eb401918",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-karur-district-recruitment",
@@ -1680,7 +2181,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d3d5cdd22556deb553e29a75dba22b8b84433f10199030aa47304f6f1440525a",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-krishnagiri-district-recruitment",
@@ -1690,7 +2194,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "ac12b9ee9b8e6660d2102c9cc06d6e4546aa1d2949b1bf1a2248af56aa713d36",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-madurai-district-recruitment",
@@ -1700,7 +2207,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "d726117a30a7d1a6fbe0aae4124c3e89e29e712f7463ad9b45daeb6a11e4ca74",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-nagapattinam-district-recruitment",
@@ -1710,7 +2220,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "8b72c5057fcd1cea0c678840a08a3a228e605c7c14b53da67f8b5bec0714f595",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-namakkal-district-recruitment",
@@ -1720,7 +2233,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1e400a395e181fb0f444bcc0eaae4e70ae518dd1142bbdc1ebb981628cadb071",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-nhm",
@@ -1730,7 +2246,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "a507d5ec854ec1723fbaa674b31e2fb8aef099d0d29bfae4b202295c459b3a83",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-nhm-careers",
@@ -1740,7 +2259,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "11333084bea3ed54c73ce5511344ad4bfb914e1c8473c1366e98407c811b1976",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-perambalur-district-recruitment",
@@ -1750,7 +2272,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "267b809d0cf27ded0f8819831af05742bab057b6f6add33edb3521a63ca5a654",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-pudukkottai-district-recruitment",
@@ -1760,7 +2285,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "c53ae1e74a987f93e9b8e81cdf15cd0234dc9f74573c5b5c5a00925f94926681",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-ramanathapuram-district-recruitment",
@@ -1770,7 +2298,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "913b0437ccca0dd4583c6a82c3e9a68d93133f332851fe94f606f40391f3091d",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-sivaganga-district-recruitment",
@@ -1780,7 +2311,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1b91eeba769d336517bb5fa9a078d31c531423c09ce1284be1e2dec6da649f39",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tenkasi-district-recruitment",
@@ -1790,7 +2324,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "77fab1fe0341088059effa00f2816102d21c3f129f1872990266dd47eb1e463a",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-thanjavur-district-recruitment",
@@ -1800,7 +2337,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "e1bbd7e09dba52b634cc34f95889e79d61252fb5d0e009df7bf955aaa1941488",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-theni-district-recruitment",
@@ -1810,7 +2350,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "dfc4f9a40d67b2c4b7ba27a47ac8f3f34e52b607cca00883233f06cef319c71d",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-thoothukudi-district-recruitment",
@@ -1820,7 +2363,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "707d49217bf791da9102d351d29aee3b372c4a77616fb980c8170353a575173d",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tiruchirappalli-district-recruitment",
@@ -1830,7 +2376,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "8627396c4718b270a995a38633872e8613e39ce3b0896bf84e29cceb01c931d2",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tirunelveli-district-recruitment",
@@ -1840,7 +2389,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "8bb016b399be68e8e6580e3566be45b568ba1fa0d33216c71f481034dce41aeb",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tirupathur-district-recruitment",
@@ -1850,7 +2402,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "9e413321ae4166021664074cb3d75ca8795c16fa798ca4e5073d9e6047a05b98",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tiruppur-district-recruitment",
@@ -1860,7 +2415,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "0e25e5c880fa3964743e834ac5c313d406b26ebbf4ebb3f493bdc0643c472388",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tiruvallur-district-recruitment",
@@ -1870,7 +2428,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "3af947782f45f4af639c965c3682685d9f1caf9bfab97b98a8b835dc464f081b",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-tiruvarur-district-recruitment",
@@ -1880,7 +2441,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "1e108ee18decd90d213151503b2445b019709c26fbd898740d2be6700d7834fa",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-vellore-district-recruitment",
@@ -1890,7 +2454,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "372730b10cf9373ec077abe01ce7753c482651e8270185275bebd84e483e4266",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-viluppuram-district-recruitment",
@@ -1900,7 +2467,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "b93bc1160d042ef44c343c7fa6fd83ae22b6cbe75cfcd7613bd685287a2f96af",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tn-virudhunagar-district-recruitment",
@@ -1910,7 +2480,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "8150c6db05f9d03965ee5de7492168a810dcd1532e3f777b69c2b0b84291200f",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "tnpsc",
@@ -1920,7 +2493,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tnpsc-press-releases",
@@ -1930,7 +2506,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tnrd",
@@ -1940,7 +2519,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "tnusrb",
@@ -1950,7 +2532,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "tpsc",
@@ -1960,7 +2545,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-TR",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "trb",
@@ -1970,7 +2558,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "ugc",
@@ -1980,7 +2571,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "5600363bb34be485618d8c9976231924b5c6b923754273c66589b03754b6ef00",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "uiic",
@@ -1990,7 +2584,10 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "http_403"
     },
     {
       "source_id": "ukpsc",
@@ -2000,7 +2597,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-UK",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "up-police",
@@ -2010,7 +2610,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "08e29d0053aeed34a5048e7e4f808f97d0ac24059e9191bb895f321f918c6d45",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-UP",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "uppsc",
@@ -2020,7 +2623,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "32271fe6054ea4e68e9fc4ef8f9b038dce887c7c1dc5886a1c3a89661d7fe391",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN-UP",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "upsc",
@@ -2030,7 +2636,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "bd1d12e2eb1f923f62b3c83707ccd08b46514df71a36e4c6c28085267ac11338",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "upsc-active-examinations",
@@ -2040,7 +2649,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "3966300bc00103aea509ce9a8ba4da5cf5787c48f137704ffc483183fa04ee71",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "upsc-advertisements",
@@ -2050,7 +2662,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "082080a1480b5b009cd06717a3514a92050160e43abcf0ad82335f06a09b7053",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "upsc-exam-notifications",
@@ -2060,7 +2675,10 @@
       "status": "ok",
       "http_status": 200,
       "content_sha256": "15eddee14f88b553f78caf65ad5a912ab91a0f2699ec061e9ff86ec2d80caaba",
-      "note": "Reachability only; vacancy details require manual official-notification review."
+      "note": "Reachability only; vacancy details require manual official-notification review.",
+      "region": "IN",
+      "final_url": null,
+      "error_kind": "ok"
     },
     {
       "source_id": "wb-police",
@@ -2070,7 +2688,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-WB",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "wbpsc",
@@ -2080,7 +2701,10 @@
       "status": "error",
       "http_status": null,
       "content_sha256": null,
-      "note": "URLError"
+      "note": "Connection timed out (portal may be slow or filtering cloud IP ranges).",
+      "region": "IN-WB",
+      "final_url": null,
+      "error_kind": "timeout"
     },
     {
       "source_id": "recruitment-discovery",
@@ -2090,7 +2714,29 @@
       "status": "error",
       "http_status": 403,
       "content_sha256": null,
-      "note": "Official portal returned an HTTP error."
+      "note": "Official portal returned HTTP 403 (access denied to automated client).",
+      "region": "TN",
+      "final_url": null,
+      "error_kind": "http_403"
     }
-  ]
+  ],
+  "summary": {
+    "total": 209,
+    "ok": 127,
+    "blocked": 0,
+    "error": 82,
+    "by_error_kind": {
+      "ok": 127,
+      "timeout": 48,
+      "http_403": 11,
+      "network_unreachable": 6,
+      "ssl_missing_chain": 6,
+      "connection_reset": 3,
+      "connection_refused": 2,
+      "dns_failure": 2,
+      "http_307": 2,
+      "ssl_cert_expired": 1,
+      "ssl_hostname_mismatch": 1
+    }
+  }
 }

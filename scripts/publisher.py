@@ -44,7 +44,7 @@ def deduplicate_jobs(jobs):
             if job.get(field):
                 job[field]=clean_public_text(job[field])
         raw_id=str(job.get("id") or "")
-        cleaned_id=re.sub(r"(?i)-(?:function-(?:mypopup|popup)|window-open|document-write).*","",raw_id).rstrip("-")
+        cleaned_id=re.sub(r"(?i)-(?:function(?:-my\w*|-po\w*)?|window-open|document-write).*$","",raw_id).rstrip("-")
         if cleaned_id and cleaned_id!=raw_id:
             job["id"]=cleaned_id
         notice=str(job.get("official_notification_url") or "").split("#",1)[0].rstrip("/")

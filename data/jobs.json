@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T21:39:37.106988+05:30",
-  "last_source_check_at": "2026-12-29T21:39:37.106988+05:30",
+  "generated_at": "2026-12-30T21:16:29.875086+05:30",
+  "last_source_check_at": "2026-12-30T21:16:29.875086+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -466,7 +466,7 @@
       "data_note": "Vacancy count is intentionally not stated because district-wise notices/rosters may be updated and aggregate totals differ across secondary reports. Check the official TNRD roster and district notification before applying. Applications are online only."
     },
     {
-      "id": "official-ibps-recruitment-engagement-to-the-posts-of-internal-ombudsman-and-chief-digital-",
+      "id": "official-ibps-recruitment-engagement-to-the-posts-of-internal-ombudsman-and-chief-digital",
       "organization": "IBPS – Other Ongoing Recruitments",
       "post_title": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis",
       "region": "IN",
@@ -483,14 +483,14 @@
       "qualification_level": "see official notification",
       "location": "All India",
       "selection_process": "As specified in the official notification",
-      "status": "published",
+      "status": "needs_review",
       "last_checked_at": "2026-12-28T10:18:01.960011+00:00",
       "publication_mode": "automatic",
-      "summary_en": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis function mypopup(url,width,height) { width=window.screen.width;. Check the official notification and application portal for complete details.",
+      "summary_en": "Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
     },
     {
-      "id": "official-ibps-recruitment-recruitment-of-operator-chemical-trainee-function-mypopup-url-wi",
+      "id": "official-ibps-recruitment-recruitment-of-operator-chemical-trainee",
       "organization": "IBPS – Other Ongoing Recruitments",
       "post_title": "Recruitment of Operator (Chemical) Trainee",
       "region": "IN",
@@ -507,14 +507,14 @@
       "qualification_level": "see official notification",
       "location": "All India",
       "selection_process": "As specified in the official notification",
-      "status": "published",
+      "status": "needs_review",
       "last_checked_at": "2026-12-28T10:18:01.960011+00:00",
       "publication_mode": "automatic",
-      "summary_en": "Recruitment of Operator (Chemical) Trainee function mypopup(url,width,height) { width=window.screen.width; height=window.screen.height; mywindow = window.open. Check the official notification and application portal for complete details.",
+      "summary_en": "Recruitment of Operator (Chemical) Trainee",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
     },
     {
-      "id": "official-ibps-recruitment-recruitment-for-the-post-of-officer-finance-e1-grade-function-my",
+      "id": "official-ibps-recruitment-recruitment-for-the-post-of-officer-finance-e1-grade",
       "organization": "IBPS – Other Ongoing Recruitments",
       "post_title": "Recruitment for the post of Officer (Finance) E1 Grade",
       "region": "IN",
@@ -531,10 +531,10 @@
       "qualification_level": "see official notification",
       "location": "All India",
       "selection_process": "As specified in the official notification",
-      "status": "published",
+      "status": "needs_review",
       "last_checked_at": "2026-12-28T10:18:01.960011+00:00",
       "publication_mode": "automatic",
-      "summary_en": "Recruitment for the post of Officer (Finance) E1 Grade function mypopup(url,width,height) { width=window.screen.width; height=window.screen.height; mywindow = window.open. Check the official notification and application portal for complete details.",
+      "summary_en": "Recruitment for the post of Officer (Finance) E1 Grade",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
     }
   ]
