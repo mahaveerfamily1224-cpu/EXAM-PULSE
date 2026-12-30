@@ -53,6 +53,12 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(len(tnpsc), 1)
         self.assertEqual(tnpsc[0]["status"], "published")
 
+    def test_home_view_all_label_and_category_filter_are_localized(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("viewAll:'View all'", app)
+        self.assertIn("viewAll:'அனைத்தையும் பார்'", app)
+        self.assertIn("state.lang==='ta'?c.name_ta:c.name_en", app)
+
     def test_mobile_bottom_navigation_has_five_primary_destinations(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
         self.assertIn("['home','⌂','home'],['explore','⌕','explore'],['results','▣','updates'],['saved','☆','saved'],['more','⋯','more']", app)
