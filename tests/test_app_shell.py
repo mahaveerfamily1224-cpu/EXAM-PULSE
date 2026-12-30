@@ -146,5 +146,28 @@ class AppShellQualityTests(unittest.TestCase):
         ]
         self.assertTrue(tn_jobs, "At least one Tamil Nadu recruitment record should exist in the master data")
 
+    def test_source_health_and_update_categories_are_available(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("function sourceHealth()", app)
+        self.assertIn("error_kind", app)
+        self.assertIn("data-update-filter", app)
+        self.assertIn("admit_card", app)
+        self.assertIn("answer_key", app)
+        self.assertIn("sourceHealth,eligibility", app)
+
+    def test_admin_review_dashboard_is_bundled_and_read_only(self):
+        page = APP / "admin-review.html"
+        self.assertTrue(page.is_file())
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("data/pending-ai-drafts/issue-", html)
+        self.assertIn("comment exactly", html)
+        self.assertIn("github.com/mahaveerfamily1224-cpu/EXAM-PULSE/issues", html)
+        self.assertNotIn("Authorization:", html)
+
+    def test_service_worker_caches_admin_review_and_new_shell_version(self):
+        sw = (APP / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("exam-pulse-shell-v4", sw)
+        self.assertIn("./admin-review.html", sw)
+
 if __name__ == "__main__":
     unittest.main()
