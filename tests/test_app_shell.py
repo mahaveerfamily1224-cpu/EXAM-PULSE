@@ -63,7 +63,7 @@ class AppShellQualityTests(unittest.TestCase):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
         self.assertIn("['home','⌂','home'],['explore','⌕','explore'],['results','▣','updates'],['saved','☆','saved'],['more','⋯','more']", app)
         self.assertIn("function more()", app)
-        self.assertIn("more,eligibility,calendar", app)
+        self.assertIn("more,sourceHealth,eligibility,calendar", app)
 
     def test_results_loader_has_bundled_offline_fallback(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
