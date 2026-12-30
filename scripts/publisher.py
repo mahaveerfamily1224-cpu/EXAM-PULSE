@@ -129,7 +129,7 @@ def main():
     dest=ROOT/args.out; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(rendered,encoding="utf-8")
     app_dest=ROOT/"app/data/published-jobs.json"; app_dest.parent.mkdir(parents=True,exist_ok=True); app_dest.write_text(rendered,encoding="utf-8")
     closed_payload={"schema_version":"1.0.0","generated_at":generated,"jobs":closed}
-    closed_rendered=json.dumps(closed_payload,indent=2,ensure_ascii=False)+"\\n"
+    closed_rendered=json.dumps(closed_payload,indent=2,ensure_ascii=False)+"\n"
     closed_dest=ROOT/"data/closed-jobs.json"; closed_dest.write_text(closed_rendered,encoding="utf-8")
     closed_app_dest=ROOT/"app/data/closed-jobs.json"; closed_app_dest.write_text(closed_rendered,encoding="utf-8")
     print(f"Auto-published {len(published)} active/upcoming records; archived {len(closed)} closed records; expired {len(expired_ids)}; skipped {len(skipped_ids)} with invalid title/apply link/deadline/start date; removed {len(payload.get('jobs',[]))-len(deduped)} duplicates.")
