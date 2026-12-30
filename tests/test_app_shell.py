@@ -53,6 +53,23 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(len(tnpsc), 1)
         self.assertEqual(tnpsc[0]["status"], "published")
 
+    def test_closed_vacancies_use_the_separate_archive_feed(self):
+        feed_path = APP / "data/closed-jobs.json"
+        self.assertTrue(feed_path.is_file(), "Closed vacancy archive must be bundled")
+        feed = json.loads(feed_path.read_text(encoding="utf-8"))
+        self.assertTrue(all(job.get("status") in {"expired", "closed"} for job in feed["jobs"]))
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        self.assertIn("state.closedJobs.filter(isClosed)", app)
+        self.assertIn("state.closedJobs=feed.jobs.filter", app)
+        self.assertIn("function allJobs()", app)
+
+    def test_job_details_include_missing_notification_fields(self):
+        app = (APP / "src/app.js").read_text(encoding="utf-8")
+        for field in ("Notification number", "Application starts", "Location", "Data note"):
+            with self.subTest(field=field):
+                self.assertIn(field, app)
+        self.assertNotIn('<span class="chip amber">'+'</span>', app)
+
     def test_loader_validates_feed_and_has_fallback_and_timeout(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
         self.assertIn("async function fetchJsonWithTimeout", app)
