@@ -7,7 +7,7 @@ on:
   # Manual builds remain available. This one-time launch candidate build is triggered by this workflow update; later builds are manual.
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, stage6/phase1-stability]
     paths:
       - ".github/workflows/build-android.yml"
       - "app/**"
