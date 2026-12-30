@@ -88,6 +88,19 @@ The workflow `.github/workflows/official-source-monitor.yml` checks enabled offi
 - Native status-bar safe-area spacing and app icon generation are included in the build script.
 - Physical-device verification is still required for hardware back, notification permission, offline behaviour and responsive layouts.
 
+## Signed Android App Bundle workflow
+
+A manual workflow is provided at `.github/workflows/build-android-release.yml`. Before running it, create a private Android upload/release keystore and configure these GitHub Actions repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` — base64-encoded keystore file.
+- `ANDROID_KEYSTORE_PASSWORD` — keystore password.
+- `ANDROID_KEY_ALIAS` — key alias.
+- `ANDROID_KEY_PASSWORD` — key password.
+
+Keep the original keystore and passwords in a secure offline backup. Never commit the keystore or put passwords in workflow files. The workflow writes the decoded key only to its temporary runner, builds version 0.8.4 (versionCode 4), and uploads the signed AAB as a short-retention artifact. Do not run the release workflow until the signing secrets are configured and the debug build has passed physical-device testing.
+
+The signed AAB is only a build artifact; it does not submit the app to Google Play. Play Console listing, privacy policy hosting, Data Safety declarations, target audience/content declarations, and any AdMob account/ad-unit configuration still require owner review and setup. Ads remain disabled unless a valid AdMob configuration is supplied.
+
 ## Release readiness
 
 Before a public release:
