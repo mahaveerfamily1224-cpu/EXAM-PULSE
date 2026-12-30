@@ -640,6 +640,20 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         blockers.append("Application URL is a document link or is outside the verified official domain.")
     return evidence, blockers
 
+def preflight_source(url, source_id=""):
+    """Fetch and parse the submitted official URL before installing the optional local LLM."""
+    registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
+    pending_path = ROOT / "sources/pending-sources.json"
+    pending_registry = load_pending_registry(pending_path)
+    source, source_verified = identify_source(url, registry.get("sources", []), source_id,
+                                               pending_registry.get("sources", []))
+    documents, material = build_source_material(url, source)
+    if not material.strip():
+        raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
+    return {"source_id": source["id"], "source_verified": source_verified,
+            "document_count": len(documents), "text_characters": len(material)}
+
+
 def make_draft(url, source_id="", local_pdf_path=""):
     source_id = (source_id or "").strip().lower()
     registry = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
@@ -706,7 +720,15 @@ def main():
     parser.add_argument("--source-id", default="")
     parser.add_argument("--local-pdf", default="", help="Repository-relative path to an uploaded official PDF")
     parser.add_argument("--out", default="ai-draft.json")
+    parser.add_argument("--preflight-only", action="store_true",
+                        help="Fetch and parse the official URL without installing or calling Ollama")
     args = parser.parse_args()
+    if args.preflight_only:
+        report = preflight_source(args.url.strip(), args.source_id.strip())
+        print("Official URL preflight succeeded: "
+              f"source={report['source_id']}, verified={report['source_verified']}, "
+              f"documents={report['document_count']}, extracted_text={report['text_characters']} characters.")
+        return
     draft = make_draft(args.url.strip(), args.source_id.strip(), args.local_pdf.strip())
     dest = Path(args.out)
     dest.parent.mkdir(parents=True, exist_ok=True)

@@ -33,6 +33,12 @@ jobs:
         id: intake
         run: python scripts/parse_issue_intake.py --event "$GITHUB_EVENT_PATH" --github-output "$GITHUB_OUTPUT"
 
+      - name: Fetch and inspect the submitted URL before downloading the LLM
+        env:
+          OFFICIAL_URL: ${{ steps.intake.outputs.official_url }}
+          SOURCE_ID: ${{ steps.intake.outputs.source_id }}
+        run: python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --preflight-only
+
       - name: Install local Ollama runtime
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
