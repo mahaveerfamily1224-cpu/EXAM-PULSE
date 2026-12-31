@@ -53,6 +53,10 @@ Use a stable unique `id` for each job. Reusing an existing ID updates that recor
 
 The app consumes the generated `app/data/published-jobs.json` feed. Do not edit the generated feed files directly; edit `job.json` instead.
 
+## Exam updates (hall tickets, exam dates and notices)
+
+Add exam announcements to the `updates` array in the root `job.json`. These records are imported separately from vacancies and published to `data/exam-updates.json` and `app/data/exam-updates.json`. Exam updates do not require vacancy application dates or vacancy counts. The Android app displays published records under **Exam Updates**, with separate official information and download links. Use HTTPS official-government notification URLs and HTTPS destination links; never put candidate credentials or personal data in this JSON.
+
 ## Recruitment data status
 
 The published feed contains only records that pass the manual official-notification verification gate. The feed is refreshed centrally; reachability or a discovered link alone never proves a vacancy. Eligibility matching is preliminary; the recruiting authority makes the final decision.
