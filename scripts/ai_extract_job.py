@@ -590,7 +590,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             # The local PDF text can be split across columns in ways that defeat the
             # deterministic page regex. Reuse a model-proposed selection excerpt only
             # when it has already passed exact-quote validation against this PDF.
-            selection_evidence = next((item for item in evidence
+            selection_evidence = next((item for item in (extracted.get("field_evidence") or [])
                 if "selection" in str(item.get("field", "")).casefold()
                 and "Computer Based Examination" in str(item.get("value", ""))
                 and "75%" in str(item.get("value", ""))
