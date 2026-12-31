@@ -1,6 +1,10 @@
 # Phase 3 data scripts
 
-All scripts use Python's standard library only.
+Most scripts use Python's standard library. Install extraction dependencies first:
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 Run from the repository root:
 
