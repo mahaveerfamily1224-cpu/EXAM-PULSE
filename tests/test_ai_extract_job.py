@@ -105,6 +105,24 @@ class AiExtractJobTests(unittest.TestCase):
             path.write_text(json.dumps({"schema_version": "1.0.0", "sources": []}), encoding="utf-8")
             self.assertEqual(module.load_pending_registry(path)["sources"], [])
 
+    def test_local_pdf_preserves_first_and_final_pages_when_long(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:
+            root = Path(directory)
+            (root / "notice.pdf").write_bytes(b"%PDF-test-content")
+            relative = (root / "notice.pdf").relative_to(module.ROOT)
+            long_text = ("[PDF page 1]\n" + ("opening content " * 1700)
+                         + "\n[PDF page 6]\n" + ("middle content " * 500)
+                         + "\n[PDF page 7]\nClosing of On-line submission of application "
+                         "28th December, 2026")
+            with patch.object(module, "pdf_text", return_value=long_text):
+                documents, material = module.extract_local_pdf(
+                    str(relative), "https://careers.bhel.in/notice.pdf")
+            self.assertIn("[PDF page 1]", material)
+            self.assertIn("[PDF page 7]", material)
+            self.assertIn("28th December, 2026", material)
+            self.assertLessEqual(len(material), module.MAX_TEXT)
+
     def test_local_pdf_is_read_without_network_fetch(self):
         import tempfile
         with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:
