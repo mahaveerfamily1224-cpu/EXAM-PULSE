@@ -506,57 +506,87 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                              "source_url":next((d["final_url"] for d in documents if d.get("kind")=="pdf"),submitted_url),
                              "pdf_page":next((p for p,pt in pages.items() if _find_exact_quote(pt,excerpt)),None)})
 
-    # BHEL Engineer/Executive Trainee PDF: extract the discipline-specific IT/CS
-    # eligibility row from the official table text. Do not flatten unrelated disciplines.
+    # BHEL Engineer/Executive Trainee PDF: the actual notification places the
+    # discipline table on page 1, job specifications on page 2 and equivalent
+    # qualifications on page 3. Search each page independently rather than
+    # assuming all table text is on page 1/2.
+    source_name = str(source.get("name", "")).casefold()
+    is_bhel_source = ("bharat heavy electricals" in source_name
+                      or "bharat heavy electricals limited" in text.casefold())
     bhel_notice = bool(re.search(r"\bAdvt\.\s*02/2026\b", text, re.IGNORECASE)
-                       and "bharat heavy electricals limited" in text.casefold()
+                       and is_bhel_source
                        and re.search(r"Engineer/Executive Trainee", text, re.IGNORECASE))
     if bhel_notice:
-        page_one = pages.get(1, "")
-        page_two = pages.get(2, "")
-        it_row = re.search(r"IT/CS\s+4\s+1\s+3\s+1\s+1\s+10\s+-\s+Delhi", page_one, re.IGNORECASE)
+        def bhel_page_match(pattern, flags=re.IGNORECASE):
+            for page_no, page_text in pages.items():
+                match = re.search(pattern, page_text, flags)
+                if match:
+                    return page_no, page_text, match
+            return None, "", None
+
+        # Discipline vacancy row: keep the IT/CS count distinct from the 200 total.
+        row_page, row_text, it_row = bhel_page_match(
+            r"IT\s*/\s*CS[\s\S]{0,180}?\b10\s*[-–]\s*Delhi"
+        )
         if it_row:
-            excerpt = it_row.group(0)
+            excerpt = it_row.group(0).strip()
             extracted["location"] = "Delhi"
             evidence.append({"field":"location","value":excerpt,"evidence":excerpt,
-                             "source_url":submitted_url,"pdf_page":1})
+                             "source_url":submitted_url,"pdf_page":row_page})
+            extracted["discipline_vacancies"] = {"IT/CS": 10}
+            evidence.append({"field":"discipline_vacancies","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":row_page})
 
-        age_match = re.search(
-            r"Engineer\s+Trainee[\s\S]{0,2500}?27\s+Years[\s\S]{0,500}?29\s+Years",
-            page_one, re.IGNORECASE)
+        # Age limits are in the Engineer Trainee job-specification table (page 2).
+        age_page, age_text, age_match = bhel_page_match(
+            r"Engineer\s+Trainee[\s\S]{0,3000}?27\s+Years[\s\S]{0,800}?29\s+Years"
+        )
         if age_match:
             excerpt = age_match.group(0).strip()
             extracted["age_limit"] = (
-                "Engineer Trainee (IT/CS): 27 years as on 01/11/2026; "
-                "29 years for candidates with two years' full-time postgraduate qualification. "
-                "Category-wise age relaxations apply."
+                "Engineer Trainee (including IT/CS): 27 years as on 01/11/2026; "
+                "29 years for candidates with two years' full-time postgraduate "
+                "qualification in Engineering or Business Administration/Management. "
+                "Applicable category relaxations must be checked in the notification."
             )
             evidence.append({"field":"age_limit","value":excerpt,"evidence":excerpt,
-                             "source_url":submitted_url,"pdf_page":1})
+                             "source_url":submitted_url,"pdf_page":age_page})
 
-        degree_match = re.search(
-            r"Full-Time Bachelor’s Degree in Engineering[\s\S]{0,420}?IT/CS Engineering from a recognized Indian University/\s*Institute",
-            page_one, re.IGNORECASE)
-        equivalent_match = re.search(
-            r"IT /CS[\s\S]{0,520}?Artificial Intelligence and Machine Learning[\s\S]{0,180}?Artificial Intelligence \(AI\) and Data Science",
-            page_two, re.IGNORECASE)
+        # Match the degree row across the page containing the job specifications.
+        degree_page, degree_text, degree_match = bhel_page_match(
+            r"Full[- ]?Time\s+Bachelor['’]?s?\s+Degree[\s\S]{0,1400}?"
+            r"IT\s*/\s*CS\s+Engineering[\s\S]{0,240}?"
+            r"recognized Indian University"
+        )
         if degree_match:
-            extracted["qualification"] = (
-                "Engineer Trainee (IT/CS): full-time Bachelor's degree in Engineering/Technology "
-                "or a five-year integrated Master's/Dual Degree programme in IT/CS from a "
-                "recognised Indian University/Institute. The notification also lists equivalent "
-                "IT/CS disciplines, including Information Technology, Computer Science and "
-                "Engineering, Software Engineering, Artificial Intelligence and Machine Learning, "
-                "and Artificial Intelligence/Data Science. Check the full notification for all "
-                "equivalence conditions."
-            )
             excerpt = degree_match.group(0).strip()
+            extracted["qualification"] = (
+                "Engineer Trainee (IT/CS): full-time Bachelor's degree in "
+                "Engineering/Technology or a five-year integrated Master's/Dual Degree "
+                "programme in IT/CS from a recognised Indian University/Institute. "
+                "The notification separately lists equivalent IT/CS disciplines; "
+                "candidates must satisfy the exact equivalence conditions in the notice."
+            )
             evidence.append({"field":"qualification","value":excerpt,"evidence":excerpt,
-                             "source_url":submitted_url,"pdf_page":1})
-            if equivalent_match:
-                eq_excerpt = equivalent_match.group(0).strip()
-                evidence.append({"field":"qualification","value":eq_excerpt,"evidence":eq_excerpt,
-                                 "source_url":submitted_url,"pdf_page":2})
+                             "source_url":submitted_url,"pdf_page":degree_page})
+
+        # Add the equivalence list only when the official PDF page contains it.
+        eq_page, eq_text, eq_match = bhel_page_match(
+            r"IT\s*/\s*CS[\s\S]{0,1400}?Information Technology"
+            r"[\s\S]{0,900}?Software Engineering"
+            r"[\s\S]{0,900}?Artificial Intelligence"
+        )
+        if eq_match:
+            excerpt = eq_match.group(0).strip()
+            if extracted.get("qualification"):
+                extracted["qualification"] += (
+                    " Listed equivalent disciplines include Information Technology, "
+                    "Computer Science and Engineering, Software Engineering and "
+                    "Artificial Intelligence-related disciplines, subject to the "
+                    "notification's full equivalence list."
+                )
+            evidence.append({"field":"qualification","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":eq_page})
 
     # Derive notification number only from an explicit notice/advertisement label.
     notice_match = re.search(
@@ -624,6 +654,13 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                     and any(phrase in context for phrase in ("apply online", "applications will be online", "submit applications", "online application"))):
                 app_candidates.append(candidate_url)
 
+    # BHEL's PDF says applications are submitted through its website, but the
+    # bare careers homepage is not a verified application form or registration URL.
+    if bhel_notice and app_candidates:
+        candidate_path = urlparse(app_candidates[0]).path.strip("/")
+        if not candidate_path:
+            app_candidates = []
+
     extracted["application_url"] = app_candidates[0] if app_candidates else None
     if app_candidates:
         app_match = re.search(re.escape(app_candidates[0]), text, re.IGNORECASE)
@@ -670,6 +707,16 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             any(alias in item["field"].casefold() for alias in field_rules.get(k, (k,)))
             and _find_exact_quote(text, item["value"]) for item in evidence)))
     extracted["confidence"] = min(90, round(100 * supported_count / max(1, len(populated))))
+
+    # Hard safety gate: BHEL's careers homepage is an information portal, not an
+    # application form. Reject it even if the model or an earlier extractor stage
+    # supplied it as an application destination.
+    application_url = extracted.get("application_url")
+    if application_url and is_bhel_source:
+        parsed_application_url = urlparse(application_url)
+        if (parsed_application_url.hostname or "").lower().rstrip(".") == "careers.bhel.in" and parsed_application_url.path.strip("/") == "":
+            extracted["application_url"] = None
+            app_candidates = []
 
     blockers = []
     if not source_verified:
