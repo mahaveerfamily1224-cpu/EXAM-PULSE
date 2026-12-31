@@ -156,6 +156,70 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertLessEqual(extracted["confidence"],90)
         self.assertTrue(any(x["field"]=="vacancies" for x in evidence))
 
+    def test_bhel_last_page_dates_and_selection_are_extracted(self):
+        selection_excerpt = (
+            "Candidates interested in joining BHEL as Engineer/Executive Trainee will have to "
+            "appear for a Computer Based Examination (CBE). Based on the CBE Marks and requirement, "
+            "candidates will be shortlisted for Interview in order of merit in ratio of 1:5 to the "
+            "number of vacancies in each discipline and Category. The final merit list shall be "
+            "prepared on the basis of 75% weightage to Computer Based Examination Score & "
+            "25% weightage to Interview Score."
+        )
+        material = (
+            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
+            "Engineer/Executive Trainee recruitment\\nRecruitment of 200 Engineer/Executive Trainees\\n"
+            "[PDF page 4]\\nSELECTION PROCESS\\n" + selection_excerpt + "\\n"
+            "[PDF page 7]\\nDIARY DATES\\n"
+            "Opening of On-line submission of application 25ᵗʰ November, 2026 at 10:00 AM\\n"
+            "Closing of On-line submission of application 28ᵗʰ December, 2026 at 11:45 PM\\n"
+            "The submission of applications will be ONLINE only through our website "
+            "https://careers.bhel.in."
+        )
+        extracted = {
+            "content_type":"vacancy","organization":"BHEL",
+            "post_title":"Engineer/Executive Trainee - 2027 Recruitment",
+            "notification_number":"02/2026","vacancies":200,
+            "qualification":None,"age_limit":None,"application_start":None,
+            "application_end":None,"selection_process":None,"location":None,
+            "official_notification_url":"https://careers.bhel.in/notice.pdf",
+            "application_url":None,"application_portal_url":None,
+            "summary":"Draft","confidence":50,
+            "field_evidence":[{"field":"SELECTION PROCESS","value":selection_excerpt,
+                               "source_url":"https://careers.bhel.in/notice.pdf","pdf_page":4}],
+            "uncertainties":[]
+        }
+        docs=[{"kind":"pdf","final_url":"https://careers.bhel.in/notice.pdf"}]
+        evidence, blockers = module.validate_extraction(
+            extracted, material, docs,
+            {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]},
+            True, "https://careers.bhel.in/notice.pdf")
+        self.assertEqual(extracted["application_start"],"2026-11-25")
+        self.assertEqual(extracted["application_end"],"2026-12-28")
+        self.assertIn("Computer Based Examination",extracted["selection_process"])
+        self.assertIn("75%",extracted["selection_process"])
+        self.assertEqual(extracted["application_portal_url"],"https://careers.bhel.in/")
+        self.assertIsNone(extracted["application_url"])
+        self.assertTrue(any(x["field"]=="application_start" and x["pdf_page"]==7 for x in evidence))
+        self.assertTrue(any(x["field"]=="application_end" and x["pdf_page"]==7 for x in evidence))
+        self.assertFalse(any("closing date" in x for x in blockers))
+
+    def test_local_pdf_keeps_last_page_when_long_document_is_truncated(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:
+            root = Path(directory)
+            (root / "notice.pdf").write_bytes(b"%PDF-test-content")
+            relative = (root / "notice.pdf").relative_to(module.ROOT)
+            long_text = ("[PDF page 1]\\n" + ("opening content " * 1700)
+                         + "\\n[PDF page 6]\\n" + ("middle content " * 500)
+                         + "\\n[PDF page 7]\\nClosing of On-line submission of application "
+                         "28th December, 2026")
+            with patch.object(module, "pdf_text", return_value=long_text):
+                documents, material = module.extract_local_pdf(str(relative), "https://careers.bhel.in/notice.pdf")
+            self.assertIn("[PDF page 1]",material)
+            self.assertIn("[PDF page 7]",material)
+            self.assertIn("28th December, 2026",material)
+            self.assertLessEqual(len(material),module.MAX_TEXT)
+
     def test_bhel_it_cs_table_extracts_discipline_specific_qualification_age_and_location(self):
         # Mirror the actual PDF layout: vacancy breakup on page 1, job specifications
         # on page 2, and equivalent IT/CS qualifications on page 3.
