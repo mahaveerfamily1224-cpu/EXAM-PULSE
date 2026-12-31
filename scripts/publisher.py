@@ -110,7 +110,7 @@ def main():
         if download.scheme != "https" or not download.hostname:
             raise SystemExit(f"Blocked exam update {update.get('id')}: download_url must be HTTPS.")
         approved.append(update)
-    updates_rendered=json.dumps({"schema_version":"1.0.0","generated_at":generated,"updates":approved},indent=2,ensure_ascii=False)+"\\n"
+    updates_rendered=json.dumps({"schema_version":"1.0.0","generated_at":generated,"updates":approved},indent=2,ensure_ascii=False)+"\n"
     (ROOT/"data/exam-updates.json").write_text(updates_rendered,encoding="utf-8")
     app_updates=ROOT/"app/data/exam-updates.json"; app_updates.parent.mkdir(parents=True,exist_ok=True); app_updates.write_text(updates_rendered,encoding="utf-8")
     print(f"Published {len(approved)} exam update(s).")
