@@ -510,7 +510,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     # discipline table on page 1, job specifications on page 2 and equivalent
     # qualifications on page 3. Search each page independently rather than
     # assuming all table text is on page 1/2.
-    bhel_notice = bool(re.search(r"\\bAdvt\\.\\s*02/2026\\b", text, re.IGNORECASE)
+    bhel_notice = bool(re.search(r"\bAdvt\.\s*02/2026\b", text, re.IGNORECASE)
                        and "bharat heavy electricals limited" in text.casefold()
                        and re.search(r"Engineer/Executive Trainee", text, re.IGNORECASE))
     if bhel_notice:
@@ -523,7 +523,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
         # Discipline vacancy row: keep the IT/CS count distinct from the 200 total.
         row_page, row_text, it_row = bhel_page_match(
-            r"IT\\s*/\\s*CS[\\s\\S]{0,180}?\\b10\\s*[-–]\\s*Delhi"
+            r"IT\s*/\s*CS[\s\S]{0,180}?\b10\s*[-–]\s*Delhi"
         )
         if it_row:
             excerpt = it_row.group(0).strip()
@@ -536,7 +536,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
         # Age limits are in the Engineer Trainee job-specification table (page 2).
         age_page, age_text, age_match = bhel_page_match(
-            r"Engineer\\s+Trainee[\\s\\S]{0,3000}?27\\s+Years[\\s\\S]{0,800}?29\\s+Years"
+            r"Engineer\s+Trainee[\s\S]{0,3000}?27\s+Years[\s\S]{0,800}?29\s+Years"
         )
         if age_match:
             excerpt = age_match.group(0).strip()
@@ -551,8 +551,8 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
         # Match the degree row across the page containing the job specifications.
         degree_page, degree_text, degree_match = bhel_page_match(
-            r"Full[- ]?Time\\s+Bachelor['’]?s?\\s+Degree[\\s\\S]{0,1400}?"
-            r"IT\\s*/\\s*CS\\s+Engineering[\\s\\S]{0,240}?"
+            r"Full[- ]?Time\s+Bachelor['’]?s?\s+Degree[\s\S]{0,1400}?"
+            r"IT\s*/\s*CS\s+Engineering[\s\S]{0,240}?"
             r"recognized Indian University"
         )
         if degree_match:
@@ -569,9 +569,9 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
         # Add the equivalence list only when the official PDF page contains it.
         eq_page, eq_text, eq_match = bhel_page_match(
-            r"IT\\s*/\\s*CS[\\s\\S]{0,1400}?Information Technology"
-            r"[\\s\\S]{0,900}?Software Engineering"
-            r"[\\s\\S]{0,900}?Artificial Intelligence"
+            r"IT\s*/\s*CS[\s\S]{0,1400}?Information Technology"
+            r"[\s\S]{0,900}?Software Engineering"
+            r"[\s\S]{0,900}?Artificial Intelligence"
         )
         if eq_match:
             excerpt = eq_match.group(0).strip()
