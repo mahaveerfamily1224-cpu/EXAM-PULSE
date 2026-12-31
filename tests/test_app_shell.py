@@ -147,5 +147,25 @@ class AppShellQualityTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset({job.get("id") for job in master["jobs"]}))
 
+    def test_tifr_2026_06_all_fourteen_post_entries_are_published(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        jobs = [job for job in feed["jobs"] if job.get("id", "").startswith("tifr-2026-06-")]
+        self.assertEqual(len(jobs), 14)
+        self.assertTrue(all(job["status"] == "published" for job in jobs))
+        self.assertTrue(all(job["application_end"] == "2027-01-01" for job in jobs))
+        self.assertTrue(all(job["source_id"] == "tifr-hyderabad" for job in jobs))
+        self.assertEqual(sum(job["vacancies"] for job in jobs), 25)
+        self.assertEqual(sum(job["vacancies"] for job in jobs if job["employment_type"] == "Regular institute appointment"), 6)
+        self.assertEqual(sum(job["vacancies"] for job in jobs if job["employment_type"] == "Temporary project appointment"), 19)
+        it_post = next(job for job in jobs if job["id"].endswith("project-scientific-officer-b-it"))
+        self.assertIn("1 year", it_post["qualification_summary"])
+        self.assertEqual(it_post["salary"], "Consolidated ₹86,500 per month including HRA")
+
+    def test_master_data_contains_tifr_2026_06_post_entries(self):
+        master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
+        jobs = [job for job in master["jobs"] if job.get("id", "").startswith("tifr-2026-06-")]
+        self.assertEqual(len(jobs), 14)
+        self.assertEqual(sum(job["vacancies"] for job in jobs), 25)
+
 if __name__ == "__main__":
     unittest.main()
