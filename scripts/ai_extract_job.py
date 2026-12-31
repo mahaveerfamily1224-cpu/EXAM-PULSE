@@ -342,8 +342,18 @@ def extract_local_pdf(path, source_url):
     text = pdf_text(raw)
     if not text.strip():
         raise ValueError("No selectable text found in PDF. Scanned-image OCR is not supported yet.")
+    # Preserve the opening pages and final diary-dates/instructions pages.
+    # Leading-only truncation can silently discard application dates on the last page.
+    if len(text) > MAX_TEXT:
+        page_starts = [m.start() for m in re.finditer(r"(?m)^\[PDF page \d+\]", text)]
+        if len(page_starts) >= 2:
+            tail = text[page_starts[-2]:]
+            head_budget = max(0, MAX_TEXT - len(tail) - 2)
+            text = text[:head_budget] + "\n\n" + tail if head_budget else tail[-MAX_TEXT:]
+        else:
+            text = text[:MAX_TEXT // 2] + "\n\n" + text[-(MAX_TEXT // 2):]
     return [{"requested_url": source_url, "final_url": source_url, "kind": "pdf",
-             "title": path.name, "text": text, "sha256": hashlib.sha256(raw).hexdigest(), "links": []}], text[:MAX_TEXT]
+             "title": path.name, "text": text, "sha256": hashlib.sha256(raw).hexdigest(), "links": []}], text
 
 
 
