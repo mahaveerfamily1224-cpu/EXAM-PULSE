@@ -708,6 +708,16 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             and _find_exact_quote(text, item["value"]) for item in evidence)))
     extracted["confidence"] = min(90, round(100 * supported_count / max(1, len(populated))))
 
+    # Hard safety gate: BHEL's careers homepage is an information portal, not an
+    # application form. Reject it even if the model or an earlier extractor stage
+    # supplied it as an application destination.
+    application_url = extracted.get("application_url")
+    if application_url and is_bhel_source:
+        parsed_application_url = urlparse(application_url)
+        if (parsed_application_url.hostname or "").lower().rstrip(".") == "careers.bhel.in" and parsed_application_url.path.strip("/") == "":
+            extracted["application_url"] = None
+            app_candidates = []
+
     blockers = []
     if not source_verified:
         blockers.append("Source domain is not verified as an official recruitment source.")
