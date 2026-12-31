@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T06:27:35.827126+00:00",
+  "generated_at": "2026-12-31T07:08:06.720061+00:00",
   "candidate_count": 141,
-  "new_candidates": 1,
+  "new_candidates": 0,
   "note": "Discovery only; official confirmation is required before publication.",
   "candidates": [
     {
@@ -13,7 +13,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpscmanipur.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -26,7 +26,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/advertisements/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -39,7 +39,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -52,7 +52,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -70,7 +70,7 @@
       ],
       "discovery_page": "https://surveyofindia.gov.in/pages/vacancies",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -83,7 +83,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -96,7 +96,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -109,7 +109,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -122,54 +122,48 @@
       "additional_official_urls": [
         "https://www.keralapsc.gov.in/index.php/search/node",
         "https://www.keralapsc.gov.in/ml",
-        "https://www.keralapsc.gov.in/index.php/",
-        "https://www.keralapsc.gov.in/index.php/about",
-        "https://www.keralapsc.gov.in/index.php/important-orders-circulars",
-        "https://www.keralapsc.gov.in/index.php/tender",
-        "https://www.keralapsc.gov.in/index.php/sites/default/files/inline-files/authorised-signatory-1.pdf",
-        "https://www.keralapsc.gov.in/index.php/judgements-related-psc",
-        "https://www.keralapsc.gov.in/index.php/certificateformat",
-        "https://www.keralapsc.gov.in/index.php/answerkey_omrexams",
-        "https://www.keralapsc.gov.in/index.php/answerkey_onlineexams",
-        "https://www.keralapsc.gov.in/index.php/previous-question-papers",
-        "https://www.keralapsc.gov.in/index.php/question-paper-descriptive-exam",
-        "https://www.keralapsc.gov.in/index.php/annual-report",
-        "https://www.keralapsc.gov.in/index.php/notifications",
-        "https://www.keralapsc.gov.in/index.php/examinations",
-        "https://www.keralapsc.gov.in/index.php/interviews",
-        "https://www.keralapsc.gov.in/index.php/syllabus1",
-        "https://www.keralapsc.gov.in/index.php/physical-efficiency-test",
-        "https://www.keralapsc.gov.in/index.php/practicaltest",
-        "https://www.keralapsc.gov.in/index.php/otv-schedule-and-driving-test",
-        "https://www.keralapsc.gov.in/index.php/shortlists",
-        "https://www.keralapsc.gov.in/index.php/rankedlist",
-        "https://www.keralapsc.gov.in/index.php/addendum-erratum",
-        "https://www.keralapsc.gov.in/index.php/status_of_advice",
-        "https://www.keralapsc.gov.in/index.php/rechecking-answerscript",
-        "https://www.keralapsc.gov.in/index.php/registration-thrown-out-candidates",
-        "https://www.keralapsc.gov.in/index.php/expression-interest-engineering-colleges",
-        "https://www.keralapsc.gov.in/index.php/award-weightage",
-        "https://www.keralapsc.gov.in/index.php/instruction-regarding-scribe",
-        "https://www.keralapsc.gov.in/index.php/instruction-candidates",
-        "https://www.keralapsc.gov.in/index.php/tips-applicants",
-        "https://www.keralapsc.gov.in/index.php/doubts-and-facts",
-        "https://www.keralapsc.gov.in/index.php/qualifications",
-        "https://www.keralapsc.gov.in/index.php/otr-instructions-candidates",
-        "https://www.keralapsc.gov.in/index.php/instructions-chief-superintendent-forms",
-        "https://www.keralapsc.gov.in/index.php/confirmation-procedures",
-        "https://www.keralapsc.gov.in/index.php/general-conditions",
-        "https://www.keralapsc.gov.in/index.php/kerala-administrative-service",
-        "https://www.keralapsc.gov.in/index.php/psc-examination-updates",
-        "https://www.keralapsc.gov.in/index.php/type-1-diabetic-manual",
-        "https://www.keralapsc.gov.in/index.php/procedure-interview-date-change-requests",
-        "https://www.keralapsc.gov.in/index.php/contact-us",
+        "https://www.keralapsc.gov.in/about",
+        "https://www.keralapsc.gov.in/important-orders-circulars",
+        "https://www.keralapsc.gov.in/tender",
+        "https://www.keralapsc.gov.in/sites/default/files/inline-files/authorised-signatory-1.pdf",
+        "https://www.keralapsc.gov.in/judgements-related-psc",
+        "https://www.keralapsc.gov.in/certificateformat",
+        "https://www.keralapsc.gov.in/answerkey_omrexams",
+        "https://www.keralapsc.gov.in/answerkey_onlineexams",
+        "https://www.keralapsc.gov.in/previous-question-papers",
+        "https://www.keralapsc.gov.in/question-paper-descriptive-exam",
+        "https://www.keralapsc.gov.in/annual-report",
+        "https://www.keralapsc.gov.in/notifications",
+        "https://www.keralapsc.gov.in/examinations",
+        "https://www.keralapsc.gov.in/interviews",
+        "https://www.keralapsc.gov.in/syllabus1",
+        "https://www.keralapsc.gov.in/physical-efficiency-test",
+        "https://www.keralapsc.gov.in/practicaltest",
+        "https://www.keralapsc.gov.in/otv-schedule-and-driving-test",
+        "https://www.keralapsc.gov.in/shortlists",
+        "https://www.keralapsc.gov.in/rankedlist",
+        "https://www.keralapsc.gov.in/addendum-erratum",
+        "https://www.keralapsc.gov.in/status_of_advice",
+        "https://www.keralapsc.gov.in/rechecking-answerscript",
+        "https://www.keralapsc.gov.in/registration-thrown-out-candidates",
+        "https://www.keralapsc.gov.in/expression-interest-engineering-colleges",
+        "https://www.keralapsc.gov.in/award-weightage",
+        "https://www.keralapsc.gov.in/instruction-regarding-scribe",
+        "https://www.keralapsc.gov.in/instruction-candidates",
+        "https://www.keralapsc.gov.in/tips-applicants",
+        "https://www.keralapsc.gov.in/doubts-and-facts",
+        "https://www.keralapsc.gov.in/qualifications",
+        "https://www.keralapsc.gov.in/otr-instructions-candidates",
+        "https://www.keralapsc.gov.in/instructions-chief-superintendent-forms",
+        "https://www.keralapsc.gov.in/confirmation-procedures",
+        "https://www.keralapsc.gov.in/general-conditions",
+        "https://www.keralapsc.gov.in/kerala-administrative-service",
+        "https://www.keralapsc.gov.in/psc-examination-updates",
+        "https://www.keralapsc.gov.in/type-1-diabetic-manual",
+        "https://www.keralapsc.gov.in/procedure-interview-date-change-requests",
+        "https://www.keralapsc.gov.in/contact-us",
         "https://www.keralapsc.gov.in/departmental-test",
         "https://www.keralapsc.gov.in/examination-interview",
-        "https://www.keralapsc.gov.in/notifications",
-        "https://www.keralapsc.gov.in/otr-instructions-candidates",
-        "https://www.keralapsc.gov.in/rankedlist",
-        "https://www.keralapsc.gov.in/shortlists",
-        "https://www.keralapsc.gov.in/status_of_advice",
         "https://www.keralapsc.gov.in/sites/default/files/inline-files/otv-751-25.pdf",
         "https://www.keralapsc.gov.in/sites/default/files/inline-files/FORM%20OF%20MEDICAL%20CERTIFICATE%20-WOMAN%20%20CIVIL%20EXCISE%20OFFICER%20%28TRAINEE%29.pdf",
         "https://www.keralapsc.gov.in/sites/default/files/inline-files/FORM%20OF%20MEDICAL%20CERTIFICATE%20-%20CIVIL%20EXCISE%20OFFICER%20%28TRAINEE%29_0.pdf",
@@ -179,14 +173,10 @@
         "https://www.keralapsc.gov.in/latest_status_of_advice",
         "https://www.keralapsc.gov.in/chairmans-message",
         "https://www.keralapsc.gov.in/index.php/psc-bulletin",
-        "https://www.keralapsc.gov.in/answerkey_onlineexams",
-        "https://www.keralapsc.gov.in/answerkey_omrexams",
-        "https://www.keralapsc.gov.in/tender",
         "https://www.keralapsc.gov.in/right-information-act",
         "https://www.keralapsc.gov.in/psc-bulletin",
         "https://www.keralapsc.gov.in/rotation-chart",
         "https://www.keralapsc.gov.in/photo-gallery-1blocked",
-        "https://www.keralapsc.gov.in/syllabus1",
         "https://www.keralapsc.gov.in/district-offices-addresstelephone",
         "https://www.keralapsc.gov.in/instruction-regarding-photo",
         "https://www.keralapsc.gov.in/rules-reservation",
@@ -197,7 +187,6 @@
         "https://www.keralapsc.gov.in/selection-pending-want",
         "https://www.keralapsc.gov.in/list-debarred-candidates",
         "https://www.keralapsc.gov.in/list-scheduled-castes-kerala-state",
-        "https://www.keralapsc.gov.in/instruction-candidates",
         "https://www.keralapsc.gov.in/sitemap",
         "https://www.keralapsc.gov.in/screen-reader-access",
         "https://www.keralapsc.gov.in/terms-and-condition",
@@ -209,36 +198,6 @@
         "https://www.keralapsc.gov.in/hyperlinking-policy",
         "https://www.keralapsc.gov.in/old-website-temporarily-shutdown",
         "https://www.keralapsc.gov.in/ml/notifications",
-        "https://www.keralapsc.gov.in/about",
-        "https://www.keralapsc.gov.in/important-orders-circulars",
-        "https://www.keralapsc.gov.in/sites/default/files/inline-files/authorised-signatory-1.pdf",
-        "https://www.keralapsc.gov.in/judgements-related-psc",
-        "https://www.keralapsc.gov.in/certificateformat",
-        "https://www.keralapsc.gov.in/previous-question-papers",
-        "https://www.keralapsc.gov.in/question-paper-descriptive-exam",
-        "https://www.keralapsc.gov.in/annual-report",
-        "https://www.keralapsc.gov.in/examinations",
-        "https://www.keralapsc.gov.in/interviews",
-        "https://www.keralapsc.gov.in/physical-efficiency-test",
-        "https://www.keralapsc.gov.in/practicaltest",
-        "https://www.keralapsc.gov.in/otv-schedule-and-driving-test",
-        "https://www.keralapsc.gov.in/addendum-erratum",
-        "https://www.keralapsc.gov.in/rechecking-answerscript",
-        "https://www.keralapsc.gov.in/registration-thrown-out-candidates",
-        "https://www.keralapsc.gov.in/expression-interest-engineering-colleges",
-        "https://www.keralapsc.gov.in/award-weightage",
-        "https://www.keralapsc.gov.in/instruction-regarding-scribe",
-        "https://www.keralapsc.gov.in/tips-applicants",
-        "https://www.keralapsc.gov.in/doubts-and-facts",
-        "https://www.keralapsc.gov.in/qualifications",
-        "https://www.keralapsc.gov.in/instructions-chief-superintendent-forms",
-        "https://www.keralapsc.gov.in/confirmation-procedures",
-        "https://www.keralapsc.gov.in/general-conditions",
-        "https://www.keralapsc.gov.in/kerala-administrative-service",
-        "https://www.keralapsc.gov.in/psc-examination-updates",
-        "https://www.keralapsc.gov.in/type-1-diabetic-manual",
-        "https://www.keralapsc.gov.in/procedure-interview-date-change-requests",
-        "https://www.keralapsc.gov.in/contact-us",
         "https://www.keralapsc.gov.in/extra-ordinary-gazette-date-16122026",
         "https://www.keralapsc.gov.in/extra-ordinary-gazette-date-30112026",
         "https://www.keralapsc.gov.in/extra-ordinary-gazette-date-16112026",
@@ -272,7 +231,7 @@
       ],
       "discovery_page": "https://www.keralapsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -285,7 +244,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -298,7 +257,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://cutn.ac.in/careers/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -311,7 +270,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -324,7 +283,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/permanent-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -339,7 +298,7 @@
       ],
       "discovery_page": "https://surveyofindia.gov.in/pages/vacancies",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -352,7 +311,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -365,7 +324,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -378,7 +337,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -391,7 +350,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -404,7 +363,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -417,7 +376,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -430,7 +389,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -443,7 +402,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.newindia.co.in/recruitment/list",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -456,7 +415,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/active-examinations/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -469,7 +428,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -482,7 +441,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -495,7 +454,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/permanent-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -508,7 +467,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -521,7 +480,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -534,7 +493,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/permanent-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -547,7 +506,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/exam-notification/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -560,7 +519,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -573,7 +532,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -586,7 +545,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -599,7 +558,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -612,7 +571,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.newindia.co.in/recruitment/list",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -625,7 +584,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -638,7 +597,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -651,7 +610,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -664,7 +623,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -677,7 +636,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -690,7 +649,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.opsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -703,7 +662,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -716,7 +675,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -729,7 +688,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -742,7 +701,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -755,7 +714,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/active-examinations/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -768,7 +727,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -781,7 +740,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -794,7 +753,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -807,7 +766,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -820,7 +779,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -833,7 +792,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -846,7 +805,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -859,7 +818,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/advertisements/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -872,7 +831,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://bpsc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -885,7 +844,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://ongcindia.com/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -898,7 +857,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -911,7 +870,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -924,7 +883,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/exam-notification/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -937,7 +896,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://surveyofindia.gov.in/pages/vacancies",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -950,7 +909,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://tncoopsrb.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1040,13 +999,13 @@
         "https://dsssb.delhi.gov.in/dsssb/notice-display-final-answer-keys-online-computer-based-examination-various-examinations-1",
         "https://dsssb.delhi.gov.in/notifications",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/54-24.pdf",
-        "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/49-25.pdf",
-        "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload_1.pdf",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/10-26.pdf",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/28-24.pdf",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/website_upload_post_code_13_26.pdf",
-        "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload.pdf",
+        "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/49-25.pdf",
+        "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload_1.pdf",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/02-26.pdf",
+        "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload.pdf",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/802-23.pdf",
         "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result231226.pdf",
         "https://dsssb.delhi.gov.in/results",
@@ -1103,7 +1062,7 @@
       ],
       "discovery_page": "https://dsssb.delhi.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1116,7 +1075,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1129,7 +1088,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpscmanipur.gov.in/",
       "first_detected_at": "2026-12-31T06:27:35.827126+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1142,7 +1101,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1155,7 +1114,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1168,7 +1127,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1181,7 +1140,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.newindia.co.in/recruitment/list",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1194,7 +1153,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1207,7 +1166,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1220,7 +1179,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://dgma.gov.in/personnel-branch/vacancy",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1233,7 +1192,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1246,7 +1205,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://dgma.gov.in/personnel-branch/vacancy",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1259,7 +1218,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1272,7 +1231,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://upsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1285,7 +1244,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpscmanipur.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1298,7 +1257,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1311,7 +1270,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/active-examinations/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1324,7 +1283,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1337,7 +1296,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/advertisements/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1350,7 +1309,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.pfrda.org.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1363,7 +1322,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/exam-notification/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1376,7 +1335,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1389,7 +1348,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1402,7 +1361,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1415,7 +1374,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1428,7 +1387,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://upsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1441,7 +1400,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://cutn.ac.in/careers/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1454,7 +1413,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1467,7 +1426,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://bpsc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1480,7 +1439,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://upsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1643,7 +1602,7 @@
       ],
       "discovery_page": "https://www.keralapsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1656,7 +1615,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://tncoopsrb.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1669,7 +1628,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1682,7 +1641,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1695,7 +1654,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1708,7 +1667,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1721,7 +1680,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1734,7 +1693,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1747,7 +1706,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1760,7 +1719,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1773,7 +1732,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1786,7 +1745,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1803,7 +1762,7 @@
       ],
       "discovery_page": "https://surveyofindia.gov.in/pages/vacancies",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1816,7 +1775,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1829,7 +1788,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1842,7 +1801,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/advertisements/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1855,7 +1814,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1868,7 +1827,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nml.res.in/temporary-career-lists",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1881,7 +1840,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://upsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1894,7 +1853,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://bpsc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1907,7 +1866,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1920,7 +1879,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://tncoopsrb.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1933,7 +1892,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpscmanipur.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1946,7 +1905,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1959,7 +1918,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1972,7 +1931,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/active-examinations/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1985,7 +1944,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -1998,7 +1957,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2011,7 +1970,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2024,7 +1983,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2039,7 +1998,7 @@
       ],
       "discovery_page": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2052,7 +2011,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2065,7 +2024,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2078,7 +2037,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2091,7 +2050,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2104,7 +2063,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://nests.tribal.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2117,7 +2076,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.upsc.gov.in/exam-notification/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2132,7 +2091,7 @@
       ],
       "discovery_page": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2145,7 +2104,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2205,7 +2164,7 @@
       ],
       "discovery_page": "https://www.hssc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2218,7 +2177,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2231,7 +2190,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2244,7 +2203,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2257,7 +2216,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.tnpsc.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2270,7 +2229,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://csbc.bihar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2283,7 +2242,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2296,7 +2255,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://www.newindia.co.in/recruitment/list",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2309,7 +2268,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://sbi.bank.in/web/careers/current-openings1",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2322,7 +2281,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://mpsc.meghalaya.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
@@ -2335,7 +2294,7 @@
       "additional_official_urls": [],
       "discovery_page": "https://erecruitment.andamannicobar.gov.in/",
       "first_detected_at": "2026-12-28T14:08:05.008960+00:00",
-      "last_seen_at": "2026-12-31T06:27:35.827126+00:00",
+      "last_seen_at": "2026-12-31T07:08:06.720061+00:00",
       "status": "needs_review",
       "verification_required": true,
       "review_note": "Confirm the official result publication, exam stage and date before publishing."
