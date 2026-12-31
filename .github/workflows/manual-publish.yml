@@ -94,6 +94,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install extraction dependencies
+        run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
       - name: Add manually verified vacancy
         env:
           GITHUB_ACTOR: ${{ github.actor }}
