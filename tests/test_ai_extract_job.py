@@ -374,7 +374,7 @@ class AiExtractJobTests(unittest.TestCase):
 
     def test_bhel_selection_uses_exact_model_evidence_when_page_regex_differs(self):
         quote = (
-            "Selection details: Engineer/Executive Trainee candidates sit for a Computer Based "
+            "BHEL SELECTION PROCESS: Engineer/Executive Trainee candidates sit for a Computer Based "
             "Examination (CBE), shortlisted candidates are invited to Interview; final merit "
             "carries 75% weightage to Computer Based Examination Score and 25% weightage to Interview Score."
         )
