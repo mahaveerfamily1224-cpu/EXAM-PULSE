@@ -13,7 +13,6 @@ class ParseIssueIntakeTests(unittest.TestCase):
     def test_parses_official_url_and_source_id(self):
         self.assertEqual(parse_issue(payload()), ("https://recruitment.example.gov.in/notice", "tnpsc"))
 
-
     def test_parses_github_issue_pdf_attachment(self):
         body = (
             "### Official job URL\n\nhttps://www.tnpsc.gov.in/notice\n\n"
@@ -24,6 +23,25 @@ class ParseIssueIntakeTests(unittest.TestCase):
             parse_issue_details(payload(body=body)),
             ("https://www.tnpsc.gov.in/notice", "tnpsc",
              "https://github.com/user-attachments/files/123456/notice.pdf")
+        )
+
+    def test_blank_source_id_does_not_consume_pdf_attachment(self):
+        body = (
+            "### Official job URL\n"
+            "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf\n\n"
+            "### Source ID (optional)\n\n"
+            "[ET Detailed AD 2026.pdf](https://github.com/user-attachments/files/37041519/ET.Detailed.AD.2026.pdf)"
+        )
+        self.assertEqual(
+            parse_issue_details(payload(
+                title="[AI Intake] BHEL notification PDF end-to-end test",
+                body=body,
+            )),
+            (
+                "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+                "",
+                "https://github.com/user-attachments/files/37041519/ET.Detailed.AD.2026.pdf",
+            ),
         )
 
     def test_attachment_from_untrusted_host_is_not_extracted(self):
