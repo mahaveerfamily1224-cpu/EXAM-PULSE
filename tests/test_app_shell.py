@@ -45,13 +45,9 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
         self.assertIn('ic_launcher_foreground.png', generator)
 
-    def test_vacancy_feed_contains_published_jobs_and_tnpsc_notice(self):
+    def test_vacancy_feed_starts_empty_for_fresh_manual_entry(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
-        self.assertGreater(len(feed["jobs"]), 0, "Bundled app feed must never be empty in this release")
-        self.assertTrue(all(job.get("status") in {"published", "verified", "upcoming", "expired"} for job in feed["jobs"]))
-        tnpsc = [job for job in feed["jobs"] if job.get("id") == "tnpsc-cts-non-interview-ii-2026"]
-        self.assertEqual(len(tnpsc), 1)
-        self.assertEqual(tnpsc[0]["status"], "published")
+        self.assertEqual(feed["jobs"], [], "Fresh-start release must not show old vacancy listings")
 
     def test_loader_validates_feed_and_has_fallback_and_timeout(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
@@ -98,14 +94,9 @@ class AppShellQualityTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
 
-    def test_tamil_nadu_recruitment_record_exists_in_master_data(self):
+    def test_master_vacancy_data_starts_empty_for_fresh_manual_entry(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
-        lifecycle_statuses = {"published", "verified", "upcoming", "expired"}
-        tn_jobs = [
-            job for job in master["jobs"]
-            if job.get("region") == "TN" and job.get("status") in lifecycle_statuses
-        ]
-        self.assertTrue(tn_jobs, "At least one Tamil Nadu recruitment record should exist in the master data")
+        self.assertEqual(master["jobs"], [], "Master vacancy data must be empty before fresh manual entry")
 
 if __name__ == "__main__":
     unittest.main()
