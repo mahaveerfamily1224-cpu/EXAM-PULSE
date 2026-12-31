@@ -20,19 +20,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install extraction dependencies
         run: python -m pip install --disable-pip-version-check --quiet beautifulsoup4 pypdf
-
       - name: Validate and read submitted URL
         id: intake
         run: python scripts/parse_issue_intake.py --event "$GITHUB_EVENT_PATH" --github-output "$GITHUB_OUTPUT"
-
       - name: Install local Ollama runtime
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
@@ -42,17 +38,14 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
-
       - name: Download extraction model
         run: ollama pull qwen2.5:3b
-
       - name: Extract official notice into review-only draft
         env:
           OFFICIAL_URL: ${{ steps.intake.outputs.official_url }}
           SOURCE_ID: ${{ steps.intake.outputs.source_id }}
           OLLAMA_MODEL: qwen2.5:3b
         run: python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
-
       - name: Persist review draft and newly discovered source candidate
         if: always()
         env:
@@ -72,7 +65,6 @@ jobs:
             git commit -m "Save AI review draft for issue #${ISSUE_NUMBER}"
             git push
           fi
-
       - name: Upload full evidence-backed draft
         if: success()
         uses: actions/upload-artifact@v4
@@ -81,7 +73,6 @@ jobs:
           path: ai-draft.json
           if-no-files-found: error
           retention-days: 14
-
       - name: Report extraction failure to the intake issue
         if: failure() && hashFiles('ai-draft.json') == ''
         uses: actions/github-script@v7
@@ -90,20 +81,22 @@ jobs:
             const body = [
               '## EXAM PULSE intake could not create a review draft',
               '',
-              '**No vacancy was published.** The submitted URL passed intake validation, but the official source could not be downloaded from the GitHub Actions runner.',
+              '**No vacancy was published.** The submitted URL passed intake validation, but extraction did not produce a review draft. Check the workflow log to distinguish source-network access from parsing or model errors.',
               '',
-              '### What to do',
-              '1. Open the official recruitment page in your browser.',
-              '2. Copy the direct official notification PDF URL (not the portal homepage) and submit that URL as a new intake.',
-              '3. If the official PDF also blocks automated access, download it from the official portal and attach it to a new intake issue for manual evidence review.',
+              '### Supported PDF fallback',
+              '1. Download the official notification PDF from the recruiting authority in your browser.',
+              '2. Upload it to the repository incoming/ folder and commit it to main (under 12 MB; selectable PDF text is required).',
+              '3. Open Actions → EXAM PULSE AI draft from official URL → Run workflow.',
+              '4. Enter the canonical official URL, registered source ID, and repository path such as incoming/notice.pdf in local_pdf_path.',
+              '5. Review the generated draft and source evidence. It is not published until separately approved.',
               '',
-              'This failure is a source-network access issue, not proof that the recruitment notice is invalid. Never approve a draft without checking the official PDF and application link.'
+              'The issue-intake workflow does not currently process PDF attachments added directly to an issue. Use the workflow-dispatch fallback above.',
+              'A fetch failure is not proof that the recruitment notice is invalid. Never approve a draft without checking the official notification and application link.'
             ].join('\\n');
             await github.rest.issues.createComment({
               owner: context.repo.owner, repo: context.repo.repo,
               issue_number: context.issue.number, body
             });
-
       - name: Post extraction preview to the intake issue
         if: always() && hashFiles('ai-draft.json') != ''
         uses: actions/github-script@v7
@@ -122,13 +115,13 @@ jobs:
               ['Official notification', x.official_notification_url], ['Official Apply URL', x.application_url],
               ['Evidence confidence', (x.confidence ?? 0) + '/100']
             ];
-            const clean = value => String(value ?? 'Not verified').replace(/[\r\n|]/g, ' ').slice(0, 500);
-            const table = rows.map(([k,val]) => '| ' + k + ' | ' + clean(val) + ' |').join('\n');
-            const warnings = (v.warnings || []).map(w => '- ' + clean(w)).join('\n') || '- None';
+            const clean = value => String(value ?? 'Not verified').replace(/[\\r\\n|]/g, ' ').slice(0, 500);
+            const table = rows.map(([k,val]) => '| ' + k + ' | ' + clean(val) + ' |').join('\\n');
+            const warnings = (v.warnings || []).map(w => '- ' + clean(w)).join('\\n') || '- None';
             const evidence = (x.field_evidence || []).slice(0, 12).map(e =>
               '- **' + clean(e.field) + '**: "' + clean(e.evidence) + '" (' + clean(e.source_url) +
               (e.pdf_page ? ', PDF page ' + e.pdf_page : '') + ')'
-            ).join('\n') || '- No field evidence passed validation.';
+            ).join('\\n') || '- No field evidence passed validation.';
             const runUrl = context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
             const body = [
               '## EXAM PULSE AI extraction preview',
@@ -145,7 +138,7 @@ jobs:
               'A missing/incorrect Apply URL is a hard blocker; never substitute an unrelated portal.',
               '',
               'This workflow only creates a review draft. No vacancy has been added to the public app.'
-            ].join('\n');
+            ].join('\\n');
             await github.rest.issues.createComment({
               owner: context.repo.owner, repo: context.repo.repo,
               issue_number: context.issue.number, body
