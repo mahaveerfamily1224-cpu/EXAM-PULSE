@@ -586,13 +586,6 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             evidence.append({"field":"selection_process","value":excerpt,"evidence":excerpt,
                              "source_url":submitted_url,"pdf_page":selection_page})
 
-        def bhel_page_match(pattern, flags=re.IGNORECASE):
-            for page_no, page_text in pages.items():
-                match = re.search(pattern, page_text, flags)
-                if match:
-                    return page_no, page_text, match
-            return None, "", None
-
         # Discipline vacancy row: keep the IT/CS count distinct from the 200 total.
         row_page, row_text, it_row = bhel_page_match(
             r"IT\s*/\s*CS[\s\S]{0,180}?\b10\s*[-–]\s*Delhi"
