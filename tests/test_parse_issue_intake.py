@@ -1,5 +1,5 @@
 import unittest
-from scripts.parse_issue_intake import parse_issue
+from scripts.parse_issue_intake import parse_issue, parse_issue_details
 
 
 def payload(title="[AI Intake] recruitment.example.gov.in", body=None):
@@ -12,6 +12,27 @@ def payload(title="[AI Intake] recruitment.example.gov.in", body=None):
 class ParseIssueIntakeTests(unittest.TestCase):
     def test_parses_official_url_and_source_id(self):
         self.assertEqual(parse_issue(payload()), ("https://recruitment.example.gov.in/notice", "tnpsc"))
+
+
+    def test_parses_github_issue_pdf_attachment(self):
+        body = (
+            "### Official job URL\\n\\nhttps://www.tnpsc.gov.in/notice\\n\\n"
+            "### Source ID (optional)\\n\\ntnpsc\\n\\n"
+            "[Official notification](https://github.com/user-attachments/files/123456/notice.pdf)"
+        )
+        self.assertEqual(
+            parse_issue_details(payload(body=body)),
+            ("https://www.tnpsc.gov.in/notice", "tnpsc",
+             "https://github.com/user-attachments/files/123456/notice.pdf")
+        )
+
+    def test_attachment_from_untrusted_host_is_not_extracted(self):
+        body = (
+            "### Official job URL\\n\\nhttps://www.tnpsc.gov.in/notice\\n\\n"
+            "### Source ID (optional)\\n\\ntnpsc\\n\\n"
+            "[PDF](https://example.com/notice.pdf)"
+        )
+        self.assertEqual(parse_issue_details(payload(body=body))[2], "")
 
     def test_rejects_non_intake_issue(self):
         with self.assertRaises(ValueError):
