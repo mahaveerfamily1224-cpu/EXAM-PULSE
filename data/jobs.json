@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T19:05:00+05:30",
-  "last_source_check_at": "2026-12-31T19:05:00+05:30",
+  "generated_at": "2026-12-31T19:30:00+05:30",
+  "last_source_check_at": "2026-12-31T19:30:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -42,6 +42,43 @@
       "verification_checklist": true,
       "summary_en": "BHEL is recruiting 33 medical professionals: 19 Sr. Medical Officers (Specialists) and 14 General Duty Medical Officers. The application deadline has been extended to 15 January 2027 under Corrigendum 01/2026. GDMO requires MBBS + 1 year experience; Specialist requires MBBS + relevant PG degree + 1 year experience.",
       "data_note": "The supplied summary had the age limits reversed and the original closing date. The advertisement states GDMO age 32 and Sr. Medical Officer age 37 as on 01.01.2027. Corrigendum 01/2026 extends the deadline from 31.12.2026 to 15.01.2027 and allows BHEL to use a written test, interview or another screening method. Official BHEL careers page: https://bpl.bhel.com/bplweb_new/careers/index1.html",
+      "publication_mode": "manual"
+    },
+    {
+      "id": "bank-of-maharashtra-generalist-officer-scale-ii-2026",
+      "organization": "Bank of Maharashtra",
+      "post_title": "Generalist Officer – Scale II",
+      "region": "IN",
+      "category": "banking",
+      "source_id": "bank-of-maharashtra",
+      "source_type": "official",
+      "notification_number": "AX1/HRM/Generalist Officer/Phase II/2026-27",
+      "official_notification_url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fab52346-67ac-440d-9e30-d841432bd9bd.pdf",
+      "application_url": "https://bankofmaharashtra.bank.in/current-openings",
+      "application_start": "2026-12-16",
+      "application_end": "2026-12-31",
+      "vacancies": 500,
+      "vacancy_breakdown": {
+        "SC": 75,
+        "ST": 37,
+        "OBC": 135,
+        "EWS": 50,
+        "UR": 203
+      },
+      "qualification_summary": "Bachelor’s Degree / Integrated Dual Degree in any discipline from a recognised university/institute, or Chartered Accountant. At least 3 years of post-qualification experience as an officer in a Scheduled Public Sector Bank or Scheduled Private Sector Bank. Experience in Credit or as Branch Head/In-charge is preferable. Eligibility cut-off: 31.10.2026.",
+      "qualification_level": "Bachelor’s Degree / Integrated Dual Degree in any discipline or Chartered Accountant",
+      "location": "Anywhere in India",
+      "selection_process": "Online examination and interview; examination/interview dates to be announced by the Bank.",
+      "salary": "Scale II pay scale: ₹64,820–2,340/1–67,160–2,680/10–93,960, plus applicable allowances.",
+      "age_limit": "22–35 years as on 31.10.2026; age relaxation as per Government of India guidelines.",
+      "application_fee": "UR/EWS/OBC: ₹1,180 including GST; SC/ST/PwBD: ₹118 including GST.",
+      "status": "published",
+      "last_checked_at": "2026-12-31T19:30:00+05:30",
+      "verified_at": "2026-12-31T19:30:00+05:30",
+      "reviewed_by": "Manually checked against Bank of Maharashtra recruitment notification AX1/HRM/Generalist Officer/Phase II/2026-27",
+      "verification_checklist": true,
+      "summary_en": "Bank of Maharashtra has announced 500 permanent Generalist Officer vacancies in Scale II. Applicants need a degree in any discipline or CA qualification plus at least 3 years of post-qualification experience as an officer in a Scheduled Public or Private Sector Bank. Applications are open from 16 to 31 December 2026.",
+      "data_note": "Vacancy counts are provisional. Application deadline is 31.12.2026; check the Bank's Current Openings page for any official extension or closure update. The 20 PwBD vacancies are horizontal reservations within the 500 total, not additional posts.",
       "publication_mode": "manual"
     }
   ]
