@@ -99,6 +99,22 @@ class AppShellQualityTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
 
+
+    def test_bank_of_maharashtra_generalist_officer_vacancy_is_published(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in feed["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026"]
+        self.assertEqual(len(matches), 1, "Bank of Maharashtra Generalist Officer recruitment must appear exactly once")
+        self.assertEqual(matches[0]["status"], "published")
+        self.assertEqual(matches[0]["vacancies"], 500)
+        self.assertEqual(matches[0]["application_end"], "2026-12-31")
+        self.assertEqual(matches[0]["source_id"], "bank-of-maharashtra")
+
+    def test_master_data_contains_bank_of_maharashtra_generalist_officer(self):
+        master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in master["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["application_end"], "2026-12-31")
+
     def test_master_data_contains_bhel_medical_recruitment(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
         matches = [job for job in master["jobs"] if job.get("id") == "bhel-medical-professionals-advt-04-2026"]
