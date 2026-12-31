@@ -39,17 +39,19 @@ To build:
 
 The debug APK is for testing and direct installation. It is not a signed Google Play release. The current candidate version is 0.8.3 (Android versionCode 3). A production release requires a protected signing key and release configuration; never commit signing credentials to this public repository.
 
-## Submit a job URL and publish it
+## Manually add and publish jobs
 
-1. Open EXAM PULSE and go to **Profile & settings → Admin tools → Submit job URL**.
-2. Paste the official recruiting-authority vacancy page or notification PDF URL. HTTPS is required.
-3. Continue to GitHub and submit the prefilled **AI Intake** issue while signed in as the repository owner.
-4. Wait for the **EXAM PULSE - AI Job URL Intake** workflow. It fetches the page and linked official PDFs, then posts an extraction preview with source evidence and warnings to the issue. The complete JSON draft is available as a workflow artifact and is also saved in the repository review queue path. The repository is public, so submitted URLs, extracted drafts and issue comments are visible to repository visitors.
-5. Check the notification number, vacancy count, qualification, dates, official notification PDF and official Apply destination against the source. Never approve an unrelated Apply URL or missing required detail.
-6. If every required field and evidence item is correct, add the exact issue comment `/approve` as the repository owner. The approval workflow validates duplicates, source allowlist, evidence, dates and application destination before rebuilding the public feed.
-7. If validation fails, the public feed remains unchanged. Read the workflow error, correct the source details and submit a new intake issue.
+All vacancy crawling and scheduled full-scan publishing have been disabled. The repository now uses the root `job.json` file as the only input for new or edited vacancy records.
 
-The Android app contains no GitHub access token. GitHub sign-in is required for secure intake, and only the repository owner can trigger extraction or approve publication. A submitted URL alone never publishes a vacancy. Unverified domains remain pending, and expired vacancies are not published as open applications.
+1. Edit `job.json` on the `main` branch.
+2. Add one job object inside the `jobs` array, using the agreed EXAM PULSE JSON schema. You can add multiple objects.
+3. Commit the change to `main`.
+4. GitHub Actions automatically imports the records into `data/jobs.json`, validates them, runs the publisher and updates both `data/published-jobs.json` and `app/data/published-jobs.json`.
+5. Check the **EXAM PULSE manual JSON publishing pipeline** workflow. A failed validation leaves the public app feed unchanged.
+
+Use a stable unique `id` for each job. Reusing an existing ID updates that record; a new ID adds a record. Keep official notification and application URLs accurate. A job appears in the app only when it has a valid title, a valid application URL and an application closing date, and passes source-domain validation. Upcoming jobs are held until their application start date; expired/rejected/closed records are not shown as open vacancies.
+
+The app consumes the generated `app/data/published-jobs.json` feed. Do not edit the generated feed files directly; edit `job.json` instead.
 
 ## Recruitment data status
 
@@ -60,11 +62,9 @@ The published feed contains only records that pass the manual official-notificat
 EXAM PULSE is a clean, separate project. Do not copy, move, or reuse files, credentials, signing keys, or build artifacts from DAYKIT.
 
 
-## Daily official source checks
+## Vacancy publishing automation
 
-The workflow `.github/workflows/official-source-monitor.yml` checks enabled official recruitment portals daily (and can be run manually). It records HTTP reachability, check time and a content hash in `data/source-checks.json` and `app/data/source-checks.json`.
-
-**Important:** a reachable or changed portal does not prove that a vacancy exists. The monitor never extracts or publishes vacancies. A human must inspect the original official notification, confirm dates and eligibility, and pass the existing verification/publication gate before a record appears in the app.
+The daily vacancy discovery, Tamilanguide import, official-portal crawling and scheduled automatic publishing steps are disabled. The publishing workflow runs when `job.json` changes on `main`, or when manually dispatched from GitHub Actions. It does not crawl recruitment websites or discover vacancies.
 
 ## Launch and monetization readiness
 
@@ -89,17 +89,10 @@ The current workflow produces a **debug APK for testing**, not a Play Store-read
 
 ## Shared feed and Android background refresh
 
-- The daily cloud discovery workflow is scheduled for **13:00 IST**. It updates the single public published-jobs feed for every installation.
-- The Android build includes a native WorkManager task that fetches that same feed in the background. Android enforces a 15-minute minimum periodic interval and may delay execution because of Doze, battery optimization, network availability, or force-stop; it is not an exact 13:00 device timer.
-- When the app is opened or returns to the foreground, it refreshes the live feed and updates the native offline cache. If the network is unavailable, the last cached feed is used.
-- Optional Firebase Cloud Messaging topic alerts use the topic `exam_pulse_all_users`. Users opt in from Profile & settings after Firebase is configured.
-- To enable FCM, add two GitHub Actions repository secrets:
-  1. `FIREBASE_ANDROID_CONFIG_JSON`: the complete Android `google-services.json` file contents for package `in.exampulse.app`.
-  2. `FIREBASE_SERVICE_ACCOUNT_JSON`: a Firebase service-account JSON with permission to send Firebase Cloud Messaging messages for the same project. Keep this secret private; never commit it.
-- Without those secrets, background feed polling still builds, but push alerts remain disabled.
-- Push notifications are sent only when new job IDs enter the published feed. Discovery links in the review queue are not announced as verified vacancies.
-- This is background feed refresh, not background recruitment crawling on user devices. The cloud workflow scans sources once centrally; all users consume the same feed.
-
+- All installations consume the generated shared feed at `app/data/published-jobs.json`.
+- The manual JSON publishing workflow updates that feed after `job.json` is changed and validation succeeds.
+- The Android app refreshes the shared feed when opened/foregrounded and uses its offline cache when offline. Android background polling may be delayed by system battery and network policies; an exact refresh time is not guaranteed.
+- Optional Firebase Cloud Messaging topic alerts use the topic `exam_pulse_all_users` when Firebase secrets are configured. Push alerts are not required for feed publishing.
 
 ## Public web app and privacy policy
 
