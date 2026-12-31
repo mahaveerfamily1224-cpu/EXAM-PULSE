@@ -80,7 +80,18 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Save AI review draft for issue #${ISSUE_NUMBER}"
-            git push
+            # Other workflows may update main while this extraction is running.
+            # Rebase the review-draft commit onto the latest main and retry the push.
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt ${attempt} failed; retrying after refreshing main."
+              sleep $((attempt * 3))
+            done
+            echo "Could not persist the AI review draft after three attempts."
+            exit 1
           fi
       - name: Upload full evidence-backed draft
         if: success()
