@@ -94,7 +94,7 @@ class AiExtractJobTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pending-sources.json"
-            path.write_text('{"sources": []}\n', encoding="utf-8")
+            path.write_text('{"sources": invalid}\n', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid JSON in"):
                 module.load_pending_registry(path)
 
