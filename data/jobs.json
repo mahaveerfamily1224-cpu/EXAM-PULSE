@@ -586,8 +586,7 @@
       "summary_en": "Madras High Court Notification 212/2026: 143 vacancies across Junior Transcriptor (113), Transport Assistant / Chauffeur (25), Photocopier Operator (4), and Bearer (1). Applications close 27 January 2027.",
       "data_note": "Manually entered after checking the official notification and application portal.",
       "publication_mode": "manual"
-    }
-    {
+    },
       {
   "id": "crpf-paramedical-staff-recruitment-2027",
   "organization": "Central Reserve Police Force",
@@ -615,6 +614,5 @@
   "data_note": "Manually entered after checking the official CRPF recruitment notification. Total 502 vacancies across 18 posts. Detailed post-wise eligibility and vacancy distribution are available in the attached official notification.",
   "publication_mode": "manual"
 }
-    }
   ]
 }
