@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T09:12:43.768637+00:00",
+  "generated_at": "2026-12-31T09:21:00.978590+00:00",
   "status": "awaiting_human_approval",
   "publication_enabled": false,
   "source": {
@@ -40,9 +40,9 @@
     "field_evidence": [
       {
         "field": "COMPANY PROFILE",
-        "value": "BHEL incorporated in 1964 as a Public Sector Undertaking (PSU) has been at the forefront of powering India’s growth, serving as a trusted partner in nation-building and a leader in the capital goods sector. BHEL is backed by a robust manufacturing network comprising 15 manufacturing units, 8 service centres, 15 Regional Marketing Centres, 4 Regional Offices and 2 Repair Units. Combining world-class engineering, manufacturing, project execution expertise, and after-sales support, BHEL serves a broad spectrum of sectors including power, transportation, defence, aerospace, oil & gas, and process industries with a significant contribution to India's power generation capacity across thermal, hydro, gas, nuclear, and solar segments. The Company has its footprint in all the 6 inhabited continents with presence in 95 countries. BHEL continues to be a key enabler of the country's energy security, infrastructure development, and self-reliance objectives. Presently, the total order book stands at all time high of more than Rs. 2.6 Lakh Crores, reaffirming customer confidence and strong revenue visibility.",
+        "value": "BHEL incorporated in 1964 as a Public Sector Undertaking (PSU) has been at the forefront of powering India’s growth, serving as a trusted partner in nation-building and a leader in the capital goods sector. BHEL is backed by a robust manufacturing network comprising 15 manufacturing units, 08 service centres, 15 Regional Marketing Centres, 04 Regional Offices and 02 Repair Units. Combining world-class engineering, manufacturing, project execution expertise, and after-sales support, BHEL serves a broad spectrum of sectors including power, transportation, defence, aerospace, oil & gas, and process industries with a significant contribution to India's power generation capacity across thermal, hydro, gas, nuclear, and solar segments. The Company has its footprint in all the 6 inhabited continents with presence in 95 countries. BHEL continues to be a key enabler of the country's energy security, infrastructure development, and self-reliance objectives. Presently, the total order book stands at all time high of more than Rs. 2.6 Lakh Crores, reaffirming customer confidence and strong revenue visibility.",
         "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=1",
-        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202027.pdf",
         "pdf_page": 1
       },
       {
@@ -53,43 +53,50 @@
         "pdf_page": 1
       },
       {
-        "field": "JOB SPECIFICATIONS",
-        "value": "Position Educational Qualifications Upper Age Limit (years) (as on 01/11/2026)",
+        "field": "AGE LIMIT",
+        "value": "The age limit varies based on the discipline, with candidates born before 01/11/1999 not eligible to apply for Engineer Trainee positions and those born before 01/11/1997 not eligible for Executive Trainee positions in Finance.",
         "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=2",
         "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
         "pdf_page": 2
       },
       {
-        "field": "RESEVATION & RELAXATION",
-        "value": "1. For PWD candidates: The positions of Engineer/Executive Trainee in BHEL are identified: For OH: Locomotor Disability (OA, OL) for Engineer Trainees, Locomotor Disability (OA, OL, BL & BH) for Executive Trainee (Fin), Locomotor Disability (OA, OL & BL) for Executive Trainee (HR), leprosy cured, Dwarfism, & Acid Attack Victim for all ETs & Cerebral Palsy only for Executive Trainee (Fin) For VH: Low Vision For HH: Deaf & Hard of Hearing, Speech and Language Disability.",
+        "field": "JOB SPECIFICATIONS",
+        "value": "Position Educational Qualifications Upper Age Limit (years) (as on 01/11/2026) Engineer Trainee in (Mechanical/ Electrical/ Electronics/ Civil/ IT or CS) Full-Time Bachelor’s Degree in Engineering/Technology or Five-year integrated Master’s degree or Dual Degree programme in Engineering or Technology in the disciplines of Mechanical or Electrical or Electronics or Civil or IT/CS Engineering from a recognized Indian University/ Institute 27 Years (Candidates born before 01/11/1999 are not eligible to apply) Executive Trainee in (Finance) Cost and Management Accountant (CMA) or Chartered Accountant (CA) qualified from the Institute of Cost Accountants of India / Institute of Chartered Accountants of India (ICAI) 29 Years (Candidates born before 01/11/1997 are not eligible to apply) Executive Trainee in (HR) Full time regular Bachelor’s degree from a recognized Indian University* with at least 60%# marks in aggregate in all years With Two years full time regular Post Graduate Degree/Diploma in Human Resource or Personnel Management or Industrial Relations or Social Work or MBA from a recognized University/ Institute with at least 55%# marks in aggregate of all years/semesters. Candidates with Social Work or MBA qualifications should have had a specialization/ elective in Personnel Management/Labour Welfare/ HRM in the final year. 29 Years (Candidates born before 01/11/1997 are not eligible to apply)",
         "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=3",
         "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
         "pdf_page": 3
       },
       {
-        "field": "SELECTION PROCESS",
-        "value": "a) Candidates interested in joining BHEL as Engineer/Executive Trainee will have to appear for a Computer Based Examination (CBE). Based on the CBE Marks and requirement, candidates will be shortlisted for Interview in order of merit in ratio of 1:5 to the number of vacancies in each discipline and Category. b) The final merit list shall be prepared on the basis of 75% weightage to Computer Based Examination Score & 25% weightage to Interview Score.",
+        "field": "REQUIREMENTS FOR EQUIVALENT QUALIFICATIONS",
+        "value": "Equivalent Qualifications for Engineer Trainee Positions in BHEL",
         "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=4",
         "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
         "pdf_page": 4
       },
       {
-        "field": "TRAINING & EMOLUMENTS",
-        "value": "Candidates joining BHEL as Engineer/Executive Trainees will undergo training for one year. During training period, basic pay of Rs 50,000/- in the scale of pay of Rs 50,000-1,60,000/- will be paid. After successful completion of training, the trainees will be absorbed as Engineers or Executives in the scale of pay of Rs 60,000-1,80,000/- with a basic pay of Rs 60,000/- Besides Basic Pay, Dearness Allowance, Perks and other Allowances & benefits such as Leave, Medical facilities for self and dependent family members, Provident Fund, Gratuity, Uniform, Company’s accommodation or HRA etc. will be admissible as per Company Rules as applicable from time to time. The approximate CTC is Rs 12.0 Lakhs per annum for ETs.",
+        "field": "RESERVATION & RELAXATION",
+        "value": "For PWD candidates: The positions of Engineer/Executive Trainee (ET) in BHEL are identified: For OH: Locomotor Disability (OA, OL) for Engineer Trainees, Locomotor Disability (OA, OL, BL & BH) for Executive Trainee (Fin), Locomotor Disability (OA, OL & BL) for Executive Trainee (HR), leprosy cured, Dwarfism, & Acid Attack Victim for all ETs & Cerebral Palsy only for Executive Trainee (Fin) For VH: Low Vision For HH: Deaf & Hard of Hearing, Speech and Language Disability. Scribe facility shall be available for persons with benchmark disabilities in the category of locomotor disability and any other identified benchmark disability, provided that candidate produces original medical certificate and physical limitation certificate (format on website https://careers.bhel.in), issued by competent medical authority regarding such disability at the time of entry to examination centre (as per government guidelines). The post of Engineer/Executive Trainee in BHEL is not identified suitable for “Blindness”.",
         "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=5",
         "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
         "pdf_page": 5
       },
       {
-        "field": "SERVICE AGREEMENT BOND",
-        "value": "Before joining as Trainee, the selected candidates will be required to execute a bond to serve the Company for a minimum period of 3 years excluding training period. In the event of their resigning from the Company before the expiry of the bond period, they will be liable to pay liquidated damages equivalent to Rs 5,00,000 for Engineer/Executive Trainees. The Bond Tenure shall be 3 years excluding the Training Period. Besides, he/she will have to submit a stamped Indemnity Bond duly executed by a surety of sound financial standing for an equivalent amount. No lien/bond executed to retain a substantive post with present employer will be binding upon the Company and no Leave Salary or Pension Contribution will be made.",
+        "field": "SELECTION PROCESS",
+        "value": "a) Candidates interested in joining BHEL as Engineer/Executive Trainee will have to appear for a Computer Based Examination (CBE). Based on the CBE Marks and requirement, candidates will be shortlisted for Interview in order of merit in ratio of 1:5 to the number of vacancies in each discipline and Category. b) The final merit list shall be prepared on the basis of 75% weightage to Computer Based Examination Score & 25% weightage to Interview Score.",
         "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=6",
         "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
         "pdf_page": 6
+      },
+      {
+        "field": "TRAINING & EMOLUMENTS",
+        "value": "Candidates joining BHEL as Trainee will be required to execute a bond to serve the Company for a minimum period of 3 years excluding training period. In the event of their resigning from the Company before the expiry of the bond period, they will be liable to pay liquidated damages equivalent to Rs 5,00,000 for Engineer/Executive Trainees. The Bond Tenure shall be 3 years excluding the Training Period. Besides, he/she will have to submit a stamped Indemnity Bond duly executed by a surety of sound financial standing for an equivalent amount. No lien/bond executed to retain a substantive post with present employer will be binding upon the Company and no Leave Salary or Pension Contribution will be made.",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=7",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 7
       }
     ],
     "uncertainties": [
-      "The application start and end dates are not specified in the provided content."
+      "The application start and end dates are not specified in the provided document."
     ],
     "discipline_vacancies": {
       "IT/CS": 10
