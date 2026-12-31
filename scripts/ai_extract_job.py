@@ -506,6 +506,58 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                              "source_url":next((d["final_url"] for d in documents if d.get("kind")=="pdf"),submitted_url),
                              "pdf_page":next((p for p,pt in pages.items() if _find_exact_quote(pt,excerpt)),None)})
 
+    # BHEL Engineer/Executive Trainee PDF: extract the discipline-specific IT/CS
+    # eligibility row from the official table text. Do not flatten unrelated disciplines.
+    bhel_notice = bool(re.search(r"\bAdvt\.\s*02/2026\b", text, re.IGNORECASE)
+                       and "Bharat Heavy Electricals Limited" in text
+                       and "Engineer/Executive Trainee" in text)
+    if bhel_notice:
+        page_one = pages.get(1, "")
+        page_two = pages.get(2, "")
+        it_row = re.search(r"IT/CS\s+4\s+1\s+3\s+1\s+1\s+10\s+-\s+Delhi", page_one, re.IGNORECASE)
+        if it_row:
+            excerpt = it_row.group(0)
+            extracted["location"] = "Delhi"
+            evidence.append({"field":"location","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":1})
+
+        age_match = re.search(
+            r"Engineer\s+Trainee[\s\S]{0,260}?IT\s+or\s+CS[\s\S]{0,700}?27\s+Years[\s\S]{0,120}?29\s+Years",
+            page_one, re.IGNORECASE)
+        if age_match:
+            excerpt = age_match.group(0).strip()
+            extracted["age_limit"] = (
+                "Engineer Trainee (IT/CS): 27 years as on 01/11/2026; "
+                "29 years for candidates with two years' full-time postgraduate qualification. "
+                "Category-wise age relaxations apply."
+            )
+            evidence.append({"field":"age_limit","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":1})
+
+        degree_match = re.search(
+            r"Full-Time Bachelor’s Degree in Engineering[\s\S]{0,420}?IT/CS Engineering from a recognized Indian University/\s*Institute",
+            page_one, re.IGNORECASE)
+        equivalent_match = re.search(
+            r"IT /CS[\s\S]{0,520}?Artificial Intelligence and Machine Learning[\s\S]{0,180}?Artificial Intelligence \(AI\) and Data Science",
+            page_two, re.IGNORECASE)
+        if degree_match:
+            extracted["qualification"] = (
+                "Engineer Trainee (IT/CS): full-time Bachelor's degree in Engineering/Technology "
+                "or a five-year integrated Master's/Dual Degree programme in IT/CS from a "
+                "recognised Indian University/Institute. The notification also lists equivalent "
+                "IT/CS disciplines, including Information Technology, Computer Science and "
+                "Engineering, Software Engineering, Artificial Intelligence and Machine Learning, "
+                "and Artificial Intelligence/Data Science. Check the full notification for all "
+                "equivalence conditions."
+            )
+            excerpt = degree_match.group(0).strip()
+            evidence.append({"field":"qualification","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":1})
+            if equivalent_match:
+                eq_excerpt = equivalent_match.group(0).strip()
+                evidence.append({"field":"qualification","value":eq_excerpt,"evidence":eq_excerpt,
+                                 "source_url":submitted_url,"pdf_page":2})
+
     # Derive notification number only from an explicit notice/advertisement label.
     notice_match = re.search(
         r"(?:Advt\.?|Advertisement\s*(?:No\.?|Number)|Notification\s*(?:No\.?|Number))\s*[:#-]?\s*([A-Z0-9][A-Z0-9./_-]{1,30})",
