@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 
 
 ATTACHMENT_RE = re.compile(
-    r"https://github\\.com/user-attachments/(?:assets|files)/[^\\s)<>\\\"']+",
+    r"https://github\.com/user-attachments/(?:assets|files)/[^\s)<>\"']+",
     re.IGNORECASE,
 )
 
@@ -18,7 +18,7 @@ def parse_issue_details(payload):
     body = str(issue.get("body") or "")
     if not title.startswith("[AI Intake] "):
         raise ValueError("Issue title is not an EXAM PULSE AI intake request.")
-    match = re.search(r"(?im)^###\\s+Official job URL\\s*\\n+([^\\n]+)", body)
+    match = re.search(r"(?im)^###\s+Official job URL\s*\n+([^\n]+)", body)
     if not match:
         raise ValueError("Official job URL field is missing from the issue.")
     url = match.group(1).strip()
@@ -31,7 +31,7 @@ def parse_issue_details(payload):
     # The optional source field may be followed by an attachment link in the same
     # Markdown section. Never interpret that link as a source ID.
     source_section = re.search(
-        r"(?ims)^###\\s+Source ID \\(optional\\)\\s*\\n(.*?)(?=^###\\s+|\\Z)",
+        r"(?ims)^###\s+Source ID \(optional\)\s*\n(.*?)(?=^###\s+|\Z)",
         body,
     )
     source_id = ""
@@ -70,9 +70,9 @@ def main():
     payload = json.loads(Path(args.event).read_text(encoding="utf-8"))
     url, source_id, attachment_url = parse_issue_details(payload)
     with open(args.github_output, "a", encoding="utf-8") as output:
-        output.write(f"official_url={url}\\n")
-        output.write(f"source_id={source_id}\\n")
-        output.write(f"pdf_attachment_url={attachment_url}\\n")
+        output.write(f"official_url={url}\n")
+        output.write(f"source_id={source_id}\n")
+        output.write(f"pdf_attachment_url={attachment_url}\n")
     print("Accepted one HTTPS recruitment URL and checked for an optional GitHub PDF attachment.")
 
 
