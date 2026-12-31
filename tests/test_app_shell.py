@@ -180,7 +180,7 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(job["employment_type"], "Permanent; Group A Gazetted; Grade IV of Indian Legal Service; 2-year probation")
         self.assertIn("6:00 PM", job["summary_en"])
         self.assertIn("Degree in Law", job["qualification_summary"])
-        self.assertIn("re-apply afresh", job["data_note"].lower())
+        self.assertIn("apply afresh", job["data_note"].lower())
         self.assertEqual(job["vacancy_breakdown"]["PwBD (included in total)"], 1)
 
     def test_master_data_contains_upsc_advt_15_2026(self):
