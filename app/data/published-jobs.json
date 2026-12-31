@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T20:10:00+05:30",
+  "generated_at": "2026-12-31T19:20:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -578,6 +578,44 @@
       "employment_type": "Temporary project appointment",
       "summary_en": "TIFR Hyderabad Advertisement 2026/06: Project Clerk (A), 11 vacancy/vacancies. Graduate with 50% aggregate; typing knowledge; computer/application knowledge supported by certificates from government-recognized institutions; minimum 1 year clerical duties and correspondence experience in a large/reputed organization. Applications close 01 January 2027 at 5:00 PM.",
       "data_note": "This is one of the 14 post entries under TIFRH/ADVT/2026/06. Temporary, non-pensionable project appointment: 1 year or until March 2028, whichever earlier; renewable annually up to 3 years; no claim to regular absorption. All advertised posts are Unreserved; eligible reserved-category candidates may also apply against UR vacancies. The official notice says age relaxation is as per rules. The notice does not state a separate application fee. Submit online through the TIFR Hyderabad recruitment portal."
+    },
+    {
+      "id": "upsc-2026-15-2026-assistant-legislative-counsel",
+      "organization": "Union Public Service Commission (UPSC)",
+      "post_title": "Assistant Legislative Counsel (Grade IV of Indian Legal Service)",
+      "region": "IN",
+      "category": "central-government",
+      "source_id": "upsc",
+      "source_type": "official",
+      "notification_number": "Advertisement No. 15/2026; Vacancy No. 26121501212",
+      "official_notification_url": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
+      "application_url": "https://upsconline.nic.in/",
+      "application_start": "2026-12-12",
+      "application_end": "2027-01-01",
+      "vacancies": 8,
+      "vacancy_breakdown": {
+        "UR": 4,
+        "EWS": 1,
+        "OBC": 2,
+        "SC": 1,
+        "PwBD (included in total)": 1
+      },
+      "qualification_summary": "Degree in Law from a recognized University or equivalent AND one of these routes: (1) at least 7 years as a member of a State Judicial Service; (2) at least 7 years in a superior, non-clerical post in a State legal department requiring a Law degree; (3) at least 7 years' legal-affairs experience as a Central Government servant; (4) Master's Degree in Law plus at least 5 years' teaching or research experience in Law; or (5) qualified legal practitioner aged at least 30 years—advocate/pleader with at least 7 years' practice, or eligible Bombay/Calcutta High Court attorney with at least 5 years' practice. Experience periods may be combined as specified in the notification. Legislative-drafting experience is preferred.",
+      "qualification_level": "Law degree plus the prescribed legal-service / legal-affairs / LLM teaching-research / qualified legal-practice route",
+      "location": "Legislative Department, Ministry of Law and Justice, Headquarters: New Delhi",
+      "selection_process": "Shortlisting based on application details and prescribed criteria; UPSC may conduct a Recruitment Test (RT), followed by interview. Interview carries 100 marks; minimum suitability: UR 50, OBC 45, SC/ST/PwBD 40. RT cut-off is decided by UPSC if held.",
+      "salary": "Level 11 in the 7th CPC Pay Matrix",
+      "age_limit": "As on 01.01.2027: UR/EWS 40 years; OBC 43 years; SC 45 years. PwBD relaxation up to 10 years for suitable/identified disability categories (maximum age 56); combined relaxation can reach 13 years for OBC-PwBD and 15 years for SC/ST-PwBD, subject to rules.",
+      "application_fee": "₹25 for candidates other than Female/SC/ST/PwBD; no fee for Female, SC, ST and PwBD candidates. Online payment by card, UPI or net banking.",
+      "employment_type": "Permanent; Group A Gazetted; Grade IV of Indian Legal Service; 2-year probation",
+      "status": "published",
+      "last_checked_at": "2026-12-31T19:20:00+05:30",
+      "verified_at": "2026-12-31T19:20:00+05:30",
+      "reviewed_by": "Manually checked against UPSC Advertisement No. 15/2026 official detailed notification",
+      "verification_checklist": true,
+      "summary_en": "UPSC Advertisement 15/2026: 8 permanent Assistant Legislative Counsel (Grade IV, Indian Legal Service) vacancies in the Legislative Department, Ministry of Law and Justice, headquartered in New Delhi. A Law degree plus one of the specified legal-service, government legal-affairs, LLM teaching/research or qualified legal-practice experience routes is essential. Applications close 1 January 2027 at 6:00 PM.",
+      "data_note": "These 8 vacancies were re-advertised under Advertisement 15/2026 after the earlier Advertisement 12/2026 recruitment was cancelled. All previous applicants, including those who applied under Advertisement 12/2026, must apply afresh. The PwBD reservation is included within the 8 vacancies. Age is determined on the closing date. The notification's legal-practitioner route requires age 30 or above AND the defined practice period (7 years for advocate/pleader; 5 years for eligible Bombay/Calcutta High Court attorney). The post is permanent, Group A Gazetted, with 2 years' probation. Official deadline: 01.01.2027, 18:00 IST.",
+      "publication_mode": "manual"
     }
   ]
 }
