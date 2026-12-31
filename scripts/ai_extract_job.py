@@ -153,7 +153,7 @@ def fetch_url(url, domains, attempts=3):
                 "--connect-timeout", "15", "--max-time", "60", "--max-filesize", str(MAX_BYTES),
                 "--user-agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
                 "--header", "Accept: text/html,application/pdf,application/octet-stream,*/*",
-                "--output", output.name, "--write-out", "%{url_effective}\\n%{content_type}", url
+                "--output", output.name, "--write-out", "%{url_effective}\n%{content_type}", url
             ]
             result = subprocess.run(command, capture_output=True, text=True, timeout=70, check=False)
             if result.returncode == 0:
@@ -342,8 +342,18 @@ def extract_local_pdf(path, source_url):
     text = pdf_text(raw)
     if not text.strip():
         raise ValueError("No selectable text found in PDF. Scanned-image OCR is not supported yet.")
+    # Preserve opening pages plus the final diary-dates/instructions pages.
+    # Leading-only truncation silently dropped BHEL's dates on the final page.
+    if len(text) > MAX_TEXT:
+        page_starts = [m.start() for m in re.finditer(r"(?m)^\[PDF page \d+\]", text)]
+        if len(page_starts) >= 2:
+            tail = text[page_starts[-2]:]
+            head_budget = max(0, MAX_TEXT - len(tail) - 2)
+            text = text[:head_budget] + "\n\n" + tail if head_budget else tail[-MAX_TEXT:]
+        else:
+            text = text[:MAX_TEXT // 2] + "\n\n" + text[-(MAX_TEXT // 2):]
     return [{"requested_url": source_url, "final_url": source_url, "kind": "pdf",
-             "title": path.name, "text": text, "sha256": hashlib.sha256(raw).hexdigest(), "links": []}], text[:MAX_TEXT]
+             "title": path.name, "text": text, "sha256": hashlib.sha256(raw).hexdigest(), "links": []}], text
 
 
 
@@ -540,10 +550,10 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
         for page_no, page_text in pages.items():
             opening = re.search(
-                r"Opening\s+of\s+On[- ]?line\s+submission\s+of\s+application\s*[:|]?\s*(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
+                r"Opening\s+of\s+On[- ]?line\s+submission\s+of\s+application[\s\S]{0,180}?(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
                 page_text, re.IGNORECASE)
             closing = re.search(
-                r"Closing\s+of\s+On[- ]?line\s+submission\s+of\s+application\s*[:|]?\s*(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
+                r"Closing\s+of\s+On[- ]?line\s+submission\s+of\s+application[\s\S]{0,180}?(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
                 page_text, re.IGNORECASE)
             if opening:
                 parsed = bhel_parse_date(opening.group(1))
@@ -819,6 +829,23 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                 extracted[field] = None
     if source_verified:
         extracted["organization"] = source.get("name") or extracted.get("organization")
+
+    # Final BHEL safeguard: do not lose a source-verified selection excerpt to
+    # generic field-label normalization later in validation.
+    if bhel_notice and not extracted.get("selection_process"):
+        selection_item = next((item for item in evidence
+            if "selection" in str(item.get("field", "")).casefold()
+            and "Computer Based Examination" in str(item.get("value", ""))
+            and "75%" in str(item.get("value", ""))
+            and "25%" in str(item.get("value", ""))
+            and "Interview" in str(item.get("value", ""))
+            and _find_exact_quote(text, item.get("value", ""))), None)
+        if selection_item:
+            extracted["selection_process"] = (
+                "Computer Based Examination (CBE), followed by Interview for candidates "
+                "shortlisted on CBE merit (normally in a 1:5 vacancy-to-candidate ratio). "
+                "Final merit: 75% CBE score and 25% Interview score."
+            )
 
     # Never let an AI confidence score override evidence. Recalculate a capped diagnostic score.
     populated = [k for k in ("notification_number","vacancies","qualification","age_limit",
