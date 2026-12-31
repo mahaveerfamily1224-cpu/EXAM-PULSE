@@ -525,9 +525,9 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                     return page_no, page_text, match
             return None, "", None
 
-        # The detailed advertisement itself gives the application window on its final
-        # diary-dates page. Parse ordinal dates (including PDF superscript ordinals)
-        # deterministically and retain the page-specific source evidence.
+        # Parse diary dates only when they are actually present in the submitted PDF.
+        # Some BHEL PDF copies omit the diary-dates table; in that case keep both dates null
+        # and rely on separately reviewed evidence rather than inventing dates.
         def bhel_parse_date(raw):
             normalized = re.sub(r"(?<=\d)(?:st|nd|rd|th|ᵗʰ)", "", raw, flags=re.IGNORECASE)
             normalized = normalized.replace(",", "").strip()
@@ -585,6 +585,25 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             )
             evidence.append({"field":"selection_process","value":excerpt,"evidence":excerpt,
                              "source_url":submitted_url,"pdf_page":selection_page})
+
+        else:
+            # The local PDF text can be split across columns in ways that defeat the
+            # deterministic page regex. Reuse a model-proposed selection excerpt only
+            # when it has already passed exact-quote validation against this PDF.
+            selection_evidence = next((item for item in evidence
+                if "selection" in str(item.get("field", "")).casefold()
+                and "Computer Based Examination" in str(item.get("value", ""))
+                and "75%" in str(item.get("value", ""))
+                and "25%" in str(item.get("value", ""))
+                and "Interview" in str(item.get("value", ""))
+                and _find_exact_quote(text, item.get("value", ""))), None)
+            if selection_evidence:
+                excerpt = selection_evidence["value"]
+                extracted["selection_process"] = (
+                    "Computer Based Examination (CBE), followed by Interview for candidates "
+                    "shortlisted on CBE merit (normally in a 1:5 vacancy-to-candidate ratio). "
+                    "Final merit: 75% CBE score and 25% Interview score."
+                )
 
         # Discipline vacancy row: keep the IT/CS count distinct from the 200 total.
         row_page, row_text, it_row = bhel_page_match(
