@@ -16,8 +16,8 @@ class ParseIssueIntakeTests(unittest.TestCase):
 
     def test_parses_github_issue_pdf_attachment(self):
         body = (
-            "### Official job URL\\n\\nhttps://www.tnpsc.gov.in/notice\\n\\n"
-            "### Source ID (optional)\\n\\ntnpsc\\n\\n"
+            "### Official job URL\n\nhttps://www.tnpsc.gov.in/notice\n\n"
+            "### Source ID (optional)\n\ntnpsc\n\n"
             "[Official notification](https://github.com/user-attachments/files/123456/notice.pdf)"
         )
         self.assertEqual(
@@ -28,8 +28,8 @@ class ParseIssueIntakeTests(unittest.TestCase):
 
     def test_attachment_from_untrusted_host_is_not_extracted(self):
         body = (
-            "### Official job URL\\n\\nhttps://www.tnpsc.gov.in/notice\\n\\n"
-            "### Source ID (optional)\\n\\ntnpsc\\n\\n"
+            "### Official job URL\n\nhttps://www.tnpsc.gov.in/notice\n\n"
+            "### Source ID (optional)\n\ntnpsc\n\n"
             "[PDF](https://example.com/notice.pdf)"
         )
         self.assertEqual(parse_issue_details(payload(body=body))[2], "")
