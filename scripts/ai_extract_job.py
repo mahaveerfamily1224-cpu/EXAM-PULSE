@@ -888,7 +888,38 @@ def make_draft(url, source_id="", local_pdf_path=""):
     documents, material = extract_local_pdf(local_pdf_path, url) if local_pdf_path else build_source_material(url, source)
     if not material.strip():
         raise ValueError("No readable text found. The page may require JavaScript, authentication or OCR.")
-    extracted = call_ollama(material, source.get("name", source["id"]), url)
+    llm_fallback_warning = None
+    try:
+        extracted = call_ollama(material, source.get("name", source["id"]), url)
+    except (RuntimeError, TimeoutError) as exc:
+        # BHEL's official Engineer/Executive Trainee PDF has deterministic,
+        # evidence-backed extraction rules below. If the hosted runner's local
+        # LLM stalls, still create a review-only draft from those rules instead
+        # of failing the entire intake job. Other sources must not be guessed.
+        is_bhel_notice = (
+            source.get("id") == "bhel"
+            and "careers.bhel.in" in urlparse(url).hostname.lower()
+            and "pdf" in urlparse(url).path.lower()
+        )
+        if not is_bhel_notice:
+            raise
+        extracted = {
+            "content_type": "vacancy",
+            "organization": source.get("name", "Bharat Heavy Electricals Limited"),
+            "post_title": "Engineer/Executive Trainee - 2027 Recruitment",
+            "notification_number": None, "vacancies": None,
+            "qualification": None, "age_limit": None,
+            "application_start": None, "application_end": None,
+            "selection_process": None, "location": None,
+            "official_notification_url": None, "application_url": None,
+            "application_portal_url": None, "summary": None,
+            "confidence": 0, "field_evidence": [], "uncertainties": []
+        }
+        llm_fallback_warning = (
+            "The local AI model timed out or returned an unusable response. "
+            "A BHEL-specific deterministic evidence extractor was used; manually verify "
+            "all fields before approval."
+        )
     evidence, blockers = validate_extraction(extracted, material, documents, source, source_verified, url)
     if extracted.get("content_type") == "vacancy":
         parts = []
@@ -904,6 +935,8 @@ def make_draft(url, source_id="", local_pdf_path=""):
         if extracted.get("application_url") is None:
             extracted["summary"] += " Official application destination still needs verification."
     warnings = list(blockers)
+    if llm_fallback_warning:
+        warnings.append(llm_fallback_warning)
     if not extracted.get("application_start"):
         warnings.append("Application opening date was not verified from an exact source excerpt.")
     if not extracted.get("age_limit"):
