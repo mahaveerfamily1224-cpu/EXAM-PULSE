@@ -1,5 +1,36 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T00:00:00+05:30",
-  "jobs": []
+  "generated_at": "2026-12-31T18:46:00+05:30",
+  "jobs": [
+    {
+      "id": "bank-of-maharashtra-generalist-officer-scale-ii-2026-27",
+      "organization": "Bank of Maharashtra",
+      "post_title": "Generalist Officer (Scale II)",
+      "region": "IN",
+      "category": "banking",
+      "source_id": "bank-of-maharashtra",
+      "source_type": "official",
+      "notification_number": "AX1/HRM/Generalist Officer/Phase II/2026-27",
+      "official_notification_url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fab52346-67ac-440d-9e30-d841432bd9bd.pdf",
+      "application_url": "https://ibpsreg.ibps.in/bomgeooct26/",
+      "application_start": "2026-12-16",
+      "application_end": "2026-12-31",
+      "vacancies": 500,
+      "qualification_summary": "Bachelor’s degree / Integrated Dual Degree in any discipline from a Government of India-recognized University/Institute or Chartered Accountant. Desirable: CMA / CFA / ICWA. Mandatory experience: 3 years post-qualification experience as an officer in a Scheduled Public Sector Bank or Scheduled Private Sector Bank. Credit / Branch Head / In-charge experience is preferable. Age: 22–35 years as on 31.10.2026, with applicable category relaxations.",
+      "qualification_level": "Graduate / CA",
+      "location": "All India",
+      "selection_process": "Online Test, Screening and Interview",
+      "salary": "₹64,820–₹93,960 pay scale",
+      "age_limit": "22–35 years as on 31.10.2026; category-wise relaxations as per official notification",
+      "application_fee": "₹1,180 for UR/EWS/OBC; ₹118 for SC/ST/PwBD",
+      "status": "published",
+      "last_checked_at": "2026-12-31T18:46:00+05:30",
+      "verified_at": "2026-12-31T18:46:00+05:30",
+      "reviewed_by": "Manual verification against Bank of Maharashtra official notification",
+      "verification_checklist": true,
+      "summary_en": "500 permanent Generalist Officer (Scale II) vacancies. Any-discipline degree or CA plus 3 years’ post-qualification officer experience in a Scheduled Public/Private Sector Bank is required. Pay scale ₹64,820–₹93,960. Applications close 31 December 2026.",
+      "data_note": "Official notification AX1/HRM/Generalist Officer/Phase II/2026-27 dated 15.12.2026 states applications are open from 16.12.2026 to 31.12.2026. The 14.01.2027 closing date in the supplied third-party text conflicts with the official notification and is not used.",
+      "publication_mode": "manual"
+    }
+  ]
 }
