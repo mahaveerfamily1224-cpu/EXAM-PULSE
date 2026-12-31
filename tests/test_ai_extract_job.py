@@ -156,26 +156,27 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(any(x["field"]=="vacancies" for x in evidence))
 
     def test_bhel_it_cs_table_extracts_discipline_specific_qualification_age_and_location(self):
+        # Mirror the actual PDF layout: vacancy breakup on page 1, job specifications
+        # on page 2, and equivalent IT/CS qualifications on page 3.
         material = (
-            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
-            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
-            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\n"
-            "IT/CS 4 1 3 1 1 10 - Delhi\n"
-            "Job Specifications: Position Educational Qualifications Upper Age Limit (years) "
-            "(as on 01/11/2026)\n"
-            "Engineer Trainee in (Mechanical/Electrical/Electronics/Civil/ IT or CS)\n"
+            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\\n"
+            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\\n"
+            "IT/CS 4 1 3 1 1 10 - Delhi\\n"
+            "[PDF page 2]\\nJOB SPECIFICATIONS\\n"
+            "Engineer Trainee in (Mechanical/Electrical/Electronics/Civil/ IT or CS)\\n"
             "Full-Time Bachelor’s Degree in Engineering /Technology or Five-year integrated "
             "Master’s degree or Dual Degree programme in Engineering or Technology in the "
             "disciplines of Mechanical or Electrical or Electronics or Civil or IT/CS "
-            "Engineering from a recognized Indian University/ Institute*\n"
-            "27 Years (Candidates born before 01/11/1999 are not eligible to apply)\n"
+            "Engineering from a recognized Indian University/ Institute*\\n"
+            "27 Years (Candidates born before 01/11/1999 are not eligible to apply)\\n"
             "29 Years for candidates having two years’ full time Post Graduation in Engineering "
-            "or Business Administration/Management\n"
-            "[PDF page 2]\nEquivalent Qualifications in Mechanical/Electrical/Electronics/Civil/ IT or CS\n"
+            "or Business Administration/Management\\n"
+            "[PDF page 3]\\nEquivalent Qualifications in Mechanical/Electrical/Electronics/Civil/ IT or CS\\n"
             "IT /CS (Candidates having qualification in the equivalent Engineering as listed may "
-            "appear for Examination for IT/CS)\n1. Information Technology\n"
-            "2. Computer Science and Engineering\n3. Software Engineering\n"
-            "4. Artificial Intelligence and Machine Learning\n"
+            "appear for Examination for IT/CS)\\n1. Information Technology\\n"
+            "2. Computer Science and Engineering\\n3. Software Engineering\\n"
+            "4. Artificial Intelligence and Machine Learning\\n"
             "5. Artificial Intelligence (AI) and Data Science"
         )
         extracted = {"content_type":"vacancy","organization":None,"post_title":"Engineer/Executive Trainee- 2027 Recruitment",
@@ -195,9 +196,11 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertIn("Bachelor's degree",extracted["qualification"])
         self.assertIn("Software Engineering",extracted["qualification"])
         self.assertEqual(extracted["location"],"Delhi")
-        self.assertTrue(any(x["field"]=="qualification" for x in evidence))
-        self.assertTrue(any(x["field"]=="age_limit" for x in evidence))
-        self.assertTrue(any(x["field"]=="location" for x in evidence))
+        self.assertEqual(extracted["discipline_vacancies"],{"IT/CS":10})
+        self.assertTrue(any(x["field"]=="qualification" and x["pdf_page"]==2 for x in evidence))
+        self.assertTrue(any(x["field"]=="qualification" and x["pdf_page"]==3 for x in evidence))
+        self.assertTrue(any(x["field"]=="age_limit" and x["pdf_page"]==2 for x in evidence))
+        self.assertTrue(any(x["field"]=="location" and x["pdf_page"]==1 for x in evidence))
 
     def test_form_or_url_identifier_is_never_a_vacancy_count(self):
         material = "https://example.gov.in/forms/103379/Index.html\\nRegistration ID 103379"
