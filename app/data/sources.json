@@ -2430,7 +2430,7 @@
     {
       "id": "upsc",
       "name": "Union Public Service Commission",
-      "category": "banking",
+      "category": "central",
       "source_type": "official_portal",
       "enabled": true,
       "recruitment_url": "https://upsc.gov.in/",
