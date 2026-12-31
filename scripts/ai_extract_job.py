@@ -510,8 +510,11 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     # discipline table on page 1, job specifications on page 2 and equivalent
     # qualifications on page 3. Search each page independently rather than
     # assuming all table text is on page 1/2.
+    source_name = str(source.get("name", "")).casefold()
+    is_bhel_source = ("bharat heavy electricals" in source_name
+                      or "bharat heavy electricals limited" in text.casefold())
     bhel_notice = bool(re.search(r"\bAdvt\.\s*02/2026\b", text, re.IGNORECASE)
-                       and "bharat heavy electricals limited" in text.casefold()
+                       and is_bhel_source
                        and re.search(r"Engineer/Executive Trainee", text, re.IGNORECASE))
     if bhel_notice:
         def bhel_page_match(pattern, flags=re.IGNORECASE):
