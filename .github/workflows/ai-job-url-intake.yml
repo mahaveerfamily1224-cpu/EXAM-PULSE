@@ -129,7 +129,7 @@ jobs:
               ['Vacancies', x.vacancies], ['Qualification', x.qualification], ['Age limit', x.age_limit],
               ['Application start', x.application_start], ['Application end', x.application_end],
               ['Selection process', x.selection_process], ['Location', x.location],
-              ['Official notification', x.official_notification_url], ['Official Apply URL', x.application_url],
+              ['Official notification', x.official_notification_url], ['Official recruitment portal', x.application_portal_url], ['Direct Apply URL', x.application_url],
               ['Evidence confidence', (x.confidence ?? 0) + '/100']
             ];
             const clean = value => String(value ?? 'Not verified').replace(/[\r\n|]/g, ' ').slice(0, 500);
