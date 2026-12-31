@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T15:11:18.848128+05:30",
-  "last_source_check_at": "2026-12-31T15:11:18.848128+05:30",
+  "generated_at": "2026-12-31T16:21:14.933120+05:30",
+  "last_source_check_at": "2026-12-31T16:21:14.933120+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -560,6 +560,32 @@
       "publication_mode": "automatic",
       "summary_en": "NOTIFICATION CRP PO/MT -XVI COMMON RECRUITMENT PROCESS (CRP) FOR RECRUITMENT OF PROBATIONARY OFFICERS/MANAGEMENT TRAINEES IN PARTICIPATING BANKS (Vacancies of 2027-28) Official. Check the official notification and application portal for complete details.",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
+    },
+    {
+      "id": "manual-madras-hc-direct-recruitment-2026-junior-transcriptor-photocopier-operator",
+      "organization": "HIGH COURT OF MADRAS",
+      "post_title": "Direct Recruitment 2026 — Junior Transcriptor, Photocopier Operator, Transport Assistant / Chauffeur and Bearer",
+      "region": "TN",
+      "category": "central",
+      "source_id": "madras-hc",
+      "source_type": "official",
+      "notification_number": "212/2026",
+      "official_notification_url": "https://www.mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor,%20Bearer,%20Transport%20Assistant%20-2026.pdf",
+      "application_url": "https://www.mhc.tn.gov.in",
+      "application_end": "2027-01-27",
+      "vacancies": 143,
+      "qualification_summary": "Junior Transcriptor: recognised bachelor degree plus Higher Grade Tamil and English typewriting and Computer on Office Automation (or approved equivalent exemption). Photocopier Operator: recognised bachelor degree. Transport Assistant / Chauffeur: 10th standard or equivalent with valid LMV driving licence. Bearer: 8th standard or equivalent with Tamil and another language plus 2 years relevant experience, or approved catering/hotel qualification with 2 years experience.",
+      "qualification_level": "8th to graduate, post-specific",
+      "location": "Madras High Court Principal Seat; Madurai Bench; Tamil Nadu State Judicial Academy and regional centres",
+      "selection_process": "Junior Transcriptor: written examination and skill test. Photocopier Operator: written examination and skill test. Transport Assistant / Chauffeur: written examination and practical test. Bearer: written examination, skill test and viva-voce.",
+      "status": "published",
+      "last_checked_at": "2026-12-31T16:21:14.852633+05:30",
+      "verified_at": "2026-12-31T16:21:14.852633+05:30",
+      "reviewed_by": "Manual official-source check by mahaveerfamily1224-cpu",
+      "verification_checklist": true,
+      "summary_en": "Madras High Court Notification 212/2026: 143 vacancies across Junior Transcriptor (113), Transport Assistant / Chauffeur (25), Photocopier Operator (4), and Bearer (1). Applications close 27 January 2027.",
+      "data_note": "Manually entered after checking the official notification and application portal.",
+      "publication_mode": "manual"
     }
   ]
 }
