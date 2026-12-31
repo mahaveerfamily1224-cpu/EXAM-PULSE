@@ -608,27 +608,26 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         # PDF text extraction may normalize table/column whitespace differently from
         # the model's quote. If the model identifies a selection page, independently
         # confirm the decisive terms on that same page and cite the page text itself.
-        if not extracted.get("selection_process"):
-            selection_page_evidence = next((item for item in (extracted.get("field_evidence") or [])
-                if "selection" in str(item.get("field", "")).casefold()
-                and isinstance(item.get("pdf_page"), int)
-                and item.get("pdf_page") in pages), None)
-            if selection_page_evidence:
-                page_no = selection_page_evidence["pdf_page"]
-                page_text = pages[page_no]
-                page_upper = page_text.upper()
-                if ("SELECTION PROCESS" in page_upper
-                        and "COMPUTER BASED EXAMINATION" in page_upper
-                        and "75%" in page_text and "25%" in page_text
-                        and "INTERVIEW" in page_upper):
-                    excerpt = page_text.strip()
-                    extracted["selection_process"] = (
-                        "Computer Based Examination (CBE), followed by Interview for candidates "
-                        "shortlisted on CBE merit (normally in a 1:5 vacancy-to-candidate ratio). "
-                        "Final merit: 75% CBE score and 25% Interview score."
-                    )
-                    evidence.append({"field":"selection_process","value":excerpt,"evidence":excerpt,
-                                     "source_url":submitted_url,"pdf_page":page_no})
+        selection_page_evidence = next((item for item in (extracted.get("field_evidence") or [])
+            if "selection" in str(item.get("field", "")).casefold()
+            and isinstance(item.get("pdf_page"), int)
+            and item.get("pdf_page") in pages), None)
+        if selection_page_evidence:
+            page_no = selection_page_evidence["pdf_page"]
+            page_text = pages[page_no]
+            page_upper = page_text.upper()
+            if ("SELECTION PROCESS" in page_upper
+                    and "COMPUTER BASED EXAMINATION" in page_upper
+                    and "75%" in page_text and "25%" in page_text
+                    and "INTERVIEW" in page_upper):
+                excerpt = page_text.strip()
+                extracted["selection_process"] = (
+                    "Computer Based Examination (CBE), followed by Interview for candidates "
+                    "shortlisted on CBE merit (normally in a 1:5 vacancy-to-candidate ratio). "
+                    "Final merit: 75% CBE score and 25% Interview score."
+                )
+                evidence.append({"field":"selection_process","value":excerpt,"evidence":excerpt,
+                                 "source_url":submitted_url,"pdf_page":page_no})
 
         # Discipline vacancy row: keep the IT/CS count distinct from the 200 total.
         row_page, row_text, it_row = bhel_page_match(
