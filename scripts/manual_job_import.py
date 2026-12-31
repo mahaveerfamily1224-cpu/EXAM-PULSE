@@ -7,6 +7,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 INCOMING = ROOT / "job.json"
 CANONICAL = ROOT / "data/jobs.json"
+UPDATES_INPUT = ROOT / "job.json"
+UPDATES_CANONICAL = ROOT / "data/exam-updates.json"
 
 
 def load_records(path):
