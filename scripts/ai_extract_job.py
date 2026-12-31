@@ -529,7 +529,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         # diary-dates page. Parse ordinal dates (including PDF superscript ordinals)
         # deterministically and retain the page-specific source evidence.
         def bhel_parse_date(raw):
-            normalized = re.sub(r"(?<=\\d)(?:st|nd|rd|th|ᵗʰ)", "", raw, flags=re.IGNORECASE)
+            normalized = re.sub(r"(?<=\d)(?:st|nd|rd|th|ᵗʰ)", "", raw, flags=re.IGNORECASE)
             normalized = normalized.replace(",", "").strip()
             for fmt in ("%d %B %Y", "%d %b %Y"):
                 try:
@@ -540,10 +540,10 @@ def validate_extraction(extracted, material, documents, source, source_verified,
 
         for page_no, page_text in pages.items():
             opening = re.search(
-                r"Opening\\s+of\\s+On[- ]?line\\s+submission\\s+of\\s+application\\s*[:|]?\\s*(\\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\\s+[A-Za-z]{3,9},?\\s+\\d{4})",
+                r"Opening\s+of\s+On[- ]?line\s+submission\s+of\s+application\s*[:|]?\s*(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
                 page_text, re.IGNORECASE)
             closing = re.search(
-                r"Closing\\s+of\\s+On[- ]?line\\s+submission\\s+of\\s+application\\s*[:|]?\\s*(\\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\\s+[A-Za-z]{3,9},?\\s+\\d{4})",
+                r"Closing\s+of\s+On[- ]?line\s+submission\s+of\s+application\s*[:|]?\s*(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
                 page_text, re.IGNORECASE)
             if opening:
                 parsed = bhel_parse_date(opening.group(1))
@@ -574,8 +574,8 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         # Selection process is explicitly described in the BHEL-specific section.
         selection_page, selection_text, selection_match = bhel_page_match(
             r"Candidates interested in joining BHEL as Engineer/Executive Trainee"
-            r"[\\s\\S]{0,1200}?75% weightage to Computer Based Examination Score"
-            r"[\\s\\S]{0,180}?25% weightage to Interview Score")
+            r"[\s\S]{0,1200}?75% weightage to Computer Based Examination Score"
+            r"[\s\S]{0,180}?25% weightage to Interview Score")
         if selection_match:
             excerpt = selection_match.group(0).strip()
             extracted["selection_process"] = (
