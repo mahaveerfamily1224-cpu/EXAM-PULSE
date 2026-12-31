@@ -1,12 +1,19 @@
-# Official PDF input for AI draft workflow
+# Official PDF fallback for AI draft intake
 
-When an official recruitment portal blocks GitHub Actions with HTTP 403:
+Use this path when the official recruiting portal blocks the GitHub Actions runner or the URL fetch times out.
 
-1. Download the official notification PDF in your browser.
-2. Upload the PDF into this `incoming/` folder using GitHub's Add file > Upload files.
-3. Commit the upload to the `main` branch.
-4. Open Actions > EXAM PULSE AI draft from official URL > Run workflow.
-5. Enter the canonical official notification URL, the registered source ID (for BHEL: `bhel`), and the repository-relative PDF path, for example `incoming/bhel-et-notification.pdf`.
-6. Leave the PDF path blank only when you want the workflow to fetch the URL directly.
+1. Open the official recruiting authority website in your browser and download the official notification PDF.
+2. In this repository, open the incoming/ folder and choose Add file → Upload files.
+3. Upload the PDF (maximum 12 MB), then commit it to the main branch. Use a clear filename, for example tnpsc-group4-notice.pdf.
+4. Open Actions → EXAM PULSE AI draft from official URL → Run workflow.
+5. Enter the canonical official URL and the registered source ID (for TNPSC, use tnpsc).
+6. In local_pdf_path, enter the exact repository path, for example incoming/tnpsc-group4-notice.pdf.
+7. Run the workflow. It reads the committed PDF instead of trying to download it, then creates a review-only AI draft.
+8. Inspect the extracted values and field evidence. Do not approve missing or unsupported facts. Publication still requires the separate owner approval step.
 
-The PDF must be under 12 MB and contain selectable text. Scanned-image OCR is not supported yet. The workflow only creates a review artifact; it never publishes automatically. Remove the uploaded PDF from the repository after processing if you do not want to keep it there.
+Important limitations:
+- The PDF must contain selectable text. Scanned-image OCR is not supported by this workflow.
+- A PDF upload does not make the source trusted. The source ID must resolve to an enabled official portal and the URL must match its registered domain.
+- The workflow creates a draft only; it does not automatically publish a vacancy.
+- Issue attachments are not currently consumed by the issue-intake workflow. Upload the PDF to incoming/ and use the workflow-dispatch method above.
+- Remove the committed PDF from the repository after processing if you do not want to retain it. Do not upload candidate-specific hall tickets or documents containing personal information.
