@@ -333,17 +333,17 @@ class AiExtractJobTests(unittest.TestCase):
 
     def test_bhel_dates_selection_and_portal_are_extracted_separately(self):
         material = (
-            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
-            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\\n"
-            "Recruitment of 200 Engineer/Executive Trainees\\nIT/CS 4 1 3 1 1 10 - Delhi\\n"
-            "[PDF page 5]\\nBHEL SELECTION PROCESS (For Engineer/Executive Trainees):\\n"
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
+            "Recruitment of 200 Engineer/Executive Trainees\nIT/CS 4 1 3 1 1 10 - Delhi\n"
+            "[PDF page 5]\nBHEL SELECTION PROCESS (For Engineer/Executive Trainees):\n"
             "Candidates interested in joining BHEL as Engineer/Executive Trainee will have to appear for a "
             "Computer Based Examination (CBE). Based on the CBE Marks and requirement, candidates will be "
             "shortlisted for Interview in order of merit in ratio of 1:5 to the number of vacancies in each "
             "discipline and Category. The final merit list shall be prepared on the basis of 75% weightage to "
-            "Computer Based Examination Score and 25% weightage to Interview Score.\\n"
-            "[PDF page 7]\\nThe submission of applications will be ONLINE only through our website "
-            "https://careers.bhel.in.\\nDIARY DATES: Opening of On-line submission of application "
+            "Computer Based Examination Score and 25% weightage to Interview Score.\n"
+            "[PDF page 7]\nThe submission of applications will be ONLINE only through our website "
+            "https://careers.bhel.in.\nDIARY DATES: Opening of On-line submission of application "
             "25th November, 2026 at 10:00 AM. Closing of On-line submission of application "
             "28th December, 2026 at 11:45 PM."
         )
