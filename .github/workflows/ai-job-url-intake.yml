@@ -2,7 +2,7 @@ name: EXAM PULSE - AI Job URL Intake
 
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
 
 permissions:
   contents: write
@@ -29,6 +29,13 @@ jobs:
       - name: Validate and read submitted URL
         id: intake
         run: python scripts/parse_issue_intake.py --event "$GITHUB_EVENT_PATH" --github-output "$GITHUB_OUTPUT"
+      - name: Download and validate optional issue PDF attachment
+        if: steps.intake.outputs.pdf_attachment_url != ''
+        env:
+          PDF_ATTACHMENT_URL: \${{ steps.intake.outputs.pdf_attachment_url }}
+          ISSUE_NUMBER: \${{ github.event.issue.number }}
+        run: |
+          python scripts/download_issue_pdf.py --url "$PDF_ATTACHMENT_URL" --out ".intake-tmp/issue-\${ISSUE_NUMBER}.pdf"
       - name: Install local Ollama runtime
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
@@ -42,10 +49,20 @@ jobs:
         run: ollama pull qwen2.5:3b
       - name: Extract official notice into review-only draft
         env:
-          OFFICIAL_URL: ${{ steps.intake.outputs.official_url }}
-          SOURCE_ID: ${{ steps.intake.outputs.source_id }}
+          OFFICIAL_URL: \${{ steps.intake.outputs.official_url }}
+          SOURCE_ID: \${{ steps.intake.outputs.source_id }}
+          PDF_ATTACHMENT_URL: \${{ steps.intake.outputs.pdf_attachment_url }}
+          ISSUE_NUMBER: \${{ github.event.issue.number }}
           OLLAMA_MODEL: qwen2.5:3b
-        run: python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
+        run: |
+          if [ -n "$PDF_ATTACHMENT_URL" ]; then
+            python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --local-pdf ".intake-tmp/issue-\${ISSUE_NUMBER}.pdf" --out ai-draft.json
+          else
+            python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
+          fi
+      - name: Remove ephemeral issue PDF
+        if: always()
+        run: rm -rf .intake-tmp
       - name: Persist review draft and newly discovered source candidate
         if: always()
         env:
@@ -83,14 +100,14 @@ jobs:
               '',
               '**No vacancy was published.** The submitted URL passed intake validation, but extraction did not produce a review draft. Check the workflow log to distinguish source-network access from parsing or model errors.',
               '',
-              '### Supported PDF fallback',
+              '### Supported PDF attachment fallback',
               '1. Download the official notification PDF from the recruiting authority in your browser.',
-              '2. Upload it to the repository incoming/ folder and commit it to main (under 12 MB; selectable PDF text is required).',
-              '3. Open Actions → EXAM PULSE AI draft from official URL → Run workflow.',
-              '4. Enter the canonical official URL, registered source ID, and repository path such as incoming/notice.pdf in local_pdf_path.',
+              '2. Attach the PDF directly to this GitHub intake issue (drag it into the issue description or add it in an edit). Keep it under 12 MB; selectable PDF text is required.',
+              '3. If this issue is already open, save an edit after adding the attachment; the issue-edited event retries extraction automatically.',
+              '4. The workflow downloads the attachment to temporary runner storage and uses it instead of fetching the blocked portal.',
               '5. Review the generated draft and source evidence. It is not published until separately approved.',
               '',
-              'The issue-intake workflow does not currently process PDF attachments added directly to an issue. Use the workflow-dispatch fallback above.',
+              'The attachment is deleted from temporary runner storage after extraction and is not committed to the repository.',
               'A fetch failure is not proof that the recruitment notice is invalid. Never approve a draft without checking the official notification and application link.'
             ].join('\\n');
             await github.rest.issues.createComment({
