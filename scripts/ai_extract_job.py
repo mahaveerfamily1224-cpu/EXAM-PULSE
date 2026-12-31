@@ -509,8 +509,8 @@ def validate_extraction(extracted, material, documents, source, source_verified,
     # BHEL Engineer/Executive Trainee PDF: extract the discipline-specific IT/CS
     # eligibility row from the official table text. Do not flatten unrelated disciplines.
     bhel_notice = bool(re.search(r"\bAdvt\.\s*02/2026\b", text, re.IGNORECASE)
-                       and "Bharat Heavy Electricals Limited" in text
-                       and "Engineer/Executive Trainee" in text)
+                       and "bharat heavy electricals limited" in text.casefold()
+                       and re.search(r"Engineer/Executive Trainee", text, re.IGNORECASE))
     if bhel_notice:
         page_one = pages.get(1, "")
         page_two = pages.get(2, "")
