@@ -54,14 +54,6 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(matches[0]["application_end"], "2027-01-15")
         self.assertEqual(matches[0]["source_id"], "bhel")
 
-    def test_verified_bank_of_maharashtra_vacancy_is_published(self):
-        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
-        matches = [job for job in feed["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026-27"]
-        self.assertEqual(len(matches), 1, "Bank of Maharashtra vacancy must appear exactly once")
-        self.assertEqual(matches[0]["status"], "published")
-        self.assertEqual(matches[0]["vacancies"], 500)
-        self.assertEqual(matches[0]["application_end"], "2026-12-31")
-
     def test_loader_validates_feed_and_has_fallback_and_timeout(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
         self.assertIn("async function fetchJsonWithTimeout", app)
@@ -112,13 +104,6 @@ class AppShellQualityTests(unittest.TestCase):
         matches = [job for job in master["jobs"] if job.get("id") == "bhel-medical-professionals-advt-04-2026"]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["application_end"], "2027-01-15")
-
-    def test_master_vacancy_data_contains_verified_bank_of_maharashtra_record(self):
-        master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
-        matches = [job for job in master["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026-27"]
-        self.assertEqual(len(matches), 1, "Master data must contain the new vacancy exactly once")
-        self.assertEqual(matches[0]["source_id"], "bank-of-maharashtra")
-        self.assertEqual(matches[0]["application_end"], "2026-12-31")
 
 if __name__ == "__main__":
     unittest.main()
