@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T21:13:36.377373+05:30",
-  "last_source_check_at": "2026-12-30T21:13:36.377373+05:30",
+  "generated_at": "2026-12-31T12:13:42.661699+05:30",
+  "last_source_check_at": "2026-12-31T12:13:42.661699+05:30",
   "jobs": [
     {
       "id": "upsc-cds-i-2027",
@@ -535,6 +535,30 @@
       "last_checked_at": "2026-12-28T10:18:01.960011+00:00",
       "publication_mode": "automatic",
       "summary_en": "Recruitment for the post of Officer (Finance) E1 Grade function mypopup(url,width,height) { width=window.screen.width; height=window.screen.height; mywindow = window.open. Check the official notification and application portal for complete details.",
+      "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
+    },
+    {
+      "id": "official-ibps-notification-crp-po-mt-xvi-common-recruitment-process-crp-for-re",
+      "organization": "Institute of Banking Personnel Selection",
+      "post_title": "NOTIFICATION CRP PO/MT -XVI COMMON RECRUITMENT PROCESS (CRP) FOR RECRUITMENT OF PROBATIONARY OFFICERS/MANAGEMENT TRAINEES IN PARTICIPATING BANKS (Vacancies of 2027-28) Official",
+      "region": "IN",
+      "category": "banking",
+      "source_id": "ibps",
+      "source_type": "official",
+      "official_notification_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+      "application_url": "https://ibpsreg.ibps.in/cabocdonov26/",
+      "application_start": null,
+      "application_end": "2027-07-20",
+      "last_date": "2027-07-20",
+      "vacancies": null,
+      "qualification_summary": "See the official recruitment notification for post-wise educational qualification, age and experience criteria.",
+      "qualification_level": "see official notification",
+      "location": "All India",
+      "selection_process": "As specified in the official notification",
+      "status": "published",
+      "last_checked_at": "2026-12-31T06:27:39.030298+00:00",
+      "publication_mode": "automatic",
+      "summary_en": "NOTIFICATION CRP PO/MT -XVI COMMON RECRUITMENT PROCESS (CRP) FOR RECRUITMENT OF PROBATIONARY OFFICERS/MANAGEMENT TRAINEES IN PARTICIPATING BANKS (Vacancies of 2027-28) Official. Check the official notification and application portal for complete details.",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
     }
   ]
