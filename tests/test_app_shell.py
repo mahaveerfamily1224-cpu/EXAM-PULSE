@@ -45,6 +45,15 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
         self.assertIn('ic_launcher_foreground.png', generator)
 
+    def test_bhel_medical_professionals_vacancy_is_published(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in feed["jobs"] if job.get("id") == "bhel-medical-professionals-advt-04-2026"]
+        self.assertEqual(len(matches), 1, "BHEL medical recruitment must appear exactly once")
+        self.assertEqual(matches[0]["status"], "published")
+        self.assertEqual(matches[0]["vacancies"], 33)
+        self.assertEqual(matches[0]["application_end"], "2027-01-15")
+        self.assertEqual(matches[0]["source_id"], "bhel")
+
     def test_verified_bank_of_maharashtra_vacancy_is_published(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
         matches = [job for job in feed["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026-27"]
@@ -97,6 +106,12 @@ class AppShellQualityTests(unittest.TestCase):
         for name in ("profile", "assess", "runMatch", "go", "checkDueReminders"):
             with self.subTest(name=name):
                 self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
+
+    def test_master_data_contains_bhel_medical_recruitment(self):
+        master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in master["jobs"] if job.get("id") == "bhel-medical-professionals-advt-04-2026"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["application_end"], "2027-01-15")
 
     def test_master_vacancy_data_contains_verified_bank_of_maharashtra_record(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
