@@ -1,4 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "jobs": []
+  "jobs": [],
+  "updates": [
+    {
+      "id": "tnpsc-group-4-hall-ticket-2026",
+      "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+      "title": "TNPSC Group 4 Hall Ticket Released",
+      "update_type": "hall_ticket",
+      "notification_number": "11/2026",
+      "release_date": "2026-12-30",
+      "exam_date": "2027-01-10",
+      "exam_time": "9:30 AM – 12:30 PM",
+      "exam_mode": "OMR",
+      "official_url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "download_url": "https://tnpscexams.in/",
+      "status": "published",
+      "region": "TN",
+      "summary_en": "Hall ticket / Memorandum of Admission is available through the TNPSC One Time Registration dashboard. Candidates need their application number and date of birth to access it.",
+      "summary_ta": "TNPSC Group 4 தேர்வுக்கான ஹால் டிக்கெட் வெளியிடப்பட்டுள்ளது. விண்ணப்ப எண் மற்றும் பிறந்த தேதியைப் பயன்படுத்தி OTR Dashboard மூலம் பதிவிறக்கவும்.",
+      "data_note": "Hall-ticket availability and exam date cross-checked against the official TNPSC notifications page. Release date reported as 30-Dec-2026."
+    }
+  ]
 }
