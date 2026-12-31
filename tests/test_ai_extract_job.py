@@ -438,8 +438,7 @@ class AiExtractJobTests(unittest.TestCase):
             "final_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
             "title": "BHEL Detailed Advertisement"
         }]
-        with patch.object(module, "extract_local_pdf", return_value=(documents, material)), \\
-             patch.object(module, "call_ollama", side_effect=TimeoutError("model timed out")):
+        with patch.object(module, "extract_local_pdf", return_value=(documents, material)), patch.object(module, "call_ollama", side_effect=TimeoutError("model timed out")):
             draft = module.make_draft(
                 "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
                 source_id="bhel", local_pdf_path="unused.pdf"
