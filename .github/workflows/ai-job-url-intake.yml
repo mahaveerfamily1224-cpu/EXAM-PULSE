@@ -132,7 +132,7 @@ jobs:
               ['Official notification', x.official_notification_url], ['Official Apply URL', x.application_url],
               ['Evidence confidence', (x.confidence ?? 0) + '/100']
             ];
-            const clean = value => String(value ?? 'Not verified').replace(/[\\r\\n|]/g, ' ').slice(0, 500);
+            const clean = value => String(value ?? 'Not verified').replace(/[\r\n|]/g, ' ').slice(0, 500);
             const table = rows.map(([k,val]) => '| ' + k + ' | ' + clean(val) + ' |').join('\\n');
             const warnings = (v.warnings || []).map(w => '- ' + clean(w)).join('\\n') || '- None';
             const evidence = (x.field_evidence || []).slice(0, 12).map(e =>
