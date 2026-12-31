@@ -7,7 +7,15 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_BYTES = 12 * 1024 * 1024
-ALLOWED_HOSTS = {"github.com", "private-user-images.githubusercontent.com"}
+# GitHub redirects issue-file attachments to its own object host and signed,
+# fixed GitHub-owned S3 buckets. Do not allow arbitrary S3 hosts.
+ALLOWED_HOSTS = {
+    "github.com",
+    "private-user-images.githubusercontent.com",
+    "objects.githubusercontent.com",
+    "github-production-user-asset-6210df.s3.amazonaws.com",
+    "github-production-repository-file-5c1aeb.s3.amazonaws.com",
+}
 ROOT = Path(__file__).resolve().parents[1]
 
 
