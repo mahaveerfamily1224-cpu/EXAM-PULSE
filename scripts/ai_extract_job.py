@@ -651,6 +651,13 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                     and any(phrase in context for phrase in ("apply online", "applications will be online", "submit applications", "online application"))):
                 app_candidates.append(candidate_url)
 
+    # BHEL's PDF says applications are submitted through its website, but the
+    # bare careers homepage is not a verified application form or registration URL.
+    if bhel_notice and app_candidates:
+        candidate_path = urlparse(app_candidates[0]).path.strip("/")
+        if not candidate_path:
+            app_candidates = []
+
     extracted["application_url"] = app_candidates[0] if app_candidates else None
     if app_candidates:
         app_match = re.search(re.escape(app_candidates[0]), text, re.IGNORECASE)
