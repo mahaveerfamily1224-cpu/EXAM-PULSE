@@ -522,7 +522,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                              "source_url":submitted_url,"pdf_page":1})
 
         age_match = re.search(
-            r"Engineer\s+Trainee[\s\S]{0,260}?IT\s+or\s+CS[\s\S]{0,700}?27\s+Years[\s\S]{0,120}?29\s+Years",
+            r"Engineer\s+Trainee[\s\S]{0,2500}?27\s+Years[\s\S]{0,500}?29\s+Years",
             page_one, re.IGNORECASE)
         if age_match:
             excerpt = age_match.group(0).strip()
