@@ -94,7 +94,7 @@ class AiExtractJobTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pending-sources.json"
-            path.write_text('{"sources": []}\\n', encoding="utf-8")
+            path.write_text('{"sources": []}\n', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid JSON in"):
                 module.load_pending_registry(path)
 
@@ -124,9 +124,9 @@ class AiExtractJobTests(unittest.TestCase):
 
     def test_deterministic_validation_derives_bhel_notice_and_blocks_missing_dates(self):
         material = (
-            "[PDF page 1]\\nAdvt. 02/2026\\n"
-            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\\n"
-            "[PDF page 7]\\nThe submission of applications will be ONLINE only through our website https://careers.bhel.in."
+            "[PDF page 1]\nAdvt. 02/2026\n"
+            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\n"
+            "[PDF page 7]\nThe submission of applications will be ONLINE only through our website https://careers.bhel.in."
         )
         source = {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]}
         extracted = {
@@ -166,12 +166,12 @@ class AiExtractJobTests(unittest.TestCase):
             "25% weightage to Interview Score."
         )
         material = (
-            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
-            "Engineer/Executive Trainee recruitment\\nRecruitment of 200 Engineer/Executive Trainees\\n"
-            "[PDF page 4]\\nSELECTION PROCESS\\n" + selection_excerpt + "\\n"
-            "[PDF page 7]\\nDIARY DATES\\n"
-            "Opening of On-line submission of application 25ᵗʰ November, 2026 at 10:00 AM\\n"
-            "Closing of On-line submission of application 28ᵗʰ December, 2026 at 11:45 PM\\n"
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "Engineer/Executive Trainee recruitment\nRecruitment of 200 Engineer/Executive Trainees\n"
+            "[PDF page 4]\nSELECTION PROCESS\n" + selection_excerpt + "\n"
+            "[PDF page 7]\nDIARY DATES\n"
+            "Opening of On-line submission of application 25ᵗʰ November, 2026 at 10:00 AM\n"
+            "Closing of On-line submission of application 28ᵗʰ December, 2026 at 11:45 PM\n"
             "The submission of applications will be ONLINE only through our website "
             "https://careers.bhel.in."
         )
@@ -209,9 +209,9 @@ class AiExtractJobTests(unittest.TestCase):
             root = Path(directory)
             (root / "notice.pdf").write_bytes(b"%PDF-test-content")
             relative = (root / "notice.pdf").relative_to(module.ROOT)
-            long_text = ("[PDF page 1]\\n" + ("opening content " * 1700)
-                         + "\\n[PDF page 6]\\n" + ("middle content " * 500)
-                         + "\\n[PDF page 7]\\nClosing of On-line submission of application "
+            long_text = ("[PDF page 1]\n" + ("opening content " * 1700)
+                         + "\n[PDF page 6]\n" + ("middle content " * 500)
+                         + "\n[PDF page 7]\nClosing of On-line submission of application "
                          "28th December, 2026")
             with patch.object(module, "pdf_text", return_value=long_text):
                 documents, material = module.extract_local_pdf(str(relative), "https://careers.bhel.in/notice.pdf")
@@ -268,7 +268,7 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(any(x["field"]=="location" and x["pdf_page"]==1 for x in evidence))
 
     def test_form_or_url_identifier_is_never_a_vacancy_count(self):
-        material = "https://example.gov.in/forms/103379/Index.html\\nRegistration ID 103379"
+        material = "https://example.gov.in/forms/103379/Index.html\nRegistration ID 103379"
         extracted = {"content_type":"vacancy","vacancies":103379,"field_evidence":[]}
         docs=[]
         evidence, blockers = module.validate_extraction(
@@ -443,9 +443,9 @@ class AiExtractJobTests(unittest.TestCase):
             "carries 75% weightage to Computer Based Examination Score and 25% weightage to Interview Score."
         )
         material = (
-            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
-            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\\n"
-            "[PDF page 5]\\n" + quote
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
+            "[PDF page 5]\n" + quote
         )
         extracted = {
             "content_type":"vacancy","organization":"Bharat Heavy Electricals Limited",
