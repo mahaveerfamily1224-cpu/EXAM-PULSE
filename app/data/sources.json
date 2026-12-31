@@ -200,11 +200,12 @@
       "category": "central-psu",
       "source_type": "official_portal",
       "enabled": true,
-      "recruitment_url": "https://careers.bhel.in/",
+      "recruitment_url": "https://bpl.bhel.com/bplweb_new/careers/index1.html",
       "domain_allowlist": [
-        "careers.bhel.in"
+        "careers.bhel.in",
+        "bpl.bhel.com"
       ],
-      "verification_mode": "automatic_publication"
+      "verification_mode": "manual_review"
     },
     {
       "id": "bihar-police",
