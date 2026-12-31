@@ -45,9 +45,13 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertIn('adaptive_sizes = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}', generator)
         self.assertIn('ic_launcher_foreground.png', generator)
 
-    def test_vacancy_feed_starts_empty_for_fresh_manual_entry(self):
+    def test_verified_bank_of_maharashtra_vacancy_is_published(self):
         feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
-        self.assertEqual(feed["jobs"], [], "Fresh-start release must not show old vacancy listings")
+        matches = [job for job in feed["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026-27"]
+        self.assertEqual(len(matches), 1, "Bank of Maharashtra vacancy must appear exactly once")
+        self.assertEqual(matches[0]["status"], "published")
+        self.assertEqual(matches[0]["vacancies"], 500)
+        self.assertEqual(matches[0]["application_end"], "2026-12-31")
 
     def test_loader_validates_feed_and_has_fallback_and_timeout(self):
         app = (APP / "src/app.js").read_text(encoding="utf-8")
@@ -94,9 +98,12 @@ class AppShellQualityTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(len(re.findall(r"^function " + name + r"\(", app, re.MULTILINE)), 1)
 
-    def test_master_vacancy_data_starts_empty_for_fresh_manual_entry(self):
+    def test_master_vacancy_data_contains_verified_bank_of_maharashtra_record(self):
         master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
-        self.assertEqual(master["jobs"], [], "Master vacancy data must be empty before fresh manual entry")
+        matches = [job for job in master["jobs"] if job.get("id") == "bank-of-maharashtra-generalist-officer-scale-ii-2026-27"]
+        self.assertEqual(len(matches), 1, "Master data must contain the new vacancy exactly once")
+        self.assertEqual(matches[0]["source_id"], "bank-of-maharashtra")
+        self.assertEqual(matches[0]["application_end"], "2026-12-31")
 
 if __name__ == "__main__":
     unittest.main()
