@@ -148,7 +148,7 @@ class AiExtractJobTests(unittest.TestCase):
             extracted, material, documents, source, True, "https://careers.bhel.in/notice.pdf")
         self.assertEqual(extracted["notification_number"],"02/2026")
         self.assertEqual(extracted["vacancies"],200)
-        self.assertEqual(extracted["application_url"],"https://careers.bhel.in")
+        self.assertIsNone(extracted["application_url"])\n        self.assertTrue(any("application destination" in x for x in blockers))
         self.assertIsNone(extracted["age_limit"])
         self.assertIsNone(extracted["application_end"])
         self.assertTrue(any("closing date" in x for x in blockers))
