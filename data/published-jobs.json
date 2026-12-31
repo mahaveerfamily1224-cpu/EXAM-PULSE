@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T13:00:17.198199+05:30",
+  "generated_at": "2026-12-31T15:11:18.848128+05:30",
   "jobs": [
     {
       "id": "tnpsc-cts-non-interview-ii-2026",
@@ -43,7 +43,7 @@
       "source_id": "ibps",
       "source_type": "official",
       "official_notification_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
-      "application_url": "https://ibpsreg.ibps.in/cabocdonov26/",
+      "application_url": "https://ibpsreg.ibps.in/nabsagnov26/",
       "application_start": null,
       "application_end": "2027-07-20",
       "last_date": "2027-07-20",
@@ -53,7 +53,7 @@
       "location": "All India",
       "selection_process": "As specified in the official notification",
       "status": "published",
-      "last_checked_at": "2026-12-31T06:27:39.030298+00:00",
+      "last_checked_at": "2026-12-31T09:24:37.751069+00:00",
       "publication_mode": "automatic",
       "summary_en": "NOTIFICATION CRP PO/MT -XVI COMMON RECRUITMENT PROCESS (CRP) FOR RECRUITMENT OF PROBATIONARY OFFICERS/MANAGEMENT TRAINEES IN PARTICIPATING BANKS (Vacancies of 2027-28) Official. Check the official notification and application portal for complete details.",
       "data_note": "Discovered from an official recruiting authority page. EXAM PULSE does not authenticate the listing; applicants must verify all details in the official notice."
