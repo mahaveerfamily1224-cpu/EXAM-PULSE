@@ -32,10 +32,10 @@ jobs:
       - name: Download and validate optional issue PDF attachment
         if: steps.intake.outputs.pdf_attachment_url != ''
         env:
-          PDF_ATTACHMENT_URL: \${{ steps.intake.outputs.pdf_attachment_url }}
-          ISSUE_NUMBER: \${{ github.event.issue.number }}
+          PDF_ATTACHMENT_URL: ${{ steps.intake.outputs.pdf_attachment_url }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
-          python scripts/download_issue_pdf.py --url "$PDF_ATTACHMENT_URL" --out ".intake-tmp/issue-\${ISSUE_NUMBER}.pdf"
+          python scripts/download_issue_pdf.py --url "$PDF_ATTACHMENT_URL" --out ".intake-tmp/issue-${ISSUE_NUMBER}.pdf"
       - name: Install local Ollama runtime
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
@@ -49,14 +49,14 @@ jobs:
         run: ollama pull qwen2.5:3b
       - name: Extract official notice into review-only draft
         env:
-          OFFICIAL_URL: \${{ steps.intake.outputs.official_url }}
-          SOURCE_ID: \${{ steps.intake.outputs.source_id }}
-          PDF_ATTACHMENT_URL: \${{ steps.intake.outputs.pdf_attachment_url }}
-          ISSUE_NUMBER: \${{ github.event.issue.number }}
+          OFFICIAL_URL: ${{ steps.intake.outputs.official_url }}
+          SOURCE_ID: ${{ steps.intake.outputs.source_id }}
+          PDF_ATTACHMENT_URL: ${{ steps.intake.outputs.pdf_attachment_url }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
           OLLAMA_MODEL: qwen2.5:3b
         run: |
           if [ -n "$PDF_ATTACHMENT_URL" ]; then
-            python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --local-pdf ".intake-tmp/issue-\${ISSUE_NUMBER}.pdf" --out ai-draft.json
+            python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --local-pdf ".intake-tmp/issue-${ISSUE_NUMBER}.pdf" --out ai-draft.json
           else
             python scripts/ai_extract_job.py --url "$OFFICIAL_URL" --source-id "$SOURCE_ID" --out ai-draft.json
           fi
