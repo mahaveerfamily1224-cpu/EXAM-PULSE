@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-31T06:22:41.443610+00:00",
+  "status": "awaiting_human_approval",
+  "publication_enabled": false,
+  "source": {
+    "id": "bhel",
+    "name": "Bharat Heavy Electricals Limited",
+    "category": "central-psu",
+    "verification_status": "verified_official",
+    "trusted_for_automatic_scanning": true
+  },
+  "submitted_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+  "documents": [
+    {
+      "url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+      "kind": "pdf",
+      "title": "issue-15.pdf",
+      "sha256": "5a06b74f3cba0d689230ef130f8ff6a7780943646fb77f701f657bc7962e9444",
+      "error": null
+    }
+  ],
+  "extracted": {
+    "content_type": "vacancy",
+    "organization": "Bharat Heavy Electricals Limited",
+    "post_title": "Engineer/Executive Trainee - 2027 Recruitment",
+    "notification_number": "02/2026",
+    "vacancies": 200,
+    "qualification": null,
+    "age_limit": null,
+    "application_start": null,
+    "application_end": null,
+    "selection_process": "Computer Based Examination (CBE) followed by Interview",
+    "location": null,
+    "official_notification_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+    "application_url": "https://careers.bhel.in",
+    "summary": "Bharat Heavy Electricals Limited. Engineer/Executive Trainee - 2027 Recruitment. 200 vacancies. Application closing date has not been verified from the submitted official document.",
+    "confidence": 90,
+    "field_evidence": [
+      {
+        "field": "COMPANY PROFILE",
+        "value": "BHEL incorporated in 1964 as a Public Sector Undertaking (PSU) has been at the forefront of powering India’s growth, serving as a trusted partner in nation-building and a leader in the capital goods sector. BHEL is backed by a robust manufacturing network comprising 15 manufacturing units, 08 service centres, 15 Regional Marketing Centres, 04 Regional Offices and 02 Repair Units. Combining world-class engineering, manufacturing, project execution expertise, and after-sales support, BHEL serves a broad spectrum of sectors including power, transportation, defence, aerospace, oil & gas, and process industries with a significant contribution to India's power generation capacity across thermal, hydro, gas, nuclear, and solar segments. The Company has its footprint in all the 6 inhabited continents with presence in 95 countries. BHEL continues to be a key enabler of the country's energy security, infrastructure development, and self-reliance objectives. Presently, the total order book stands at all time high of more than Rs. 2.6 Lakh Crores, reaffirming customer confidence and strong revenue visibility.",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=1",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 1
+      },
+      {
+        "field": "RECRUITMENT OF ENGINEER/EXECUTIVE TRAINES",
+        "value": "Recruitment of 200* Engineer/Executive Trainees as per break up below:",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=1",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 1
+      },
+      {
+        "field": "JOB SPECIFICATIONS",
+        "value": "Position Educational Qualifications Upper Age Limit (years) (as on 01/11/2026)",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=2",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 2
+      },
+      {
+        "field": "RESEVATION & RELAXATION",
+        "value": "1. For PWD candidates: The positions of Engineer/Executive Trainee (ET) in BHEL are identified: For OH: Locomotor Disability (OA, OL) for Engineer Trainees, Locomotor Disability (OA, OL, BL & BH) for Executive Trainee (Fin), Locomotor Disability (OA, OL & BL) for Executive Trainee (HR), leprosy cured, Dwarfism, & Acid Attack Victim for all ETs & Cerebral Palsy only for Executive Trainee (Fin) For VH: Low Vision For HH: Deaf & Hard of Hearing, Speech and Language Disability.",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=3",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 3
+      },
+      {
+        "field": "BHEL SELECTION PROCESS (FOR ENGINEER/EXECUTIVE TRAINES)",
+        "value": "a) Candidates interested in joining BHEL as Engineer/Executive Trainee will have to appear for a Computer Based Examination (CBE). Based on the CBE Marks and requirement, candidates will be shortlisted for Interview in order of merit in ratio of 1:5 to the number of vacancies in each discipline and Category. There shall be a minimum qualifying mark in the Computer Based Examination (CBE) of 40% Marks for UR or EWS Category & 30% Marks for OBC (Non-Creamy Layer)/SC/ST Categories. Any candidate scoring below the minimum qualifying marks in Computer Based Examination (CBE) shall be disqualified from further selection process. PwD candidates will be accorded 25% relaxation below the cut-off marks in respective categories (limited to minimum qualifying of 30% Marks for UR/EWS and minimum qualifying of 22.5% Marks for OBC/SC & ST Categories) for being shortlisted in the similar prescribed ratio of 1:5. For shortlisting as per 1:5 ratio, initially, all UR candidates of each discipline along with such reserved category (i.e. EWS, OBC, SC, ST) candidates of that discipline, who do not avail any relaxation, will be grouped together and then arranged in descending order of merit of their CBE marks (Out of 100) and candidates shall be called for interview in the ratio of 1:5 in UR category. After this, candidates belonging to EWS/OBC/SC/ST categories, who are not shortlisted for interview under UR category, shall be regrouped with their respective categories for further consideration and candidates will be called for interview in prescribed ratio of 1:5 in their respective categories. All the candidates obtaining same cut-off marks in respective groups shall also be called for interviews. b) The final merit list shall be prepared on the basis of 75% weightage to Computer Based Examination Score & 25% weightage to Interview Score.",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=4",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 4
+      },
+      {
+        "field": "GENERAL INSTRUCTIONS",
+        "value": "1. The submission of applications will be ONLINE only through our website https://careers.bhel.in. Applicant must read the instructions for submission carefully and ensure that the application is submitted successfully and transaction with reference to payment of fee for application form and / or processing fee as applicable is successfully transacted. 2. A Non-Refundable Application Fee and Processing fee will be applicable as indicated below: Applicable Fees* for BHEL Engineer/Executive Trainee (ET)- 2027 Recruitment Category Examination Fee Processing Fee Total UR/EWS/OBC Rs 600 Rs 400 +GST Rs 1072 SC/ST/PWD/Ex-Servicemen NIL Rs 400 +GST Rs 472 * The applicant may have to bear Bank Charges over & above the application fees, depending upon fees payment through Internet banking/Debit card/ Credit Card etc. 3. In case of multiple submission of ONLINE applications from same applicant, only the last submitted application shall be considered as final submission for candidature in BHEL. 4. All applicant will be given option to choose amongst the Test Centers/ Venue for upto 5 choices. However, BHEL reserves the right to add or cancel any city/center depending upon the no. of candidates choosing a particular city/center. 5. Applicants are also informed that the Computer Based Examination shall be bilingual, i.e with an option to attempt the Examination in Hindi or English (except the English Section of the Examination). The same option shall be given at the time of Interviews also, i.e to address the Selection Committee in their language of preference between Hindi or English. 6. The Candidate should ensure that they fulfil the eligibility criteria and other requirements and that the particulars furnished by them are correct in all respect. In case it is detected at any stage of recruitment process that the candidate does not meet the eligibility criteria and/or the candidate has furnished any incorrect/false information or has suppressed any material fact(s), the candidature of such a candidate is liable to be rejected. If any of the above shortcoming(s) is/are detected, even after appointment, his/her services are liable for suitable actions including termination and prosecution. 7. The details entered by the candidate at the time of online registration shall be final. While applying them candidates should enter his name as it appears in the SSC/Matriculation Certificate. Further, request for change of Mailing Address/email ID/ Category/Posts as declared in the online application shall not be entertained. 8. The category [GEN/EWS/SC/ST/OBC (NCL)/ PwBD/Ex-Servicemen] of the candidate claimed in the online application form for the post shall be treated as final. Once filled the online application form will neither be changed nor benefit of any other category will be admissible later on. 9. Candidates belonging to OBC category but not covered under 'Non-Creamy Layer' are not entitled to OBC reservation. As such, they should indicate their category as 'GENERAL'. 10. Only such PwBD Category candidates would be eligible to get the applicable benefit of reservation who suffer from not less than 40% of relevant disability. For claiming the benefit of reservation/concessions applicable for PwBDs, the candidates will have to submit a disability certificate as per formats prescribed by the Ministry of Social Justice and Empowerment vide notification no. G.S.R. 591 (E) dated 15.06.2017 in support of their claim. In case, the candidate fails to produce the certificate in the prescribed format issued by Competent Authority, his/ her candidature shall not be considered. 11. Candidates belonging to OBC (Non‐Creamy Layer) category should produce their latest caste certificate issued on or after 01.01.2026 in the format issued by Competent Authority as prescribed by Government of India in support of their claim. The name of the caste and community indicated in the OBC (NCL) certificate must appear in the central list of Other Backward Classes. In case, the candidate fails to produce his/her latest caste certificate in the prescribed format, his/ her candidature will not be considered. Further, OBC (NCL) candidates will have to give a self-undertaking indicating that they belong to OBC (NCL) category at the time of participating in the Document Verification cum Interview, if called for the same. 12. Candidate seeking reservation under EWS category should produce their latest Income and Asset Certificate issued by Competent Authority. The prescribed format and the Competent Authority have been given in Department of Personnel & Training, OM No. 36039/1/2019-Estt (Res) dated 31.01.2019. The EWS certificate issued by Competent Authority should be valid for the financial year 2026-2027 and should have been prepared on the basis of income and asset verification for the financial year 2025-2026. Income and Asset Certificate shall be submitted by such candidate at the time of Document Verification cum Interview (if shortlisted). No request for extension of time for production of 'Income & Asset Certificate' beyond the said date shall be entertained. In case candidates fails to produce the same at the time of Document Verification, they will not be allowed to appear for Interview. Further, no request for change of category at a later stage of selection process will be entertained.",
+        "evidence": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf#page=6",
+        "source_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+        "pdf_page": 6
+      }
+    ],
+    "uncertainties": [
+      "The application start and end dates are not specified in the provided document."
+    ]
+  },
+  "validation": {
+    "source_domain_verified": true,
+    "warnings": [
+      "Application closing date is missing or lacks sufficient verification.",
+      "Application opening date was not verified from an exact source excerpt.",
+      "Age limit was not retained because post/category-specific evidence was insufficient."
+    ],
+    "ready_for_approval": false
+  },
+  "review_instruction": "Verify every field against the official notification. This draft is not published."
+}
