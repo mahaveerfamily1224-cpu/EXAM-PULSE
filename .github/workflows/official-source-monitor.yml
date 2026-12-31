@@ -8,6 +8,7 @@ on:
       - "scripts/manual_job_import.py"
       - "scripts/validator.py"
       - "scripts/publisher.py"
+      - "app/src/app.js"
       - ".github/workflows/official-source-monitor.yml"
   workflow_dispatch:
 
@@ -47,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/published-jobs.json app/data/published-jobs.json
+          git add data/jobs.json data/published-jobs.json app/data/published-jobs.json data/exam-updates.json app/data/exam-updates.json
           if git diff --cached --quiet; then
             echo "No published feed changes."
           else
