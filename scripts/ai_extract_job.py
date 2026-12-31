@@ -269,6 +269,7 @@ JOB_SCHEMA = {
         "application_start": {"type": ["string", "null"]}, "application_end": {"type": ["string", "null"]},
         "selection_process": {"type": ["string", "null"]}, "location": {"type": ["string", "null"]},
         "official_notification_url": {"type": ["string", "null"]}, "application_url": {"type": ["string", "null"]},
+        "application_portal_url": {"type": ["string", "null"]},
         "summary": {"type": ["string", "null"]}, "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
         "field_evidence": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
@@ -280,7 +281,7 @@ JOB_SCHEMA = {
     },
     "required": ["content_type", "organization", "post_title", "notification_number", "vacancies",
                  "qualification", "age_limit", "application_start", "application_end", "selection_process",
-                 "location", "official_notification_url", "application_url", "summary", "confidence",
+                 "location", "official_notification_url", "application_url", "application_portal_url", "summary", "confidence",
                  "field_evidence", "uncertainties"]
 }
 
@@ -524,6 +525,67 @@ def validate_extraction(extracted, material, documents, source, source_verified,
                     return page_no, page_text, match
             return None, "", None
 
+        # The detailed advertisement itself gives the application window on its final
+        # diary-dates page. Parse ordinal dates (including PDF superscript ordinals)
+        # deterministically and retain the page-specific source evidence.
+        def bhel_parse_date(raw):
+            normalized = re.sub(r"(?<=\d)(?:st|nd|rd|th|ᵗʰ)", "", raw, flags=re.IGNORECASE)
+            normalized = normalized.replace(",", "").strip()
+            for fmt in ("%d %B %Y", "%d %b %Y"):
+                try:
+                    return datetime.strptime(normalized, fmt).date().isoformat()
+                except ValueError:
+                    pass
+            return None
+
+        for page_no, page_text in pages.items():
+            opening = re.search(
+                r"Opening\s+of\s+On[- ]?line\s+submission\s+of\s+application\s*[:|]?\s*(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
+                page_text, re.IGNORECASE)
+            closing = re.search(
+                r"Closing\s+of\s+On[- ]?line\s+submission\s+of\s+application\s*[:|]?\s*(\d{1,2}(?:st|nd|rd|th|ᵗʰ)?\s+[A-Za-z]{3,9},?\s+\d{4})",
+                page_text, re.IGNORECASE)
+            if opening:
+                parsed = bhel_parse_date(opening.group(1))
+                if parsed:
+                    extracted["application_start"] = parsed
+                    excerpt = opening.group(0).strip()
+                    evidence.append({"field":"application_start","value":excerpt,"evidence":excerpt,
+                                     "source_url":submitted_url,"pdf_page":page_no})
+            if closing:
+                parsed = bhel_parse_date(closing.group(1))
+                if parsed:
+                    extracted["application_end"] = parsed
+                    excerpt = closing.group(0).strip()
+                    evidence.append({"field":"application_end","value":excerpt,"evidence":excerpt,
+                                     "source_url":submitted_url,"pdf_page":page_no})
+
+        # The PDF identifies careers.bhel.in as the official application portal,
+        # but does not expose a verified deep-link to the form. Keep the portal
+        # entry point separate from application_url so it cannot be mistaken for
+        # a direct application form.
+        extracted["application_portal_url"] = "https://careers.bhel.in/"
+        portal_excerpt = "The submission of applications will be ONLINE only through our website https://careers.bhel.in."
+        if _find_exact_quote(text, portal_excerpt):
+            evidence.append({"field":"application_portal_url","value":portal_excerpt,"evidence":portal_excerpt,
+                             "source_url":submitted_url,"pdf_page":next(
+                                 (p for p,pt in pages.items() if _find_exact_quote(pt, portal_excerpt)), None)})
+
+        # Selection process is explicitly described in the BHEL-specific section.
+        selection_page, selection_text, selection_match = bhel_page_match(
+            r"Candidates interested in joining BHEL as Engineer/Executive Trainee"
+            r"[\s\S]{0,1200}?75% weightage to Computer Based Examination Score"
+            r"[\s\S]{0,180}?25% weightage to Interview Score")
+        if selection_match:
+            excerpt = selection_match.group(0).strip()
+            extracted["selection_process"] = (
+                "Computer Based Examination (CBE), followed by Interview for candidates "
+                "shortlisted on CBE merit (normally in a 1:5 vacancy-to-candidate ratio). "
+                "Final merit: 75% CBE score and 25% Interview score."
+            )
+            evidence.append({"field":"selection_process","value":excerpt,"evidence":excerpt,
+                             "source_url":submitted_url,"pdf_page":selection_page})
+
         # Discipline vacancy row: keep the IT/CS count distinct from the 200 total.
         row_page, row_text, it_row = bhel_page_match(
             r"IT\s*/\s*CS[\s\S]{0,180}?\b10\s*[-–]\s*Delhi"
@@ -680,6 +742,7 @@ def validate_extraction(extracted, material, documents, source, source_verified,
         "application_start": ("application_start", "application start", "opening date", "start date"),
         "application_end": ("application_end", "application end", "closing date", "last date"),
         "selection_process": ("selection", "examination", "interview"),
+        "application_portal_url": ("application_portal_url", "application portal"),
         "location": ("location", "place of posting", "posting"),
         "post_title": ("recruitment", "position", "post"),
         "organization": ("company profile", "organization", "organisation", "bhel")

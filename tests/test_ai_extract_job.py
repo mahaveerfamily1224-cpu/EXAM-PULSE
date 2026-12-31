@@ -330,5 +330,46 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(any(x["field"]=="age_limit" for x in evidence))
         self.assertTrue(any(x["field"]=="selection_process" for x in evidence))
 
+
+    def test_bhel_dates_selection_and_portal_are_extracted_separately(self):
+        material = (
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
+            "Recruitment of 200 Engineer/Executive Trainees\nIT/CS 4 1 3 1 1 10 - Delhi\n"
+            "[PDF page 5]\nBHEL SELECTION PROCESS (For Engineer/Executive Trainees):\n"
+            "Candidates interested in joining BHEL as Engineer/Executive Trainee will have to appear for a "
+            "Computer Based Examination (CBE). Based on the CBE Marks and requirement, candidates will be "
+            "shortlisted for Interview in order of merit in ratio of 1:5 to the number of vacancies in each "
+            "discipline and Category. The final merit list shall be prepared on the basis of 75% weightage to "
+            "Computer Based Examination Score and 25% weightage to Interview Score.\n"
+            "[PDF page 7]\nThe submission of applications will be ONLINE only through our website "
+            "https://careers.bhel.in.\nDIARY DATES: Opening of On-line submission of application "
+            "25th November, 2026 at 10:00 AM. Closing of On-line submission of application "
+            "28th December, 2026 at 11:45 PM."
+        )
+        extracted = {
+            "content_type":"vacancy","organization":"Bharat Heavy Electricals Limited",
+            "post_title":"Engineer/Executive Trainee - 2027 Recruitment","notification_number":None,
+            "vacancies":None,"qualification":None,"age_limit":None,"application_start":None,
+            "application_end":None,"selection_process":None,"location":None,
+            "official_notification_url":None,"application_url":None,"application_portal_url":None,
+            "summary":"Draft","confidence":0,"field_evidence":[],"uncertainties":[]
+        }
+        docs=[{"kind":"pdf","final_url":"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf"}]
+        evidence, blockers = module.validate_extraction(
+            extracted, material, docs,
+            {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]},
+            True, docs[0]["final_url"])
+        self.assertEqual(extracted["application_start"],"2026-11-25")
+        self.assertEqual(extracted["application_end"],"2026-12-28")
+        self.assertIn("Computer Based Examination",extracted["selection_process"])
+        self.assertIn("75%",extracted["selection_process"])
+        self.assertEqual(extracted["application_portal_url"],"https://careers.bhel.in/")
+        self.assertIsNone(extracted["application_url"])
+        self.assertTrue(any(x["field"]=="application_start" and x["pdf_page"]==7 for x in evidence))
+        self.assertTrue(any(x["field"]=="application_end" and x["pdf_page"]==7 for x in evidence))
+        self.assertTrue(any(x["field"]=="selection_process" and x["pdf_page"]==5 for x in evidence))
+        self.assertTrue(any("application destination" in x for x in blockers))
+
 if __name__ == "__main__":
     unittest.main()
