@@ -2497,6 +2497,19 @@
         "psc.wb.gov.in"
       ],
       "verification_mode": "automatic_publication"
+    },
+    {
+      "id": "bank-of-maharashtra",
+      "name": "Bank of Maharashtra – Careers",
+      "category": "banking",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://bankofmaharashtra.bank.in/current-openings",
+      "domain_allowlist": [
+        "bankofmaharashtra.bank.in"
+      ],
+      "verification_mode": "manual_review",
+      "verification_status": "official_domain_verified"
     }
   ],
   "discovery_sources": [
