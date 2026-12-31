@@ -94,7 +94,7 @@ class AiExtractJobTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pending-sources.json"
-            path.write_text('{"sources": []}\\n', encoding="utf-8")
+            path.write_text('{"sources": []}\n', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid JSON in"):
                 module.load_pending_registry(path)
 
@@ -142,9 +142,9 @@ class AiExtractJobTests(unittest.TestCase):
 
     def test_deterministic_validation_derives_bhel_notice_and_blocks_missing_dates(self):
         material = (
-            "[PDF page 1]\\nAdvt. 02/2026\\n"
-            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\\n"
-            "[PDF page 7]\\nThe submission of applications will be ONLINE only through our website https://careers.bhel.in."
+            "[PDF page 1]\nAdvt. 02/2026\n"
+            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\n"
+            "[PDF page 7]\nThe submission of applications will be ONLINE only through our website https://careers.bhel.in."
         )
         source = {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]}
         extracted = {
@@ -222,7 +222,7 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(any(x["field"]=="location" and x["pdf_page"]==1 for x in evidence))
 
     def test_form_or_url_identifier_is_never_a_vacancy_count(self):
-        material = "https://example.gov.in/forms/103379/Index.html\\nRegistration ID 103379"
+        material = "https://example.gov.in/forms/103379/Index.html\nRegistration ID 103379"
         extracted = {"content_type":"vacancy","vacancies":103379,"field_evidence":[]}
         docs=[]
         evidence, blockers = module.validate_extraction(
@@ -397,9 +397,9 @@ class AiExtractJobTests(unittest.TestCase):
             "carries 75% weightage to Computer Based Examination Score and 25% weightage to Interview Score."
         )
         material = (
-            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
-            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\\n"
-            "[PDF page 5]\\n" + quote
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
+            "[PDF page 5]\n" + quote
         )
         extracted = {
             "content_type":"vacancy","organization":"Bharat Heavy Electricals Limited",
@@ -418,6 +418,44 @@ class AiExtractJobTests(unittest.TestCase):
             True, docs[0]["final_url"])
         self.assertIn("75%",extracted["selection_process"])
         self.assertIn("25%",extracted["selection_process"])
+
+    def test_bhel_llm_timeout_uses_deterministic_review_only_fallback(self):
+        material = (
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
+            "Recruitment of 200 Engineer/Executive Trainees\nIT/CS 4 1 3 1 1 10 - Delhi\n"
+            "[PDF page 5]\nBHEL SELECTION PROCESS\n"
+            "Candidates will have to appear for a Computer Based Examination (CBE). "
+            "Shortlisted for Interview in ratio of 1:5. Final merit 75% CBE Score "
+            "and 25% Interview Score.\n"
+            "[PDF page 7]\nApplications will be ONLINE only through our website "
+            "https://careers.bhel.in. DIARY DATES: Opening of On-line submission of "
+            "application 25th November, 2026 at 10:00 AM. Closing of On-line submission "
+            "of application 28th December, 2026 at 11:45 PM."
+        )
+        documents = [{
+            "kind": "pdf",
+            "final_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+            "title": "BHEL Detailed Advertisement"
+        }]
+        with patch.object(module, "extract_local_pdf", return_value=(documents, material)), patch.object(module, "call_ollama", side_effect=TimeoutError("model timed out")):
+            draft = module.make_draft(
+                "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+                source_id="bhel", local_pdf_path="unused.pdf"
+            )
+        extracted = draft["extracted"]
+        self.assertEqual(extracted["notification_number"], "02/2026")
+        self.assertEqual(extracted["vacancies"], 200)
+        self.assertEqual(extracted["application_start"], "2026-11-25")
+        self.assertEqual(extracted["application_end"], "2026-12-28")
+        self.assertIn("Computer Based Examination", extracted["selection_process"])
+        self.assertIn("75%", extracted["selection_process"])
+        self.assertEqual(extracted["application_portal_url"], "https://careers.bhel.in/")
+        self.assertFalse(draft["publication_enabled"])
+        self.assertFalse(draft["validation"]["ready_for_approval"])
+        self.assertTrue(any("local AI model timed out" in warning
+                            for warning in draft["validation"]["warnings"]))
+
 
 if __name__ == "__main__":
     unittest.main()
