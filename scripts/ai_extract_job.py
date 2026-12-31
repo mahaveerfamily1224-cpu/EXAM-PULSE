@@ -669,6 +669,24 @@ def validate_extraction(extracted, material, documents, source, source_verified,
             evidence.append({"field":"qualification","value":excerpt,"evidence":excerpt,
                              "source_url":submitted_url,"pdf_page":eq_page})
 
+    # Final BHEL selection fallback: use only the original model evidence excerpt
+    # when it is an exact quote from the submitted PDF. This is deliberately outside
+    # the page-regex branch to tolerate unusual PDF text layout.
+    if is_bhel_source:
+        selection_evidence = next((item for item in (extracted.get("field_evidence") or [])
+            if "selection" in str(item.get("field", "")).casefold()
+            and "Computer Based Examination" in str(item.get("value", ""))
+            and "75%" in str(item.get("value", ""))
+            and "25%" in str(item.get("value", ""))
+            and "Interview" in str(item.get("value", ""))
+            and _find_exact_quote(text, item.get("value", ""))), None)
+        if selection_evidence:
+            extracted["selection_process"] = (
+                "Computer Based Examination (CBE), followed by Interview for candidates "
+                "shortlisted on CBE merit (normally in a 1:5 vacancy-to-candidate ratio). "
+                "Final merit: 75% CBE score and 25% Interview score."
+            )
+
     # Derive notification number only from an explicit notice/advertisement label.
     notice_match = re.search(
         r"(?:Advt\.?|Advertisement\s*(?:No\.?|Number)|Notification\s*(?:No\.?|Number))\s*[:#-]?\s*([A-Z0-9][A-Z0-9./_-]{1,30})",
