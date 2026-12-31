@@ -121,5 +121,31 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["application_end"], "2027-01-15")
 
+    def test_tn_forest_department_it_contract_vacancies_are_published(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        expected = {
+            "tn-forest-hardware-engineer-contract-2026",
+            "tn-forest-software-engineer-contract-2026",
+            "tn-forest-gis-expert-contract-2026",
+        }
+        matches = [job for job in feed["jobs"] if job.get("id") in expected]
+        self.assertEqual({job["id"] for job in matches}, expected)
+        self.assertTrue(all(job["status"] == "published" for job in matches))
+        self.assertTrue(all(job["source_id"] == "tn-forest" for job in matches))
+        self.assertTrue(all(job["application_end"] == "2026-12-31" for job in matches))
+        by_id = {job["id"]: job for job in matches}
+        self.assertIn("B.E./B.Tech.", by_id["tn-forest-software-engineer-contract-2026"]["qualification_summary"])
+        self.assertIn("M.Tech.", by_id["tn-forest-gis-expert-contract-2026"]["qualification_summary"])
+        self.assertEqual(by_id["tn-forest-gis-expert-contract-2026"]["age_limit"], "35 years")
+
+    def test_master_data_contains_tn_forest_department_it_contract_vacancies(self):
+        master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
+        expected = {
+            "tn-forest-hardware-engineer-contract-2026",
+            "tn-forest-software-engineer-contract-2026",
+            "tn-forest-gis-expert-contract-2026",
+        }
+        self.assertTrue(expected.issubset({job.get("id") for job in master["jobs"]}))
+
 if __name__ == "__main__":
     unittest.main()
