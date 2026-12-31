@@ -167,5 +167,28 @@ class AppShellQualityTests(unittest.TestCase):
         self.assertEqual(len(jobs), 14)
         self.assertEqual(sum(job["vacancies"] for job in jobs), 25)
 
+
+    def test_upsc_advt_15_2026_assistant_legislative_counsel_is_published(self):
+        feed = json.loads((APP / "data/published-jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in feed["jobs"] if job.get("id") == "upsc-2026-15-2026-assistant-legislative-counsel"]
+        self.assertEqual(len(matches), 1)
+        job = matches[0]
+        self.assertEqual(job["status"], "published")
+        self.assertEqual(job["vacancies"], 8)
+        self.assertEqual(job["application_end"], "2027-01-01")
+        self.assertEqual(job["source_id"], "upsc")
+        self.assertEqual(job["employment_type"], "Permanent; Group A Gazetted; Grade IV of Indian Legal Service; 2-year probation")
+        self.assertIn("6:00 PM", job["summary_en"])
+        self.assertIn("Degree in Law", job["qualification_summary"])
+        self.assertIn("re-apply afresh", job["data_note"].lower())
+        self.assertEqual(job["vacancy_breakdown"]["PwBD (included in total)"], 1)
+
+    def test_master_data_contains_upsc_advt_15_2026(self):
+        master = json.loads((ROOT / "data/jobs.json").read_text(encoding="utf-8"))
+        matches = [job for job in master["jobs"] if job.get("id") == "upsc-2026-15-2026-assistant-legislative-counsel"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["vacancies"], 8)
+        self.assertEqual(matches[0]["application_end"], "2027-01-01")
+
 if __name__ == "__main__":
     unittest.main()
