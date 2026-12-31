@@ -587,5 +587,34 @@
       "data_note": "Manually entered after checking the official notification and application portal.",
       "publication_mode": "manual"
     }
+    {
+      {
+  "id": "crpf-paramedical-staff-recruitment-2027",
+  "organization": "Central Reserve Police Force",
+  "post_title": "CRPF Paramedical Staff Recruitment 2027",
+  "region": "IN",
+  "category": "police-uniformed",
+  "source_id": "crpf",
+  "source_type": "official",
+  "notification_number": "Advertisement dated 17/12/2026",
+  "official_notification_url": "https://rect.crpf.gov.in/",
+  "application_url": "https://rect.crpf.gov.in/",
+  "application_start": "2027-01-01",
+  "application_end": "2027-01-30",
+  "vacancies": 502,
+  "qualification_summary": "Post-specific qualifications include Matriculation, 10+2, relevant diplomas, certificates and degree qualifications. Eligibility varies by post. Refer to the official notification for detailed educational, technical and experience requirements.",
+  "qualification_level": "10th / 12th / Diploma / Certificate / Degree (Post-specific)",
+  "location": "All India",
+  "selection_process": "Registration and Identification of Applications, Physical Efficiency Test (PET), Physical Standard Test (PST), Written Examination / Computer Based Test (CBT), Trade Test, Document Verification (DV), Detailed Medical Examination (DME), Review Medical Examination (RME) and Final Merit List.",
+  "status": "detected",
+  "last_checked_at": "2026-12-31T17:48:00+05:30",
+  "verified_at": "2026-12-31T17:48:00+05:30",
+  "reviewed_by": "Manual official-source check",
+  "verification_checklist": true,
+  "summary_en": "Central Reserve Police Force (CRPF) has announced 502 vacancies for Group B and Group C Paramedical Staff Recruitment 2027. Applications are invited from eligible male and female Indian citizens for 18 different posts, including Inspector (Dietician), Sub-Inspector (Staff Nurse), Sub-Inspector (Radiographer), Assistant Sub-Inspector, Head Constable and Constable. Online applications open on 01 January 2027 and close on 30 January 2027. Educational qualifications and age limits vary according to the post. Recruitment will involve physical tests, a computer-based written examination, trade test, document verification and medical examination.",
+  "data_note": "Manually entered after checking the official CRPF recruitment notification. Total 502 vacancies across 18 posts. Detailed post-wise eligibility and vacancy distribution are available in the attached official notification.",
+  "publication_mode": "manual"
+}
+    }
   ]
 }
