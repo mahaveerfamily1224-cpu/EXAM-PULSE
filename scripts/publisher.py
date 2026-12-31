@@ -97,5 +97,22 @@ def main():
     rendered=json.dumps(out,indent=2,ensure_ascii=False)+"\n"
     dest=ROOT/args.out; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(rendered,encoding="utf-8")
     app_dest=ROOT/"app/data/published-jobs.json"; app_dest.parent.mkdir(parents=True,exist_ok=True); app_dest.write_text(rendered,encoding="utf-8")
+    # Exam updates are separate from vacancy publication and its application-date rules.
+    updates_input=ROOT/"data/exam-updates.json"
+    updates_payload=json.loads(updates_input.read_text(encoding="utf-8")) if updates_input.exists() else {"schema_version":"1.0.0","updates":[]}
+    approved=[]
+    for update in updates_payload.get("updates",[]):
+        official=urlparse(str(update.get("official_url") or ""))
+        download=urlparse(str(update.get("download_url") or ""))
+        if update.get("status") != "published": continue
+        if official.scheme != "https" or not official.hostname or not (official.hostname.endswith(".gov.in") or official.hostname.endswith(".nic.in")):
+            raise SystemExit(f"Blocked exam update {update.get('id')}: official_url must be an HTTPS government/NIC domain.")
+        if download.scheme != "https" or not download.hostname:
+            raise SystemExit(f"Blocked exam update {update.get('id')}: download_url must be HTTPS.")
+        approved.append(update)
+    updates_rendered=json.dumps({"schema_version":"1.0.0","generated_at":generated,"updates":approved},indent=2,ensure_ascii=False)+"\\n"
+    (ROOT/"data/exam-updates.json").write_text(updates_rendered,encoding="utf-8")
+    app_updates=ROOT/"app/data/exam-updates.json"; app_updates.parent.mkdir(parents=True,exist_ok=True); app_updates.write_text(updates_rendered,encoding="utf-8")
+    print(f"Published {len(approved)} exam update(s).")
     print(f"Auto-published {len(published)} clean records; expired {len(expired_ids)}; skipped {len(skipped_ids)} with invalid title/apply link/deadline/start date; removed {len(payload.get('jobs',[]))-len(deduped)} duplicates.")
 if __name__=="__main__": main()
