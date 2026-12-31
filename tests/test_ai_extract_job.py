@@ -155,6 +155,50 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertLessEqual(extracted["confidence"],90)
         self.assertTrue(any(x["field"]=="vacancies" for x in evidence))
 
+    def test_bhel_it_cs_table_extracts_discipline_specific_qualification_age_and_location(self):
+        material = (
+            "[PDF page 1]\nAdvt. 02/2026\nBHARAT HEAVY ELECTRICALS LIMITED\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\n"
+            "Recruitment of 200* Engineer/Executive Trainees as per break up below:\n"
+            "IT/CS 4 1 3 1 1 10 - Delhi\n"
+            "Job Specifications: Position Educational Qualifications Upper Age Limit (years) "
+            "(as on 01/11/2026)\n"
+            "Engineer Trainee in (Mechanical/Electrical/Electronics/Civil/ IT or CS)\n"
+            "Full-Time Bachelor’s Degree in Engineering /Technology or Five-year integrated "
+            "Master’s degree or Dual Degree programme in Engineering or Technology in the "
+            "disciplines of Mechanical or Electrical or Electronics or Civil or IT/CS "
+            "Engineering from a recognized Indian University/ Institute*\n"
+            "27 Years (Candidates born before 01/11/1999 are not eligible to apply)\n"
+            "29 Years for candidates having two years’ full time Post Graduation in Engineering "
+            "or Business Administration/Management\n"
+            "[PDF page 2]\nEquivalent Qualifications in Mechanical/Electrical/Electronics/Civil/ IT or CS\n"
+            "IT /CS (Candidates having qualification in the equivalent Engineering as listed may "
+            "appear for Examination for IT/CS)\n1. Information Technology\n"
+            "2. Computer Science and Engineering\n3. Software Engineering\n"
+            "4. Artificial Intelligence and Machine Learning\n"
+            "5. Artificial Intelligence (AI) and Data Science"
+        )
+        extracted = {"content_type":"vacancy","organization":None,"post_title":"Engineer/Executive Trainee- 2027 Recruitment",
+            "notification_number":None,"vacancies":None,"qualification":None,"age_limit":None,
+            "application_start":None,"application_end":None,"selection_process":None,"location":None,
+            "official_notification_url":None,"application_url":None,"summary":"Draft",
+            "confidence":0,"field_evidence":[],"uncertainties":[]}
+        docs=[{"kind":"pdf","final_url":"https://careers.bhel.in/notice.pdf"}]
+        evidence, blockers = module.validate_extraction(
+            extracted, material, docs,
+            {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]},
+            True, "https://careers.bhel.in/notice.pdf")
+        self.assertEqual(extracted["vacancies"],200)
+        self.assertEqual(extracted["notification_number"],"02/2026")
+        self.assertIn("27 years",extracted["age_limit"])
+        self.assertIn("29 years",extracted["age_limit"])
+        self.assertIn("Bachelor's degree",extracted["qualification"])
+        self.assertIn("Software Engineering",extracted["qualification"])
+        self.assertEqual(extracted["location"],"Delhi")
+        self.assertTrue(any(x["field"]=="qualification" for x in evidence))
+        self.assertTrue(any(x["field"]=="age_limit" for x in evidence))
+        self.assertTrue(any(x["field"]=="location" for x in evidence))
+
     def test_form_or_url_identifier_is_never_a_vacancy_count(self):
         material = "https://example.gov.in/forms/103379/Index.html\\nRegistration ID 103379"
         extracted = {"content_type":"vacancy","vacancies":103379,"field_evidence":[]}
