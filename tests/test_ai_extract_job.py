@@ -371,5 +371,35 @@ class AiExtractJobTests(unittest.TestCase):
         self.assertTrue(any(x["field"]=="selection_process" and x["pdf_page"]==5 for x in evidence))
         self.assertTrue(any("application destination" in x for x in blockers))
 
+
+    def test_bhel_selection_uses_exact_model_evidence_when_page_regex_differs(self):
+        quote = (
+            "Selection details: Engineer/Executive Trainee candidates sit for a Computer Based "
+            "Examination (CBE), shortlisted candidates are invited to Interview; final merit "
+            "carries 75% weightage to Computer Based Examination Score and 25% weightage to Interview Score."
+        )
+        material = (
+            "[PDF page 1]\\nAdvt. 02/2026\\nBHARAT HEAVY ELECTRICALS LIMITED\\n"
+            "ENGINEER/EXECUTIVE TRAINEE- 2027 RECRUITMENT\\n"
+            "[PDF page 5]\\n" + quote
+        )
+        extracted = {
+            "content_type":"vacancy","organization":"Bharat Heavy Electricals Limited",
+            "post_title":"Engineer/Executive Trainee - 2027 Recruitment","notification_number":None,
+            "vacancies":None,"qualification":None,"age_limit":None,"application_start":None,
+            "application_end":None,"selection_process":"Computer Based Examination (CBE) followed by Interview",
+            "location":None,"official_notification_url":None,"application_url":None,
+            "application_portal_url":None,"summary":"Draft","confidence":0,
+            "field_evidence":[{"field":"SELECTION PROCESS","value":quote,"source_url":"https://careers.bhel.in/notice.pdf","pdf_page":5}],
+            "uncertainties":[]
+        }
+        docs=[{"kind":"pdf","final_url":"https://careers.bhel.in/notice.pdf"}]
+        module.validate_extraction(
+            extracted, material, docs,
+            {"name":"Bharat Heavy Electricals Limited","domain_allowlist":["careers.bhel.in"]},
+            True, docs[0]["final_url"])
+        self.assertIn("75%",extracted["selection_process"])
+        self.assertIn("25%",extracted["selection_process"])
+
 if __name__ == "__main__":
     unittest.main()
