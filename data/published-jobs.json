@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T17:00:00+05:30",
+  "generated_at": "2027-01-01T18:55:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -899,6 +899,47 @@
       "verification_checklist": true,
       "summary_en": "TNPSC Notification 14/2026 invites applications for 1,166 Combined Technical Services Examination (Non-Interview Posts-II) vacancies across 16 post categories in Tamil Nadu. Posts include Assistant Engineers, Assistant Accounts Officer, Assistant Hydro Geologist, Deputy Manager (Fisheries), Technical Executive, Executive (P&A) and Tester Chemical. Online applications close 6 January 2027 at 11:59 PM. The written examination has Paper I and a post-specific Paper II; certificate verification/counselling follows as applicable.",
       "data_note": "Verified from the official TNPSC notification PDF (Advertisement No.750, Notification No.14/2026 dated 04.12.2026), especially pages 1–8 and 10, and the TNPSC exam dashboard. Total 1,166 vacancies across 16 post entries. Correction to Tamilanguide: Executive (P&A) post code is 3604, not 3383; Technical Executive (Mechanical) is 3383. The 1,166 count is tentative and subject to TNPSC revision. Application begins 08.12.2026; deadline 06.01.2027 11:59 PM; correction window 10.01.2027 12:01 AM to 12.01.2027 11:59 PM. OTR costs ₹150 and is valid 5 years; it is separate from the ₹100 examination fee. Extra subject papers cost ₹100 each. Examination is a single-stage written examination: Paper I OMR and Paper II CBT; both compulsory. Age minimum is 21 and maximum limits vary by post/community; see official notification Sections 4.1.1–4.1.3. Qualification and pay are post-specific. Official apply portal: https://www.tnpscexams.in/.",
+      "publication_mode": "manual"
+    },
+    {
+      "id": "nsc-rectt-2-nsc-2026-177-posts",
+      "organization": "National Seeds Corporation Limited (NSC)",
+      "post_title": "177 Vacancies – Management Trainee, Junior Officer I, Diploma Trainee and Trainee",
+      "region": "IN",
+      "category": "central-psu",
+      "source_id": "nsc",
+      "source_type": "official",
+      "notification_number": "Advertisement No. RECTT/2/NSC/2026",
+      "official_notification_url": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf",
+      "application_url": "https://ibpsreg.ibps.in/nseclnove26/",
+      "application_start": "2026-12-09",
+      "application_end": "2027-01-08",
+      "vacancies": 177,
+      "vacancy_breakdown": {
+        "Management Trainee (Marketing)": 10,
+        "Management Trainee (HR)": 4,
+        "Junior Officer I (Official Language)": 10,
+        "Diploma Trainee (Agricultural Engineering)": 12,
+        "Trainee (Agriculture)": 87,
+        "Trainee (Quality Control)": 4,
+        "Trainee (Marketing)": 39,
+        "Trainee (Accounts)": 11
+      },
+      "qualification_summary": "Post-specific qualifications: Management Trainee (Marketing): B.Sc. Agriculture plus full-time MBA/PG degree or diploma in Marketing/Agri-Business Management, or M.Sc. Agriculture, with 60% and MS Office knowledge. Management Trainee (HR): 2-year full-time PG degree/diploma in Personnel Management/Industrial Relations/Labour Welfare/HR Management or 2-year full-time MBA (HRM), 60%, MS Office. Junior Officer I (Official Language): Master's degree meeting the prescribed Hindi/English subject or medium combinations; 2 years' Hindi-English translation experience unless the specified translation diploma/certificate is held. Diploma Trainee (Agricultural Engineering): 3-year diploma in Agricultural or Mechanical Engineering, 55%, MS Office. Trainee (Agriculture), Trainee (Quality Control) and Trainee (Marketing): B.Sc. Agriculture, 60%, MS Office. Trainee (Accounts): B.Com, 60%, MS Office/computer applications. Exact prescribed qualifications and recognised-institution requirements apply.",
+      "qualification_level": "Post-specific: B.Sc. Agriculture / M.Sc. Agriculture / MBA or PG degree-diploma / Master's degree / 3-year Diploma / B.Com",
+      "location": "All India service liability; posting anywhere in India",
+      "selection_process": "Computer Based Test (100 marks: 70 professional knowledge + 30 aptitude; 0.25 negative mark per wrong answer; minimum qualifying score 35). Management Trainees: CBT followed by interview and document verification; final merit weightage CBT 70% and interview 30%. Junior Officer I, Diploma Trainee and Trainee: CBT merit followed by document verification. CBT tentatively scheduled for 21.02.2027.",
+      "salary": "Junior Officer I (Official Language): IDA pay scale ₹22,000–77,000 (approx. ₹41,602/month excluding HRA). Management Trainee: ₹63,640/month consolidated training stipend. Diploma Trainee: ₹35,002/month consolidated training stipend. Other Trainees: ₹27,047/month consolidated training stipend. HRA/accommodation as per posting and notification. Post-training absorption is conditional, not guaranteed for trainee streams.",
+      "age_limit": "As on 08.01.2027: Management Trainee, Diploma Trainee and Trainee – maximum 27 years; Junior Officer I (Official Language) – maximum 30 years. SC/ST: +5 years; OBC-NCL: +3 years; PwBD: +10 years; ex-servicemen relaxations as specified in the notification.",
+      "application_fee": "UR/EWS/OBC: ₹1,350 (₹850 application fee + ₹500 intimation charges). SC/ST/PwBD/Ex-Servicemen/Women: ₹500 intimation charges only; application fee exempt. Online payment; gateway charges may apply.",
+      "employment_type": "Junior Officer I (Official Language): regular employment. Management Trainee, Diploma Trainee and Trainee: one-year training, extendable by up to six months; possible absorption into regular posts subject to successful training, performance and notification conditions. Absorption is not guaranteed.",
+      "status": "published",
+      "last_checked_at": "2027-01-01T18:55:00+05:30",
+      "verified_at": "2027-01-01T18:55:00+05:30",
+      "reviewed_by": "Manually checked against NSC Advertisement RECTT/2/NSC/2026 and official IBPS application portal",
+      "verification_checklist": true,
+      "summary_en": "National Seeds Corporation Limited has notified 177 vacancies under Advertisement RECTT/2/NSC/2026 across Management Trainee, Junior Officer I (Official Language), Diploma Trainee and Trainee posts. Online applications close on 08 January 2027. Only Junior Officer I is explicitly regular employment; the other streams begin with one-year training and conditional absorption.",
+      "data_note": "Correction to Tamilanguide: not all 177 posts are regular employment from the outset. Junior Officer I (Official Language) is regular; Management Trainee, Diploma Trainee and Trainee posts have one-year training (extendable by up to six months) and only possible absorption subject to conditions. Fee: ₹1,350 for UR/EWS/OBC; ₹500 intimation charges for SC/ST/PwBD/Ex-Servicemen/Women (women are exempt from the application fee). Stated monthly amounts for the training streams are stipends, not regular pay scales. CBT is tentatively scheduled for 21.02.2027. Check the official advertisement for detailed eligibility, surety bonds and post-training service obligations.",
       "publication_mode": "manual"
     }
   ]
