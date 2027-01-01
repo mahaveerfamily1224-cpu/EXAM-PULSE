@@ -616,6 +616,45 @@
       "summary_en": "UPSC Advertisement 15/2026: 8 permanent Assistant Legislative Counsel (Grade IV, Indian Legal Service) vacancies in the Legislative Department, Ministry of Law and Justice, headquartered in New Delhi. A Law degree plus one of the specified legal-service, government legal-affairs, LLM teaching/research or qualified legal-practice experience routes is essential. Applications close 1 January 2027 at 6:00 PM.",
       "data_note": "These 8 vacancies were re-advertised under Advertisement 15/2026 after the earlier Advertisement 12/2026 recruitment was cancelled. All previous applicants, including those who applied under Advertisement 12/2026, must apply afresh. The PwBD reservation is included within the 8 vacancies. Age is determined on the closing date. The notification's legal-practitioner route requires age 30 or above AND the defined practice period (7 years for advocate/pleader; 5 years for eligible Bombay/Calcutta High Court attorney). The post is permanent, Group A Gazetted, with 2 years' probation. Official deadline: 01.01.2027, 18:00 IST.",
       "publication_mode": "manual"
+    },
+    {
+      "id": "indian-coast-guard-assistant-commandant-2028-pa",
+      "organization": "Indian Coast Guard",
+      "post_title": "Assistant Commandant – General Duty and Technical (2028 Course)",
+      "region": "IN",
+      "category": "central-government",
+      "source_id": "indian-coast-guard",
+      "source_type": "official",
+      "notification_number": "CGCAT-2028 – Assistant Commandant, General Duty and Technical, Permanent Appointment",
+      "official_notification_url": "https://joinindiancoastguard.cdac.in/",
+      "application_url": "https://joinindiancoastguard.cdac.in/",
+      "application_start": "2026-12-21",
+      "application_end": "2027-01-03",
+      "vacancies": 119,
+      "vacancy_breakdown": {
+        "Assistant Commandant – General Duty (Men)": 69,
+        "Assistant Commandant – General Duty (Women)": 29,
+        "Assistant Commandant – Technical (Men)": 15,
+        "Assistant Commandant – Technical (Women)": 6
+      },
+      "qualification_summary": "General Duty: Degree from a recognised university with Mathematics and Physics as subjects up to Intermediate/Class XII under the 10+2+3 scheme or equivalent. Technical: Degree in Naval Architecture, Mechanical, Marine, Automotive, Mechatronics, Industrial and Production, Metallurgy, Design, Aeronautical, Aerospace, Electrical, Electronics, Telecommunication, Instrumentation, Instrumentation and Control, Electronics and Communication, Power Engineering or Power Electronics; equivalent qualifications recognised by the Institution of Engineers (India) with exemption from Sections A and B and the associate membership examination are also accepted.",
+      "qualification_level": "General Duty: recognised degree plus Mathematics and Physics through Class XII. Technical: degree in one of the specified engineering disciplines.",
+      "location": "All India",
+      "employment_type": "Permanent Appointment",
+      "age_limit": "21–25 years as on 01.07.2027; date of birth 02.07.2002 to 01.07.2006 inclusive. Five-year relaxation for serving Coast Guard personnel; for General Duty, equivalent Army/Navy/Air Force personnel are also covered. SC/ST 5 years and OBC-NCL 3 years only where vacancies are reserved for the respective category.",
+      "salary": "Pay Level 10: ₹56,100 basic pay per month, plus applicable allowances.",
+      "selection_process": "Stage I: Coast Guard Common Admission Test (CGCAT-2028); Stage II: Preliminary Selection Board (PSB); Stage III: Final Selection Board (FSB); Stage IV: Medical Examination; Stage V: Induction.",
+      "application_fee": "₹550 for candidates other than SC/ST; SC/ST candidates are exempt. Confirm category-specific exemptions and payment instructions on the live application portal.",
+      "application_fee_payment_mode": "Online",
+      "exam_date": "2027-01-16 (tentative)",
+      "status": "published",
+      "last_checked_at": "2027-01-01T13:00:00+05:30",
+      "verified_at": "2027-01-01T13:00:00+05:30",
+      "reviewed_by": "Manually reviewed against Indian Coast Guard CGCAT-2028 Permanent Appointment notice, current recruitment portal dates and Ministry of Defence communication.",
+      "verification_checklist": true,
+      "summary_en": "Indian Coast Guard recruitment for 119 Assistant Commandant (Group A Gazetted Officer) vacancies under the 2028 course on Permanent Appointment: 98 General Duty and 21 Technical posts for men and women. Applications are scheduled from 21 December 2026 to 3 January 2027. The tentative CGCAT-2028 examination date is 16 January 2027.",
+      "data_note": "Important correction: this 119-vacancy notice is for Permanent Appointment (PA), not Short Service Appointment (SSA). The parallel SSA notice has separate vacancies. The advertisement PDF available in search results prints an earlier 14–27 December 2026 window, while the current recruitment portal and Ministry of Defence communication show revised dates 21.12.2026–03.01.2027. Age is calculated as on 01.07.2027, not 01.07.2026. SC/ST 5-year and OBC-NCL 3-year relaxations apply only where posts are reserved. PwBD and Ex-servicemen concessions from the supplied summary were not independently confirmed in the PA notice; check the live portal and full notice.",
+      "publication_mode": "manual"
     }
   ]
 }
