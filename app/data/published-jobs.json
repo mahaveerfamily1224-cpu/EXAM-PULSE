@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T19:02:00+05:30",
+  "generated_at": "2027-01-01T19:20:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -990,6 +990,40 @@
       "verification_checklist": true,
       "summary_en": "NLC India Limited invites applications for 544 one-year apprenticeship training slots: 394 Graduate Engineering Apprentices and 150 Technician (Diploma) Apprentices. Eligible candidates must have passed the relevant full-time degree/diploma during 2022–2026 and hail from Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala or Puducherry. Selection is by qualifying-examination merit. Apply by 06 January 2027, 5:00 PM.",
       "data_note": "Official notification dated 21.12.2026. Vacancy distribution: Graduate 394 and Technician 150. Training duration is 12 months. Selection is based on qualifying degree/diploma marks, not CBT/interview. Applicants must not have previously undergone or currently be undergoing NAPS/NATS apprenticeship training at NLC India Limited or elsewhere. Reservation is as per Apprentices Act; OBC-NCL certificate must be valid 01.04.2026–31.03.2027. CGPA/OGPA conversion certificate required; if the institution has no conversion scheme, CGPA is multiplied by 10. The notification does not specify an application fee. Application closes 06.01.2027 at 5:00 PM; selected list (27.01.2027) and joining (02.02.2027) are tentative. Completion does not guarantee NLC employment.",
+      "publication_mode": "manual"
+    },
+    {
+      "id": "asrb-icar-technical-assistant-t3-senior-technical-assistant-t4-information-technology-2026",
+      "organization": "Agricultural Scientists Recruitment Board (ASRB) – Indian Council of Agricultural Research (ICAR)",
+      "post_title": "Technical Assistant (T-3) and Senior Technical Assistant (T-4) – Information Technology",
+      "region": "IN",
+      "category": "central-government",
+      "source_id": "asrb",
+      "source_type": "official",
+      "notification_number": "F. No. 2(2)/2025-Exam dated 11.11.2026; Addendum Notice dated 23.12.2026",
+      "official_notification_url": "https://asrb.gov.in/UserDocs/__/__18ea8fec-98d2-432f-bd96-2cb9c8f6f924_Notification%20of%20Centralized%20Examination2026%20for%20the%20posts%20of%20T3%20%20T4%20in%20ICAR.pdf",
+      "application_url": "https://asrb.gov.in/",
+      "application_start": "2026-11-18",
+      "application_end": "2027-01-06",
+      "vacancies": 181,
+      "vacancy_breakdown": {
+        "Technical Assistant (T-3) – Information Technology": 133,
+        "Senior Technical Assistant (T-4) – Information Technology": 48
+      },
+      "qualification_summary": "Information Technology functional group: Bachelor’s Degree in Computer Application, Computer Science or Information Technology, OR B.E./B.Tech. in Information Technology, Computer Science or Electronics and Communication Engineering (ECE). The educational qualification and other eligibility conditions are reckoned as on 17.12.2026.",
+      "qualification_level": "Bachelor’s Degree in BCA / Computer Science / IT, or B.E./B.Tech. in IT / CS / ECE",
+      "location": "ICAR Institutes across India for T-3; ICAR Krishi Vigyan Kendras (KVKs) across India for T-4. Tamil Nadu examination centres: T-3 – Chennai, Coimbatore and Tiruchirappalli; T-4 – Chennai and Coimbatore.",
+      "selection_process": "Preliminary objective-type CBT (qualifying), followed by Mains objective-type CBT. Candidates may opt for T-3, T-4 or both, but may apply for only one functional group/subgroup.",
+      "salary": "Technical Assistant (T-3): Pay Level 5, ₹29,200–₹92,300. Senior Technical Assistant (T-4): Pay Level 6, ₹35,400–₹1,12,400.",
+      "age_limit": "21–30 years as on 17.12.2026. Upper-age relaxation: SC/ST 5 years; OBC-NCL 3 years; PwBD – UR 10 years, OBC-NCL 13 years, SC/ST 15 years; Ex-Servicemen as per Government policy.",
+      "application_fee": "For each post option: UR ₹300; EWS/OBC ₹150; Women/SC/ST/Ex-Servicemen/PwBD candidates: Nil. Online payment.",
+      "status": "published",
+      "last_checked_at": "2027-01-01T19:20:00+05:30",
+      "verified_at": "2027-01-01T19:20:00+05:30",
+      "reviewed_by": "Manually verified against ASRB Centralized Combined Examination-2026 notification, Annexures VII and VIII, and Addendum Notice dated 23.12.2026",
+      "verification_checklist": true,
+      "summary_en": "ASRB–ICAR is recruiting 181 candidates in the Information Technology functional group: 133 Technical Assistant (T-3) posts and 48 Senior Technical Assistant (T-4) posts. Eligible candidates need a bachelor’s degree in Computer Applications, Computer Science or IT, or B.E./B.Tech. in IT, CS or ECE. The application deadline has been extended to 6 January 2027, while the eligibility cut-off remains 17 December 2026.",
+      "data_note": "The 181 vacancies are the IT functional-group total only (T-3: 133; T-4: 48), not the full 1,393 vacancies across all functional groups. ASRB Addendum Notice dated 23.12.2026 extends the application deadline to 06.01.2027 at 11:59 PM but explicitly retains 17.12.2026 as the cut-off date for age, educational qualifications and other eligibility conditions. Preliminary CBT is scheduled for February 2027; exact dates are to be announced. Fee is payable separately according to the selected post option. Refer to the official notification and addendum for full rules and centre details.",
       "publication_mode": "manual"
     }
   ]
