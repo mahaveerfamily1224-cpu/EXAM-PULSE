@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T19:20:00+05:30",
+  "generated_at": "2027-01-01T13:00:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -698,6 +698,74 @@
       "summary_en": "NLC India Limited has notified 56 Nurse and Paramedical vacancies under Advt. 09/2026 for its General Hospital at Neyveli. The posts are on a three-year Fixed Term Employment basis, not regular employment. Registration closes on 4 January 2027 at 5:00 PM; the fee-payment deadline is 4 January at 11:45 PM. Candidates who have already registered and paid within time may complete final submission by 6 January 2027 at 5:00 PM.",
       "data_note": "Corrections to the Tamilanguide summary: the official notification specifies Fixed Term Employment for three years, not regular/permanent jobs. Age is calculated as on 01.12.2026, not 04.01.2027. SC/ST/PwBD/Ex-servicemen applicants are exempt from the ₹250 application fee but must pay ₹236 processing fee (total ₹236), not nil. UR/EWS/OBC(NCL) total fee is ₹486. Tamil proficiency is mandatory, supported by SSLC/10th certificate showing Tamil as medium or subject. Registration closes 04.01.2027 at 17:00; fee payment closes 04.01.2027 at 23:45; already registered and paid applicants may submit finally by 06.01.2027 at 17:00. CBT date/venue will be announced by NLCIL; no exam date has been specified in this notice.",
       "publication_mode": "manual"
+    },
+    {
+      "organization": "District Health Society, Virudhunagar (National Health Mission – Tamil Nadu)",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "source_id": "tn-virudhunagar-district-recruitment",
+      "source_type": "official",
+      "application_end": "2027-01-05",
+      "location": "Virudhunagar District, Tamil Nadu",
+      "status": "published",
+      "last_checked_at": "2027-01-01T13:00:00+05:30",
+      "verified_at": "2027-01-01T13:00:00+05:30",
+      "reviewed_by": "Manually checked against the official Virudhunagar District / NHM-TN notification",
+      "verification_checklist": true,
+      "publication_mode": "manual",
+      "id": "virudhunagar-dhs-contract-posts-notice-21-12-2026",
+      "post_title": "Health Inspector, Dental Surgeon and Other District Health Society Contract Posts",
+      "notification_number": "NHM-TN / District Health Society, Virudhunagar notice dated 21.12.2026",
+      "official_notification_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978510399627.pdf",
+      "application_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978510409778.pdf",
+      "application_start": "2026-12-21",
+      "vacancies": 14,
+      "vacancy_breakdown": {
+        "Health Inspector (Makkalai Thedi Maruthuvam)": 6,
+        "Dental Surgeon": 1,
+        "Security Guard": 2,
+        "Sanitary Worker": 1,
+        "Hospital Attendant": 2,
+        "Medical Officer": 1,
+        "Accounts Assistant": 1
+      },
+      "qualification_summary": "Health Inspector: 12th pass with Biology or Botany and Zoology plus the prescribed two-year Multipurpose Health Worker / Health Inspector / Vaccinator qualification. Dental Surgeon: BDS with Tamil Nadu Dental Council registration. Security Guard, Sanitary Worker and Hospital Attendant: studied up to 8th standard and able to read and write. Medical Officer: recognised MBBS and Tamil Nadu Medical Council registration. Accounts Assistant: B.Com with Tally.",
+      "qualification_level": "8th Standard / 12th + prescribed Health Inspector qualification / BDS / MBBS / B.Com with Tally",
+      "salary": "Health Inspector ₹17,500/month; Dental Surgeon ₹40,000/month; Security Guard, Sanitary Worker and Hospital Attendant ₹11,000/month; Medical Officer ₹63,000/month; Accounts Assistant ₹19,000/month.",
+      "age_limit": "Health Inspector 35 years; Dental Surgeon 40 years; Security Guard, Sanitary Worker and Hospital Attendant 45 years; Medical Officer 40 years; Accounts Assistant 35 years.",
+      "summary_en": "Virudhunagar District Health Society invites offline applications for 14 temporary contract vacancies: 6 Health Inspectors, 1 Dental Surgeon, 2 Security Guards, 1 Sanitary Worker, 2 Hospital Attendants, 1 Medical Officer and 1 Accounts Assistant. Applications must reach the District Health Society by 5 January 2027, 5:00 PM.",
+      "data_note": "The official 21.12.2026 notification confirms 14 posts. The Tamilanguide 29-post summary incorrectly labels the remaining posts as Siddha/Naturopathy Medical Officers; those do not appear in this notice. Age and pay are shown only for posts where the official notice states them. Application is offline; selection stages and fee are not stated in this notice. Submit to the Secretary / Executive Secretary, District Health Society, District Health Office, Virudhunagar, by 05.01.2027 at 5:00 PM."
+    },
+    {
+      "organization": "District Health Society, Virudhunagar (National Health Mission – Tamil Nadu)",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "source_id": "tn-virudhunagar-district-recruitment",
+      "source_type": "official",
+      "application_end": "2027-01-05",
+      "location": "Virudhunagar District, Tamil Nadu",
+      "status": "published",
+      "last_checked_at": "2027-01-01T13:00:00+05:30",
+      "verified_at": "2027-01-01T13:00:00+05:30",
+      "reviewed_by": "Manually checked against the official Virudhunagar District / NHM-TN notification",
+      "verification_checklist": true,
+      "publication_mode": "manual",
+      "id": "virudhunagar-dhs-therapeutic-assistant-multipurpose-worker-2026",
+      "post_title": "Therapeutic Assistant (ISM) and Multipurpose Worker – Contract Posts",
+      "notification_number": "NHM-TN / District Health Society, Virudhunagar notice dated 23.12.2026",
+      "official_notification_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17980995706671.pdf",
+      "application_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17980995698748.pdf",
+      "application_start": "2026-12-24",
+      "vacancies": 15,
+      "vacancy_breakdown": {
+        "Therapeutic Assistant (ISM)": 14,
+        "Multipurpose Worker": 1
+      },
+      "qualification_summary": "Therapeutic Assistant (ISM): Diploma in Nursing Therapy (ISM). Multipurpose Worker: 8th Standard pass.",
+      "qualification_level": "Diploma in Nursing Therapy (ISM) / 8th Standard pass",
+      "salary": "Therapeutic Assistant (ISM): ₹15,000/month; Multipurpose Worker: ₹10,000/month.",
+      "summary_en": "Virudhunagar District Health Society invites offline applications for 15 temporary contract posts: 14 Therapeutic Assistants (ISM) and 1 Multipurpose Worker. Applications must reach the District Health Society by 5 January 2027, 5:00 PM.",
+      "data_note": "The official notice dated 23.12.2026 confirms 14 Therapeutic Assistant (ISM) vacancies at ₹15,000/month and 1 Multipurpose Worker vacancy at ₹10,000/month. The Multipurpose Worker requires 8th Standard pass. The Tamilanguide 29-post summary incorrectly describes these vacancies as Medical Officer (Siddha) / Medical Officer (Naturopathy). Age limits and selection stages are not stated in this notice. Application is offline; submit to the Secretary, District Health Society / District Health Office, Virudhunagar, by 05.01.2027 at 5:00 PM."
     }
   ]
 }
