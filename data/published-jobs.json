@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T13:00:00+05:30",
+  "generated_at": "2027-01-01T16:10:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -766,6 +766,49 @@
       "salary": "Therapeutic Assistant (ISM): ₹15,000/month; Multipurpose Worker: ₹10,000/month.",
       "summary_en": "Virudhunagar District Health Society invites offline applications for 15 temporary contract posts: 14 Therapeutic Assistants (ISM) and 1 Multipurpose Worker. Applications must reach the District Health Society by 5 January 2027, 5:00 PM.",
       "data_note": "The official notice dated 23.12.2026 confirms 14 Therapeutic Assistant (ISM) vacancies at ₹15,000/month and 1 Multipurpose Worker vacancy at ₹10,000/month. The Multipurpose Worker requires 8th Standard pass. The Tamilanguide 29-post summary incorrectly describes these vacancies as Medical Officer (Siddha) / Medical Officer (Naturopathy). Age limits and selection stages are not stated in this notice. Application is offline; submit to the Secretary, District Health Society / District Health Office, Virudhunagar, by 05.01.2027 at 5:00 PM."
+    },
+    {
+      "id": "thoothukudi-dhs-nhm-contract-vacancies-dec-2026",
+      "organization": "District Health Society, Thoothukudi",
+      "post_title": "NHM Contract Vacancies – 12 Categories",
+      "region": "IN",
+      "category": "state-staff-selection",
+      "source_id": "tn-thoothukudi-district-recruitment",
+      "source_type": "official",
+      "notification_number": "District Health Society – NHM Vacant Posts Notification, published 23.12.2026",
+      "official_notification_url": "https://cdn.s3waas.gov.in/s3019d385eb67632a7e958e23f24bd07d7/uploads/2026/12/17980189377590.pdf",
+      "application_url": "https://cdn.s3waas.gov.in/s3019d385eb67632a7e958e23f24bd07d7/uploads/2026/12/17980189636739.pdf",
+      "application_start": "2026-12-23",
+      "application_end": "2027-01-04",
+      "vacancies": 36,
+      "vacancy_breakdown": {
+        "Immunization Computer Assistant": 1,
+        "Non Communicable Disease – Data Entry Operator": 1,
+        "Senior Treatment Supervisor": 1,
+        "Occupational Therapist": 1,
+        "Medical Officer (UHWC)": 1,
+        "Staff Nurse": 1,
+        "Multipurpose Hospital Worker": 2,
+        "Account Assistant": 1,
+        "Health Inspector Grade II": 22,
+        "Yoga & Naturopathy Doctors (AYURVIDHYA)": 3,
+        "Siddha Doctor (MD Siddha)": 1,
+        "Nursing Therapist (NAM)": 1
+      },
+      "qualification_summary": "Immunization Computer Assistant and NCD Data Entry Operator: Computer graduate, or any graduate with a recognised Diploma in Computer Applications. Senior Treatment Supervisor: Bachelor’s degree or recognised Sanitary Inspector course, computer operations certificate (minimum 2 months), permanent two-wheeler licence and ability to ride. Occupational Therapist: Bachelor’s/Master’s in Occupational Therapy. Medical Officer: recognised MBBS. Staff Nurse: DGNM or B.Sc Nursing with required nursing registration. Multipurpose Hospital Worker: able to read and write Tamil. Account Assistant: B.Com or B.A Corporate/BCS with accounts-maintenance experience, computer skills and Tally. Health Inspector Grade II: 12th with Biology/Botany and Zoology, Tamil as a subject at SSLC, and prescribed two-year MPHW (Male)/Health Inspector/Sanitary Inspector course. Yoga & Naturopathy Doctor: BNYS. Siddha Doctor: MD (Siddha). Nursing Therapist: Diploma in Nursing Therapy.",
+      "qualification_level": "8th/12th/Graduate/Diploma/Bachelor’s/Master’s/MBBS/BNYS/MD Siddha/Nursing qualifications, depending on post",
+      "location": "Thoothukudi District, Tamil Nadu",
+      "selection_process": "Not stated in the official notification details reviewed; check the official notice for any selection-stage instructions.",
+      "salary": "Immunization Computer Assistant ₹17,500/month; NCD Data Entry Operator ₹17,500/month; Senior Treatment Supervisor ₹23,000/month; Occupational Therapist ₹23,000/month; Medical Officer ₹63,000/month; Staff Nurse ₹21,000/month; Multipurpose Hospital Worker ₹11,000/month; Account Assistant ₹19,000/month; Health Inspector Grade II ₹17,500/month; Yoga & Naturopathy Doctor ₹40,000/month; Siddha Doctor ₹60,000/month; Nursing Therapist ₹15,000/month.",
+      "age_limit": "Computer Assistant 35 years; Data Entry Operator 35 years; Senior Treatment Supervisor 45 years; Occupational Therapist 40 years; Medical Officer below 40 years at appointment; Staff Nurse up to 50 years; Multipurpose Hospital Worker 18–40 years; Account Assistant 35 years; Health Inspector Grade II 50 years; Yoga & Naturopathy Doctor, Siddha Doctor and Nursing Therapist below 59 years. As stated in the official notice.",
+      "status": "published",
+      "last_checked_at": "2027-01-01T16:10:00+05:30",
+      "verified_at": "2027-01-01T16:10:00+05:30",
+      "reviewed_by": "Manually checked against Thoothukudi District official NHM notification and post-wise details PDF dated 23.12.2026",
+      "verification_checklist": true,
+      "summary_en": "Thoothukudi District Health Society has announced 36 contractual NHM vacancies across 12 post categories, including 22 Health Inspector Grade II posts. Applications are accepted offline until 4 January 2027. The official notification provides post-wise qualifications, monthly consolidated pay and age limits.",
+      "data_note": "Verified against the official Thoothukudi District recruitment notice (start 23.12.2026, end 04.01.2027), its 3-page post-wise details PDF and application forms. Total 36 vacancies confirmed. Official post-wise distribution: 1,1,1,1,1,1,2,1,22,3,1,1. The Tamilanguide page labels one item 'Computer Assistant' and also mentions a generic 'Computer Assistant' in the summary; the official title is Immunization Computer Assistant. NCD Data Entry Operator is a separate post. Salary and age limits are taken from the official details PDF. Contract basis. Offline submission address shown in the official notice: District Health Officer, Office of the District Health Officer, Mapillaiurani PHC Campus, Mapillaiurani, Thoothukudi – 628002. Deadline 04.01.2027 at 5:00 PM.",
+      "publication_mode": "manual"
     }
   ]
 }
