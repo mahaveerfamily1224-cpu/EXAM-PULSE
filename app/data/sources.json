@@ -2511,6 +2511,20 @@
       ],
       "verification_mode": "manual_review",
       "verification_status": "official_domain_verified"
+    },
+    {
+      "id": "tifr-hyderabad",
+      "name": "TIFR Hyderabad – Recruitment Portal",
+      "category": "central",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://recruitment.tifrh.res.in/rp/advertisement",
+      "domain_allowlist": [
+        "recruitment.tifrh.res.in",
+        "tifrh.res.in"
+      ],
+      "verification_mode": "manual_review",
+      "verification_status": "official_domain_verified"
     }
   ],
   "discovery_sources": [
