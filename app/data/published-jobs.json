@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T16:10:00+05:30",
+  "generated_at": "2027-01-01T16:45:00+05:30",
   "jobs": [
     {
       "id": "bhel-medical-professionals-advt-04-2026",
@@ -808,6 +808,47 @@
       "verification_checklist": true,
       "summary_en": "Thoothukudi District Health Society has announced 36 contractual NHM vacancies across 12 post categories, including 22 Health Inspector Grade II posts. Applications are accepted offline until 4 January 2027. The official notification provides post-wise qualifications, monthly consolidated pay and age limits.",
       "data_note": "Verified against the official Thoothukudi District recruitment notice (start 23.12.2026, end 04.01.2027), its 3-page post-wise details PDF and application forms. Total 36 vacancies confirmed. Official post-wise distribution: 1,1,1,1,1,1,2,1,22,3,1,1. The Tamilanguide page labels one item 'Computer Assistant' and also mentions a generic 'Computer Assistant' in the summary; the official title is Immunization Computer Assistant. NCD Data Entry Operator is a separate post. Salary and age limits are taken from the official details PDF. Contract basis. Offline submission address shown in the official notice: District Health Officer, Office of the District Health Officer, Mapillaiurani PHC Campus, Mapillaiurani, Thoothukudi – 628002. Deadline 04.01.2027 at 5:00 PM.",
+      "publication_mode": "manual"
+    },
+    {
+      "id": "bel-trainee-engineer-i-hls-scb-advt-383-2025-26",
+      "organization": "Bharat Electronics Limited (BEL), HLS & SCB SBU",
+      "post_title": "Trainee Engineer-I",
+      "region": "IN",
+      "category": "central-psu",
+      "source_id": "bel",
+      "source_type": "official",
+      "notification_number": "383/HR/HLS&SCB/2025-26 dated 23.12.2026",
+      "official_notification_url": "https://bel-india.in/job-notifications/",
+      "application_url": "https://bel-india.in/job-notifications/",
+      "application_start": "2026-12-23",
+      "application_end": "2027-01-06",
+      "vacancies": 25,
+      "vacancy_breakdown": {
+        "North East States": 7,
+        "Rest of India": 18,
+        "UR": 10,
+        "OBC (NCL)": 7,
+        "EWS": 3,
+        "SC": 4,
+        "ST": 1
+      },
+      "qualification_summary": "Four-year B.E./B.Tech./B.Sc. Engineering degree in one of the notified disciplines: Electronics, Electronics & Communication, Electronics & Telecommunication, Telecommunication, Communication, Electrical, Electrical & Electronics, Computer Science, Computer Science & Engineering, Computer Engineering, Computer Science & Engineering (Data Science), Information Science or Information Technology. Pass class required; degree must be from an AICTE/UGC-approved college/institute or recognised university. No post-qualification experience required.",
+      "qualification_level": "B.E./B.Tech./B.Sc. Engineering (4-year course) in a specifically listed discipline",
+      "location": "Projects across India: 7 posts for North East States and 18 for the rest of India; candidates must be willing to travel and work at project locations.",
+      "employment_type": "Temporary project engagement, initially 2 years, extendable by up to 1 additional year (maximum 3 years); not a permanent appointment.",
+      "selection_process": "Written test for shortlisted candidates. Test venue/date to be intimated later; no interview stage is specified in the detailed advertisement.",
+      "salary": "Trainee Engineer-I: ₹40,000/month consolidated in Year 1; increases by ₹5,000/month for each extension year. Additional ₹12,000/year towards insurance premium, attire, stitching and footwear allowances.",
+      "age_limit": "Maximum 28 years for General/EWS as on 01.12.2026. Relaxation: OBC (NCL) 3 years; SC/ST 5 years; PwBD (minimum 40% disability) 10 years in addition to applicable OBC/SC/ST relaxation.",
+      "application_fee": "₹150 + 18% GST (total ₹177) for applicable candidates; SC/ST/PwBD candidates are exempt. Pay online through the SBI Collect link on BEL's official recruitment page.",
+      "application_fee_payment_mode": "Online – SBI Collect",
+      "status": "published",
+      "last_checked_at": "2027-01-01T16:45:00+05:30",
+      "verified_at": "2027-01-01T16:45:00+05:30",
+      "reviewed_by": "Manually checked against BEL official Job Notifications page and Advertisement 383/HR/HLS&SCB/2025-26 dated 23.12.2026",
+      "verification_checklist": true,
+      "summary_en": "BEL HLS & SCB SBU invites online applications for 25 temporary Trainee Engineer-I posts across India. Eligible freshers need a four-year engineering degree in one of the notified disciplines. First-year consolidated remuneration is ₹40,000 per month plus ₹12,000 per year in specified allowances. Apply by 6 January 2027.",
+      "data_note": "BEL's official Job Notifications page lists this recruitment and gives the last date as 06.01.2027. Advertisement details: 25 posts (7 North East, 18 rest of India); reservation UR 10, OBC(NCL) 7, EWS 3, SC 4, ST 1; age as on 01.12.2026; temporary engagement initially 2 years, extendable by 1 year; written test only for shortlisted candidates. Use the BEL portal page to open the exact listing and its linked advertisement, application and SBI Collect links. The supplied Tamilanguide summary incorrectly states interview as a selection stage; the detailed advertisement specifies a written test.",
       "publication_mode": "manual"
     }
   ]
