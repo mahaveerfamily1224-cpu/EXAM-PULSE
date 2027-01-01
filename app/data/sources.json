@@ -2525,6 +2525,19 @@
       ],
       "verification_mode": "manual_review",
       "verification_status": "official_domain_verified"
+    },
+    {
+      "id": "nsc",
+      "name": "National Seeds Corporation Limited – Careers",
+      "category": "central-psu",
+      "source_type": "official_portal",
+      "enabled": true,
+      "recruitment_url": "https://www.indiaseeds.com/current-vacancy",
+      "domain_allowlist": [
+        "indiaseeds.com"
+      ],
+      "verification_mode": "manual_review",
+      "verification_status": "official_domain_verified"
     }
   ],
   "discovery_sources": [
